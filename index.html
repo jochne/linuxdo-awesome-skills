@@ -581,11 +581,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">25</strong>
+          <strong id="skill-count">26</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">25</strong>
+          <strong id="source-count">26</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -651,6 +651,8 @@
           <button class="chip" type="button" data-filter="真人实拍" aria-pressed="false">真人实拍</button>
           <button class="chip" type="button" data-filter="上美影" aria-pressed="false">上美影</button>
           <button class="chip" type="button" data-filter="视频分镜" aria-pressed="false">视频分镜</button>
+          <button class="chip" type="button" data-filter="参考转 PPT" aria-pressed="false">参考转 PPT</button>
+          <button class="chip" type="button" data-filter="科研汇报" aria-pressed="false">科研汇报</button>
         </div>
         <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
       </div>
@@ -1013,6 +1015,20 @@
         stars: "https://github.com/liangdabiao/smy-seedance-storyboard/stargazers",
         source: "https://linux.do/t/topic/2807171",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "ref-to-pptx",
+        author: "forguse",
+        oneLiner: "根据上传的 PPT 模板、PDF、截图或照片拆解视觉风格，经逐页大纲、单页试排与 HTML 预览核验后，借助 PPT Master 导出原生可编辑 PPTX。",
+        tags: ["PPTX", "参考转 PPT", "原生可编辑", "SVG", "HTML 预览", "科研汇报", "海报 PPT", "质量门"],
+        prerequisites: ["Python 3.12+ 与 Node.js 20+", "运行 setup.py 联网配齐 PPT Master 6.9+ 与浏览器", "视觉参考稿（PPTX/PDF/截图/照片）与内容材料", "Edge、Chrome 或 Playwright Chromium"],
+        useCases: ["上传模板、PDF 或截图提取风格并重构版式", "科研论文汇报与多人小组作业统一风格合稿", "艺术海报与展示型 PPT（支持独立艺术字层）", "单页试排自评分控制长程 PPT 任务质量", "HTML 预览核验后导出可编辑 PPTX"],
+        limitations: ["首次使用需 Python 3.12+、Node.js 20+ 并运行 setup.py 联网安装浏览器及 PPT Master 6.9.0+", "多阶段门禁与单页试排耗时及推理 Token 消耗高于一步生成类技能", "仅应使用有权参考或改编的模板，复杂版面导出后仍需核查字体与裁切"],
+        detail: "docs/skills/ref-to-pptx.md",
+        repository: "https://github.com/forguse/ref-to-pptx-skill",
+        stars: "https://github.com/forguse/ref-to-pptx-skill/stargazers",
+        source: "https://linux.do/t/topic/3261236",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1036,6 +1052,7 @@
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
+      "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
       "smy-seedance-storyboard": "2026-11-26",
       "thesis-defense-pptx-skill": "2026-06-08",

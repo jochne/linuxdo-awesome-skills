@@ -1,0 +1,77 @@
+{
+  "id": "ref-to-pptx",
+  "name": "ref-to-pptx",
+  "author": "forguse",
+  "language": "zh-CN",
+  "repository": "https://github.com/forguse/ref-to-pptx-skill",
+  "detail_page": "docs/skills/ref-to-pptx.md",
+  "verified_at": "2026-12-01",
+  "verification_sources": [
+    "https://github.com/forguse/ref-to-pptx-skill",
+    "https://raw.githubusercontent.com/forguse/ref-to-pptx-skill/main/README.md",
+    "https://raw.githubusercontent.com/forguse/ref-to-pptx-skill/main/SKILL.md",
+    "https://raw.githubusercontent.com/forguse/ref-to-pptx-skill/main/LICENSE",
+    "https://linux.do/t/topic/3261236"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3261236",
+    "topic_url": "https://linux.do/t/topic/3261236",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/SKILL.md/LICENSE",
+    "captured_at": "2026-12-01"
+  },
+  "tags": [
+    "PPTX",
+    "参考转 PPT",
+    "原生可编辑",
+    "SVG",
+    "HTML 预览",
+    "科研汇报",
+    "海报 PPT",
+    "质量门"
+  ],
+  "one_liner": "根据上传的 PPT 模板、PDF、截图或照片拆解视觉风格，经逐页大纲、单页试排与 HTML 预览核验后，借助 PPT Master 导出原生可编辑 PPTX。",
+  "prerequisites": [
+    "Python 3.12+ 与 Node.js 20+（含 npm）",
+    "运行 python scripts/setup.py 联网补齐依赖（含 Playwright/Chromium 与 PPT Master 6.9.0+）",
+    "视觉参考稿（PPTX、PDF、截图或照片，无参考时可用内置版式原型）与汇报内容材料",
+    "本机可启动的 Edge、Chrome 或 Playwright Chromium（用于 HTML 预览与截图核验）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "en",
+    "display_label": "description",
+    "text": "根据幻灯片截图、PDF、PPTX 或不含视觉参考的简报创建或修改可编辑的 PowerPoint 演示文稿。根据内容调整版式，在 HTML 中预览，使用 PPT Master 导出可编辑的 PPTX，并核对导出的幻灯片。"
+  },
+  "use_cases": [
+    "上传 PPT 模板、PDF、截图或照片，提取统一视觉风格并按新内容重构版式",
+    "科研论文汇报、学术组会与多人小组协作合稿（风格一致、忠实上传内容且默认拒绝生图）",
+    "艺术海报类、展示型或发布会风格 PPT 制作（视觉效果优先，支持独立艺术字层）",
+    "通过单页试排（Pilot Page）与自评分机制控制长程 PPT 任务质量",
+    "先输出 HTML 预览与逐页截图，复核后再导出原生可编辑 PPTX 并支持保留副本局部修改"
+  ],
+  "summary": "从视觉参考拆解到原生可编辑 PowerPoint 的强质量门制作技能。支持以 PPT 模板、PDF、截图或照片为风格参考，按“原图与调研 → 逐页设计 → 单页试排（Pilot Page）→ 扩稿与交付”四阶段推进，内置大量防偷懒检查、自评分与独立复核门禁；区分科研类（严守内容证据、默认不生图）与艺术海报类（视觉效果优先），先生成 SVG/HTML 预览与逐页截图，再通过集成的官方 PPT Master 6.9.0+ 导出可编辑 PPTX。",
+  "workflow": [
+    "准备环境：运行 python scripts/setup.py（或 --check）补齐 Python/Node 依赖、浏览器预览环境与官方 PPT Master 6.9.0+",
+    "原图与调研：上传参考稿与内容材料，拆解模板风格/布局/字级关系；内容较笼统的文艺类可先产出调研报告",
+    "逐页设计：生成细致逐页大纲与视觉规范，规划每页角色、图文位与密度，通过大纲预检",
+    "单页试排（Pilot Page）：挑选最具代表性或最难的一页先做试排、渲染 HTML 与试导 PPTX 并独立评分，不通过则返工大纲",
+    "扩稿、核验与交付：试排通过后全量生成 SVG/HTML 预览与逐页截图，登记观察后经 PPT Master 导出可编辑 PPTX 并对照核验"
+  ],
+  "limitations": [
+    "首次使用需 Python 3.12+、Node.js 20+ 并运行 setup.py 联网安装浏览器及 PPT Master 6.9.0+（离线可手动放 vendor ZIP）",
+    "包含原图拆解、单页试排、多轮检查与独立复核，执行耗时与推理 Token 消耗高于一步生成类技能",
+    "高完成度依赖较强推理模型与清晰参考稿，科研类与艺术类规则持续迭代中，复杂版面仍可能需要局部微调",
+    "参考稿中的特殊字体需按项目需要自行安装，导出 PPTX 后应与 HTML 预览对照检查字体、换行与裁切",
+    "仅应使用有权参考或改编的模板，遵守原模板许可与版权边界"
+  ],
+  "notes": [
+    "作者 forguse，GitHub 仓库为 forguse/ref-to-pptx-skill，SKILL.md 调用名为 ref-to-pptx；脚本与文档采用 MIT License（Copyright (c) 2026 forguse）。",
+    "导出层复用官方 hugohe3/ppt-master 6.9.0+（自动复用已有兼容版本或按 references/dependency-lock.json 拉取官方 6.9.0 ZIP），无需用户额外手工安装 ppt-master。",
+    "仓库内置科研版式参考（template/research/）与来源鸣谢（TEMPLATE-CREDITS.md），并提供隐私与归属审计脚本（scripts/privacy_audit.py）。",
+    "与 ppt-master、thesis-defense-pptx-skill、GordenPPTSkill 和 gpt-image2-ppt-skills 的定位差异已在详情页展开说明。",
+    "帖子原文只用于提炼，不收录、不本地存档。",
+    "来源 Linux.do 话题 3261236，当前可公开访问。"
+  ]
+}
