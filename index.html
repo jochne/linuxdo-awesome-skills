@@ -1253,7 +1253,7 @@
         tags: ["社媒数据", "TikHub API", "抖音", "小红书", "TikTok", "OpenAPI", "内容分析"],
         prerequisites: ["Python 运行环境", "TikHub API Token（TIKHUB_API_TOKEN，免鉴权接口加 --no-auth）", "大陆网络访问受限时加 --china 切至 api.tikhub.dev"],
         useCases: ["按中英文意图离线检索本地 openapi.json 端点与参数", "采集抖音、TikTok、小红书、B 站、YouTube 等平台公开数据", "配合深度调研工作流追踪社交舆情、热榜与竞品账号", "通过 --summary 或 --output 导出避免大响应撑爆上下文"],
-        limitations: ["除免鉴权接口外均按次计费，默认禁用自动重试防重复扣费", "无独立 LICENSE 文件与 .gitignore，README 声明仅供学习参考", "各平台字段与响应结构不同，调用前须先用 detail: 核对"],
+        limitations: ["除免鉴权接口外均按次计费，默认禁用自动重试防重复扣费", "无独立 LICENSE 文件与 .gitignore，README 声明仅供学习参考", "不同平台的入参与响应字段差异较大，调用前须先用 detail: 核对"],
         detail: "docs/skills/tikhub-api-skill.md",
         repository: "https://github.com/liangdabiao/tikhub_api_skill",
         stars: "https://github.com/liangdabiao/tikhub_api_skill/stargazers",
