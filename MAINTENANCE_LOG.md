@@ -1,0 +1,110 @@
+# 技能收录维护日志
+
+本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
+
+## 条目维护记录（第 1–27 条）
+
+### 1. `image-to-code-skill`
+- 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
+- 展示口径：原项目 README 和 `SKILL.md` 明确说明 `image-to-code-skill` 以 Codex skill 形式发布，但本索引读者视图按通用技能能力介绍，不展示平台字段。
+
+### 2. `guizang-ppt-skill`
+- 来源：Linux.do 话题 `2275626` 和 GitHub 项目 `op7418/guizang-ppt-skill`，内容基于 Linux.do 话题 JSON、原项目 README 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“单文件 HTML 横向翻页演示稿、电子杂志风、瑞士国际主义风、配图、截图风格化、多平台封面、版式自检”，不要写成普通 PPTX 模板。
+
+### 3. `awesome-ppt-skills`
+- 来源：Linux.do 话题 `2090997` 和 GitHub 项目 `stevenjinlong/awesome-ppt-skills`，内容基于 Linux.do 话题 JSON、原项目中文 README、`awesome-ppt`/`awesome-ppt-std`/`awesome-ppt-editable` 的 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“图片优先 PPTX、整页成图、标准版稳定输出、可编辑版实验性 ppt-master 重建”，并明确可编辑重建不是无损位图转矢量。
+
+### 4. `ppt-master`
+- 来源：Linux.do 话题 `1432693` 和 GitHub 项目 `hugohe3/ppt-master`，内容基于原项目 README、`README_CN`、`skills/ppt-master/SKILL.md` 和用户提供的来源链接综合提炼，不保存帖子原文。
+- 来源限制：用户提示 `ppt-master` 的 Linux.do 来源地址可能无法访问；展示层保留来源链接，详情页和结构化数据记录为可能需要登录或权限。
+- 定位要点：对外介绍重点放在“多格式文档输入、SVG 中间层、原生可编辑 PPTX、模板/品牌复用、实时预览、备注与动画导出”。它和 `awesome-ppt-skills` 的定位不同：`awesome-ppt-skills` 偏整页图片版 PPTX，`ppt-master` 偏原生可编辑 PPTX 工作流。
+
+### 5. `gpt-image2-ppt-skills`
+- 来源：Linux.do 话题 `2053515` 和 GitHub 项目 `JuneYaooo/gpt-image2-ppt-skills`，内容基于 Linux.do 话题、原项目 README、`SKILL.md`、实现逻辑和编辑能力说明综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“gpt-image-2 整页视觉稿、图片型 PPTX、PPTX 模板克隆、自然语言指哪改哪、真实素材保真后贴、Markdown 编排和版本追踪”。它和 `awesome-ppt-skills` 都是图片优先路线，但本条更突出模板克隆、真实素材后贴和修改工作流；它和 `ppt-master` 的区别是后者偏原生可编辑 PPTX。
+
+### 6. `banana-slides`
+- 来源：Linux.do 话题 `1285413` 和 GitHub 项目 `Anionex/banana-slides`，内容基于用户提供的来源链接、原项目 README、`skills/banana-cli/SKILL.md` 和项目文档综合提炼，不保存帖子原文。
+- 来源限制：Linux.do 话题 `1285413` 的 JSON 入口整理时不可公开访问；展示层保留来源链接，详情页和结构化数据记录为可能需要登录或权限。
+- 定位要点：对外介绍重点放在“nano banana pro、Vibe PPT、一站式 Web 应用、素材工具箱、框选编辑、CLI、批量生成、PPTX/PDF/图片/讲解视频导出”。它和 `gpt-image2-ppt-skills` 都是图片生成驱动的 PPT 路线，但本条更像可部署产品；它和 `ppt-master` 的区别是后者偏原生可编辑 PPTX 工作流。
+
+### 7. `thesis-defense-pptx-skill`
+- 来源：Linux.do 话题 `2091089` 和 GitHub 项目 `zouchenzhen/thesis-defense-pptx-skill`，内容基于 Linux.do 话题、原项目 `README.zh-CN`、`README.en`、`skills/thesis-defense-pptx/SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“论文答辩专用、严格复用用户已有学校/学院/实验室 PPTX 模板、原生可编辑 PPTX、PowerPoint COM 复制模板页、逐页 PNG 导出、总览图检查、文字溢出检查和旧模板词扫描”。它和 `ppt-master` 都是原生可编辑 PPTX，但本条更窄且模板保真优先；它和图片型 PPT 技能的区别是输出可编辑对象而非整页图片。
+
+### 8. `GordenPPTSkill`
+- 来源：Linux.do 话题 `2278294` 和 GitHub 项目 `GordenSun/GordenPPTSkill`，内容基于 Linux.do 话题、原项目 README、`SKILL.md`、模板索引和工作流文档综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“中文商务 PPTX 模板库、非破坏式文字替换、真实可编辑 PPTX、文本框容量/出框检测、同级标题字号一致、自动更新机制、用户自带模板模式”。它和 `thesis-defense-pptx-skill` 都重视模板保真，但本条更偏中文职场商务汇报和内置模板库；它和图片型 PPT 技能的区别是输出可编辑对象而非整页图片。
+- 授权限制：`GordenPPTSkill` 的内置模板有非商业限制，详情页和结构化数据必须持续保留“仅个人学习研究，禁止商业使用或二次分发”的提醒。
+
+### 9. `karpathy-llm-wiki`
+- 来源：Linux.do 话题 `1945700` 的第 10 楼和 GitHub 项目 `Astro-Han/karpathy-llm-wiki`，内容基于 Linux.do 话题回复、原项目 README 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“Karpathy LLM 学习资料、raw/ 原始资料、wiki/ Markdown 知识库、sources.yml、coverage.yml、带引用问答和 lint 健康检查”。它不是 PPT/图片/前端生成技能，应单独归类为知识管理。
+
+### 10. `graphify`
+- 来源：Linux.do 话题 `1907342` 和 GitHub 项目 `safishamsi/graphify`，内容基于用户提供的来源链接、原项目 README 与 `graphify/skill.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“代码库/多模态资料转 Neo4j 知识图谱、GraphRAG、Gemini、图谱可视化、架构问答”。它和 `karpathy-llm-wiki` 都属于知识管理，但 `karpathy-llm-wiki` 是 Markdown wiki，`graphify` 是 Neo4j 图谱和 GraphRAG。
+
+### 11. `wechat-article-reader`
+- 来源：推荐来源于 Linux.do 话题 `1956732` 的第 34 楼，GitHub 项目为 `jeffchan813/wechat-article-reader`，内容基于用户提供的推荐链接、原项目 README 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“微信公众号文章读取、curl 模拟浏览器请求、Python 正则提取 js_content、摘要/全文/图片链接/原始 HTML 输出、轻量无浏览器依赖”。它和 `karpathy-llm-wiki` 都涉及内容整理，但本条只负责单篇或批量微信公众号文章提取；它和 `graphify` 的区别是后者面向 Neo4j 图谱和 GraphRAG。
+
+### 12. `GenericAgent`
+- 来源：Linux.do 话题 `1962519` 和 GitHub 项目 `lsdefine/GenericAgent`，内容基于 Linux.do 话题 JSON、GitHub 仓库元数据与原项目 README 综合提炼，不保存帖子原文。
+- 定位要点：必须作为“元技能与方法论”展示：它不包含普通意义上的可安装 skill 本体，而是主张 Agent 在对话和任务执行过程中自我生成、沉淀和迭代技能。对外介绍重点放在“Self-evolving Agent、任务后反思沉淀 SOP/Skill、分层记忆、技能树、少量原子工具、低 token 开销、真实浏览器/本地系统控制”。
+
+### 13. `deep-research`
+- 来源：Linux.do 话题 `2312664` 和 GitHub 项目 `hoolulu/deep-research`，内容基于 Linux.do 话题、原项目 README 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“/research 主题生成深度调研报告、19 种语言、quick/standard/deep 三档深度、在线 SearXNG + Scrapling 抓取、本地 MD/TXT/PDF/DOCX 资料、并行章节撰写、引用转换和质量检查”。它和 `graphify` 都处理资料，但本条产物是 Markdown 调研报告而不是 Neo4j 图谱；它和 `karpathy-llm-wiki` 的区别是偏主题报告生成，不是长期 wiki 维护。
+
+### 14. `agents-progressive-disclosure`
+- 来源：Linux.do 话题 `2263095` 和 GitHub 项目 `Caph-dev/agents-progressive-disclosure`，内容基于 Linux.do 话题、原项目 README、`SKILL.md` 和 GitHub 元数据综合提炼，不保存帖子原文。
+- 定位要点：必须作为“元技能与方法论 / Agent 指令治理”展示：它不生成业务代码或报告，而是把臃肿的 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 等重构为精简入口文件和按需 docs/rules 路由。它和 `GenericAgent` 的区别是后者关注 Agent 自进化技能树，本条关注人为维护指令文件的上下文压缩、冲突扫描和规则保留验证。
+
+### 15. `agent-cli-creator`
+- 来源：Linux.do 话题 `2269051` 和 GitHub 项目 `better-world-ai/agent-cli-creator`，内容基于推荐来源、原项目 README、`README_EN` 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：必须作为“元技能与方法论 / Agent 工具链 / 网站 CLI 生成”展示：它通过 `kimi-webbridge` 复用真实 Chrome 登录态，先做站点考古，再为具体网站生成可复用 CLI，并可生成伴随 skill。它和 `agents-progressive-disclosure` 的区别是后者治理指令文件；和 `GenericAgent` 的区别是后者是完整自进化 Agent 框架；和 `wechat-article-reader` 的区别是后者是固定公众号读取工具，本条面向任意具体网站定制 CLI。
+
+### 16–18. `OpenCLI`、`CLI-Anything`、`bb-browser`
+- 来源：均来源于 Linux.do 话题 `2269051` 的同一组推荐。三者都应作为“元技能与方法论 / Agent 工具链 / CLI 化生态”展示，不要混入普通内容读取类。
+- `OpenCLI`：对外介绍重点放在“网站/真实浏览器会话/Electron 应用/本地工具统一 CLI 枢纽、Browser Bridge、100+ 站点 adapter、opencli-browser、opencli-adapter-author、verify/trace/站点记忆”。它和 `agent-cli-creator` 的区别是：后者是生成某网站 CLI 的流程，OpenCLI 已提供完整运行时和官方 skills。
+- `CLI-Anything`：对外介绍重点放在“专业软件 Agent Native、CLI-Hub 市场、matrix 工作流、按 capability/preflight 最小化安装、cli-anything-* 独立包、JSON 输出”。它和 `OpenCLI` 的区别是：OpenCLI 偏网站/浏览器/桌面应用，CLI-Anything 偏专业软件和工作流矩阵。
+- `bb-browser`：对外介绍重点放在“你的浏览器就是 API、真实 Chrome 登录态、CLI + MCP、snapshot/click/fill/eval/fetch/network、bb-sites adapter”。它和 `OpenCLI` 都是真实浏览器路线，但 `bb-browser` 更偏轻量执行层，OpenCLI 更偏完整 CLI 枢纽与 adapter 生态。
+
+### 19. `variant-clone-factory`
+- 来源：Linux.do 话题 `2642041` 和 GitHub 项目 `lulistart/variant-clone-factory`，内容基于 Linux.do 话题、原项目 README、`DEPLOY.md`、`package.json` 与 GitHub 元数据综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“Variant 共享链接、Capture/Classify/Codegen/Package ZIP/Visual QA、React 工程、Docker/Playwright、像素差异验收”。它和 `image-to-code-skill` 的区别是前者抓取 Variant 页面并生成 React 工程，后者以 UI 图片或设计稿为输入进行还原；当前只支持 React，未适配 Vue。
+- 限制与边界：原项目是 Web 应用和 CLI，不提供可直接安装到 Codex 的 `SKILL.md`；展示和备注中需明确这一点。原仓库未声明许可证，读者视图需保留“仅处理有权使用的模板”的边界提示。
+
+### 20–22. `gc-minimal-zine-poster-v0-3`、`photo-abstract-editorial`、`gathered-scenes-zine-skill`
+- 来源：来自 Linux.do 话题 `2735151`。同一帖子推荐了三个独立 GitHub 仓库，必须拆为三条收录，而不是合并成一个论坛帖条目。
+- `gc-minimal-zine-poster-v0-3`：对外介绍重点放在“高留白、一个清楚视觉事件、纸张/印刷质感、单一高纯度色彩、主题/文章/照片/参考图五种入口、照片保真分级、参考图系统化分析、质量门”。它与后两项的差异是：不要求照片输入，也承担可复用风格系统与 Prompt 编排；项目采用 MIT 许可证。
+- `photo-abstract-editorial`：对外介绍重点放在“原照片不改动、下方抽象记忆面板只由照片事实推导、平整象牙色底、诗意英文短标题、不是滤镜/重画/风格迁移”。它与 `gathered-scenes-zine-skill` 的差异是：不使用撕纸、纸纹或自由插画，且始终保留完整照片；许可证禁止未经授权的商业使用与商业分发。
+- `gathered-scenes-zine-skill`：对外介绍两条来源帖推荐路线：实景拼贴 `scenes-gathered-zine-v1-3` 保留真实摄影并加入抽象插画场、色彩结构和撕纸边界；影像蒸馏 `scene-distillation-zine-v1-3` 不保留原照片，只从场景语义、情绪张力和视觉隐喻重新创作。仓库另有其他技能目录，本条不因此扩大收录范围。许可证仅限个人非商业使用，企业、客户、SaaS/API、付费服务和商业分发均需作者书面许可。
+- 前置与安装记录：以上三项均依赖图片生成能力；`photo-abstract-editorial` 和 `gathered-scenes-zine-skill` 还要求上传照片。历史安装记录（2026-08）：`gc-minimal-zine-poster-v0-3`、`photo-abstract-editorial`、`scenes-gathered-zine-v1-3`、`scene-distillation-zine-v1-3` 已安装到本机并链接至 Codex 入口（当时 canonical source 位于 `/Users/xlzhao/.cc-switch/skills/`，后续已迁移由 `~/.skills-manager/skills/` 统一管理）。
+
+### 23. `video-skills-toolkit`
+- 来源：Linux.do 话题 `2652859` 和 GitHub 项目 `liangdabiao/video-skills-toolkit`，内容基于 Linux.do 话题、原项目 README 与技能结构综合提炼，不保存帖子原文。
+- 定位要点：必须作为“视频生产工具包 / Remotion 视频技能集”展示：它不是单一可安装 skill，而是一组基于 Remotion 的 agent skills 模板集合，含口播、公众号文章转视频、数学证明几何动画、纸片风分层动画、手绘故事、音频转字幕。它和 `banana-slides` 等图片 / AI 生成路线不同，核心心法是“字幕驱动”——字幕文件是整条视频唯一基准，画面、动画、音效全部对齐到它。仓库采用 MIT License（Copyright 2026 Bozhou），配音依赖外部 TTS / API（MiniMax 或免费 EdgeTTS），仓库不含密钥。
+
+### 24. `seedance-storyboard-generator-realman`
+- 来源：Linux.do 话题 `3186529` 和 GitHub 项目 `liangdabiao/seedance-storyboard-generator-realman`，内容基于 Linux.do 话题、原项目 README 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“真人实拍质感、35mm 胶片电影感、文-资-视-剪四步流程、真人感六根支柱、简约小说化分镜提示词、同期声口型同步、先出资产图锁形象、即梦 CLI 免费报价”。它与 `video-skills-toolkit` 的差异是后者偏 Remotion 字幕驱动代码长视频，本条面向 Seedance AI 短剧分镜与实拍视频生成；原仓库未声明开源许可证，需保留授权提醒，且禁止使用真实演员人脸。
+- 本机安装：已于 2026-11-26 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 25. `smy-seedance-storyboard`
+- 来源：Linux.do 话题 `2807171` 和 GitHub 项目 `liangdabiao/smy-seedance-storyboard`，内容基于 Linux.do 话题、原项目 README 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“基于 Seedance2-Storyboard-Generator 二开、上美影（上海美术电影制片厂）复古手绘纯 2D 平涂动画、固定风格咒语 + 咆哮体平涂硬约束 + 全剧统一矿物颜料色盘、说书人旁白体制、图/视频双端配方分离、极致简单不做重自动化”。它与 `seedance-storyboard-generator-realman` 的区别是本条专攻纯 2D 国风手绘动画且只输出可复制文档、分镜仅含音效不含音乐字幕；原仓库未声明开源许可证，需保留授权提醒。
+- 本机安装：已于 2026-11-26 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 26. `ref-to-pptx`
+- 来源：Linux.do 话题 `3261236` 和 GitHub 项目 `forguse/ref-to-pptx-skill`（`SKILL.md` 调用名 `ref-to-pptx`），内容基于 Linux.do 话题、原项目 README、`SKILL.md` 与 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“上传 PPT 模板/PDF/截图/照片拆解视觉风格、逐页细致大纲、单页试排（Pilot Page）防偷懒自评分与独立复核门禁、科研汇报（严守上传内容且默认不生图）与艺术海报（视觉优先、可选独立艺术字层）双轨策略、先 SVG/HTML 预览核验再通过集成的官方 PPT Master 6.9.0+ 导出原生可编辑 PPTX”。它与 `ppt-master` 的差异是在其导出能力上增加了视觉参考拆解和强分阶段质量门；与 `thesis-defense-pptx-skill`/`GordenPPTSkill` 的差异是无需局限于原 `.pptx` 母版即可凭截图或 PDF 继承风格并重排；脚本与文档采用 MIT License（Copyright (c) 2026 forguse），读者视图需保留模板许可与版权边界提示。
+- 本机安装：已于 2026-12-01 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 27. `qu-ai-wei`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 2 楼（`Oct0pu5` 推荐），GitHub 项目为 `LifelongLazyLearner/qu-ai-wei`，内容基于推荐回复与原项目 `README.md`、`SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：对外介绍重点放在“简体中文去 AI 味改写与长文结构重组、先建全文信息账本与论证图锁定事实/数字/引用、按八大模式族诊断套话与翻译腔、五级仲裁保护真实声口与正式程度（不强行口语化）、普通模式（门检+终稿+打磨报告+风险提示）与内嵌模式（仅终稿）双输出契约、敏感凭证拦截与提示注入隔离”。该项目采用 MIT License，当前处于 v0.9.1 开发阶段，且明确不适用于繁體中文、翻译、从零起稿、单纯校对或规避 AI 检测政策。
+- 本机安装：已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
