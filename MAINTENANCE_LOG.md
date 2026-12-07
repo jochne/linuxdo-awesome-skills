@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–33 条）
+## 条目维护记录（第 1–37 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -145,3 +145,27 @@
 - 定位要点：基于四段式框架（4 类用户画像 + 复购/粘性筛选 → 痛点/痒点/爽点具象文案洞察 → P0/P1/P2 产品机会 → 可选《小而美》6 步 90 天创业行动手册）的用户需求洞察与创业定位技能（命令 `/insight`），零外部 API 依赖。区别于联网抓取报告技能 `deep-research` 与亚马逊数据技能 `amazon-sorftime-research-MCP-skill` / `amazon-skills`。
 - 许可与边界：README 声明为可自由使用和修改的用户技能，但根目录无独立 `LICENSE` 文件；输出属于可验证假设而非市场定论，阶段四不适合融资扩张型或重资产行业。
 - 本机安装：仓内标准技能 `insight` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 34. `Bright-Data-MCP-Claude-Skill-deep-research`
+- 来源：Linux.do 话题 `1508653` 和 GitHub 项目 `liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research`，内容基于 Linux.do 话题、原项目 `README.md` 与 `.claude/skills/{research-brightdata,ducksearch}/SKILL.md` 综合提炼，不保存帖子原文，亦不读取、不转存原仓库 `.mcp.json` 中的任何密钥配置。
+- 定位要点：面向强反爬电商与动态网页的深度调研技能仓库，包含 `research-brightdata`（对接 Bright Data MCP）与 `ducksearch`（DuckDuckGo CLI），体现“官方专业爬虫归 MCP、分析方法论归 Skill”的分工。区别于通用网页/本地资料调研 `deep-research` 与依赖现有电商商业库的 `amazon-sorftime-research-MCP-skill`。
+- 许可与边界：仓库根无独立 `LICENSE` 文件且 README 未声明协议，强依赖付费 Bright Data API 密钥与额度，须严格遵守 `robots.txt` 与服务条款。
+- 本机安装：暂未安装本机，待用户确认该批子技能的选择及投放范围。
+
+### 35. `tikhub_api_skill`
+- 来源：Linux.do 话题 `1440729`（帖内将该技能与第 37 条 `simple_claude_deep_research_agent` 组合为“社媒调研智能体”）和 GitHub 项目 `liangdabiao/tikhub_api_skill`，内容基于 Linux.do 话题、原项目 `README.md` 与根目录 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：根目录即技能本体的多平台社媒取数 Skill（技能名 `tikhub-api-helper`），内置 OpenAPI V5.3.1 规范（1067 端点、51 分类）并支持离线检索与按需读取参数，覆盖抖音、TikTok、小红书、B 站、微博、知乎、YouTube、X、Reddit 等平台；默认关闭自动重试以防按次计费接口重复扣费。区别于零账号费用抓公众号单篇正文的 `wechat-article-reader`。
+- 许可与边界：无独立 `LICENSE` 文件与 `.gitignore`，README 声明“仅供学习和参考使用”，须通过环境变量 `TIKHUB_API_TOKEN` 注入凭证。
+- 本机安装：暂未安装本机，待用户确认该批子技能的选择及投放范围。
+
+### 36. `exa-research-mcp-skill`
+- 来源：Linux.do 话题 `1557798` 和 GitHub 项目 `liangdabiao/exa-research-mcp-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `skills/` 下 4 个可移植 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：面向 B2B、外贸、制造业与海外新能源市场的 Exa MCP 调研技能套件，包含 `company-research`、`foreign-trade-research`、`renewable-market-research`（带 `search_orchestration.py` 与证据置信度台账）与 `effective-harnesses`（`feature_list.json` 长任务断点骨架），强制通过子代理隔离 Exa 检索上下文，并与第 34 条（电商）、第 35 条（社媒）互补形成“电商—社媒—产业”数据源拼图。
+- 许可与边界：无独立 `LICENSE` 文件，README 声明仅用于合法授权研究与教育实践；前 3 个检索技能强依赖 Exa MCP 服务与额度，且各子技能声明的 Exa 工具名需与本机 MCP 映射一致。
+- 本机安装：暂未安装本机，待用户确认该批子技能的选择及投放范围。
+
+### 37. `simple_claude_deep_research_agent`
+- 来源：Linux.do 话题 `1375693`（并在话题 `1440729` 中与第 35 条组合示例）和 GitHub 项目 `liangdabiao/simple_claude_deep_research_agent`，内容基于 Linux.do 话题、原项目 `README.md` 与 `.claude/skills/{deep-research,research-subagent,citations}/SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：源自 Anthropic `claude-cookbooks` 研究提示词的三角色极简多智能体教学与起步模板（主导代理 + 并行子代理 20 次调用硬上限 + 独立引用代理），按直接/广度/深度三类问题调配 1–6 个子代理与 Playwright 兜底。区别于功能完备的生产向第 13 条 `hoolulu/deep-research`。
+- 许可与边界：无独立 `LICENSE` 文件，README 标注为“用于教育目的的演示项目”，且仓内主技能名 `deep-research` 与本机已装第 13 条同名。
+- 本机安装：暂未安装本机；因内置 `deep-research` 与本机已装第 13 条 `hoolulu/deep-research` 重名冲突，默认不建议覆盖安装，仅待用户如需另作教学对照时再按需决策。

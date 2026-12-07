@@ -1,0 +1,67 @@
+{
+  "id": "tikhub_api_skill",
+  "name": "tikhub_api_skill",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/tikhub_api_skill",
+  "detail_page": "docs/skills/tikhub-api-skill.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/tikhub_api_skill",
+    "https://raw.githubusercontent.com/liangdabiao/tikhub_api_skill/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/tikhub_api_skill/main/SKILL.md",
+    "https://linux.do/t/topic/1440729"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "1440729",
+    "topic_url": "https://linux.do/t/topic/1440729",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "社媒数据",
+    "TikHub API",
+    "抖音",
+    "小红书",
+    "TikTok",
+    "OpenAPI",
+    "内容分析"
+  ],
+  "one_liner": "将 TikHub OpenAPI V5.3.1（1067 个接口、51 个分类）直接封装为根目录自包含的 Agent Skill（tikhub-api-helper），支持用中英文按本地规范查端点、查参数并发起调用，覆盖抖音、TikTok、小红书、B 站、YouTube、X 与 Reddit 等平台公开数据。",
+  "prerequisites": [
+    "Python 运行环境（用于执行本地 api_searcher.py 与 api_client.py）",
+    "TikHub API Token（通过环境变量 TIKHUB_API_TOKEN 或命令行参数传入；免鉴权端点可加 --no-auth）",
+    "大陆网络访问默认域名受限时需指定 --china 切换至 api.tikhub.dev"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "搜索并调用 TikHub API，获取抖音/Douyin、TikTok、小红书、B站、微博、知乎、快手、Instagram、YouTube、Twitter/X、Reddit、Lemon8 等平台的公开数据（用户资料、视频/帖子、评论、搜索、热榜、趋势）。当用户想查社交媒体数据、找某个平台的数据接口、跨平台调研话题或账号、或提到 TikHub / TikHub API / 抖音 API / TikTok API 时使用。支持中英文提问。Use when the user needs to discover or call TikHub social-media data endpoints."
+  },
+  "use_cases": [
+    "用中文或英文自然语言在本机 openapi.json 规范中按意图检索匹配的 TikHub 端点与字段要求",
+    "抓取抖音、TikTok、小红书、B 站、微博、知乎、YouTube、X、Reddit 等平台账号资料、笔记/视频与评论区",
+    "配合深度调研工作流做跨平台社交舆情追踪、热榜趋势统计与内容竞品分析",
+    "在调试接口时通过 --summary 仅查看结构或 --output 导出 JSON 文件，避免大响应撑爆对话上下文"
+  ],
+  "summary": "面向多平台社交媒体公开数据采集的自包含 Python Agent Skill（仓内技能名 tikhub-api-helper；无独立 LICENSE 文件，README 声明仅供学习和参考使用）。整个仓库根目录即 Skill 本身，由 SKILL.md、api_searcher.py、api_client.py、README.md 与本地 openapi.json（V5.3.1，1067 端点 / 51 分类）5 个文件组成，查端点与参数完全离线完成，不拉取外部文档、不预置 Token，并针对计费接口默认禁用自动重试。",
+  "workflow": [
+    "通过环境变量 TIKHUB_API_TOKEN 配置个人 TikHub Token（大陆环境可附加 --china）",
+    "运行 api_searcher.py 按中英文关键词搜索候选端点，再用 detail: 核对请求方法、参数位置与字段名",
+    "使用 api_client.py 发起 GET/POST 请求，必要时搭配 --summary 查看结构或 --output 保存原始 JSON 结果",
+    "对跨平台时间或嵌套字段做规范化对齐后交由上层调研流程汇总分析（可配合 simple_claude_deep_research_agent 组合成社媒深度调研智能体）"
+  ],
+  "limitations": [
+    "核心数据调用依赖按次计费的 TikHub 商业 API Token（V5.3.1 规范中有少数端点本身不可用，脚本默认不自动重试以避免重复扣费）",
+    "仓库根目录不含 .gitignore 与独立 LICENSE 文件，README 声明“仅供学习和参考使用”，勿将个人 Token 写入仓库目录，商用前须核实许可与平台合规要求",
+    "仅覆盖 TikHub API 已封装的平台公开接口，且各平台字段（如抖音 sec_user_id 与 TikTok uniqueId/secUid）不能混用"
+  ],
+  "notes": [
+    "作者 liangdabiao，在话题 1440729 中将本仓库与第 37 条 simple_claude_deep_research_agent 组合，构建“社媒 + 深度调研”双技能协同智能体。",
+    "与 wechat-article-reader 的区别：wechat-article-reader 专门抓取微信公众号单篇文章 HTML 正文，零商业费用；tikhub_api_skill 依托 OpenAPI 覆盖抖音/TikTok/小红书等十余个主流社媒平台的搜索、评论与热榜接口。",
+    "安全提醒：源码不含任何 Token，使用前务必通过环境变量注入凭证。"
+  ]
+}

@@ -48,3 +48,7 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [sif-amazon-research](skills/sif-amazon-research.md)
 - [amazon-skills](skills/amazon-skills.md)
 - [market-insight-claude-skill](skills/market-insight-claude-skill.md)
+- [Bright-Data-MCP-Claude-Skill-deep-research](skills/bright-data-mcp-claude-skill-deep-research.md)
+- [tikhub_api_skill](skills/tikhub-api-skill.md)
+- [exa-research-mcp-skill](skills/exa-research-mcp-skill.md)
+- [simple_claude_deep_research_agent](skills/simple-claude-deep-research-agent.md)

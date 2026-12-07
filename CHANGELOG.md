@@ -47,3 +47,4 @@
 - 新增第三十一条 `sif-amazon-research`，补充基于 Sif MCP 的亚马逊流量/市场/广告三大域 Web UI 仪表盘与 RESTful API 平台收录，并与第三十条配套子技能交叉关联
 - 新增第三十二条 `amazon-skills`，补充 `zach22-1999` 开源的亚马逊卖家 7 件套公开 Agent Skills（选品交叉分析、微创新验证、Listing 巡检、ABA/广告搜索词、CVR 阈值回测与 6 问硬门禁 Skill 创建器）收录，并与话题 `1784531` 及第三十条建立关联
 - 新增第三十三条 `market-insight-claude-skill`，补充四段式用户需求洞察、情绪动因文案与《小而美》创业落地分析技能（`/insight`）收录
+- 新增第三十四至三十七条 `Bright-Data-MCP-Claude-Skill-deep-research`、`tikhub_api_skill`、`exa-research-mcp-skill`、`simple_claude_deep_research_agent`，补齐电商反爬网页抓取、多平台社媒 OpenAPI、B2B/外贸/新能源企业情报与三角色多智能体深度调研教学模板系列条目

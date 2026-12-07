@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">33</strong>
+          <strong id="skill-count">37</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">33</strong>
+          <strong id="source-count">37</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -752,6 +752,8 @@
           <button class="chip" type="button" data-filter="亚马逊选品" aria-pressed="false">亚马逊选品</button>
           <button class="chip" type="button" data-filter="Sif MCP" aria-pressed="false">Sif MCP</button>
           <button class="chip" type="button" data-filter="用户洞察" aria-pressed="false">用户洞察</button>
+          <button class="chip" type="button" data-filter="社媒数据" aria-pressed="false">社媒数据</button>
+          <button class="chip" type="button" data-filter="企业研究" aria-pressed="false">企业研究</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1229,6 +1231,62 @@
         stars: "https://github.com/liangdabiao/market-insight-claude-skill/stargazers",
         source: "https://linux.do/t/topic/1535852",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "Bright-Data-MCP-Claude-Skill-deep-research",
+        author: "liangdabiao",
+        oneLiner: "将 Bright Data MCP 与 DuckDuckGo 搜索整合进 Claude Code Skill 的深度电商与竞品调研项目，包含 research-brightdata 与 ducksearch 两个子技能，用于采集带反爬保护或 JS 渲染的公开网页数据并产出结构化市场报告。",
+        tags: ["电商调研", "Bright Data MCP", "网页抓取", "反爬绕过", "DuckDuckGo", "深度调研", "市场分析"],
+        prerequisites: ["Bright Data API 密钥及 MCP 额度", "支持 SKILL.md 与 MCP 工具的 Agent 环境", "ducksearch 需 Node.js/npx 环境"],
+        useCases: ["面向亚马逊等电商平台调研品类规模、畅销榜与品牌份额", "突破反爬或 JS 渲染限制采集商品参数导出 JSON/Markdown", "持续跟踪竞品定价、评论趋势与供应链线索", "先用 ducksearch 低成本初搜再用 Bright Data 深采"],
+        limitations: ["强依赖付费 Bright Data MCP 配额；无密钥时仅可用 ducksearch", "无独立 LICENSE 文件且 README 未声明协议", "须遵守目标站点 robots.txt、服务条款与数据合规边界"],
+        detail: "docs/skills/bright-data-mcp-claude-skill-deep-research.md",
+        repository: "https://github.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research",
+        stars: "https://github.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research/stargazers",
+        source: "https://linux.do/t/topic/1508653",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "tikhub_api_skill",
+        author: "liangdabiao",
+        oneLiner: "将 TikHub OpenAPI V5.3.1（1067 个接口、51 个分类）直接封装为根目录自包含的 Agent Skill（tikhub-api-helper），支持用中英文按本地规范查端点、查参数并发起调用，覆盖抖音、TikTok、小红书、B 站、YouTube、X 与 Reddit 等平台公开数据。",
+        tags: ["社媒数据", "TikHub API", "抖音", "小红书", "TikTok", "OpenAPI", "内容分析"],
+        prerequisites: ["Python 运行环境", "TikHub API Token（TIKHUB_API_TOKEN，免鉴权接口加 --no-auth）", "大陆网络访问受限时加 --china 切至 api.tikhub.dev"],
+        useCases: ["按中英文意图离线检索本地 openapi.json 端点与参数", "采集抖音、TikTok、小红书、B 站、YouTube 等平台公开数据", "配合深度调研工作流追踪社交舆情、热榜与竞品账号", "通过 --summary 或 --output 导出避免大响应撑爆上下文"],
+        limitations: ["除免鉴权接口外均按次计费，默认禁用自动重试防重复扣费", "无独立 LICENSE 文件与 .gitignore，README 声明仅供学习参考", "各平台字段与响应结构不同，调用前须先用 detail: 核对"],
+        detail: "docs/skills/tikhub-api-skill.md",
+        repository: "https://github.com/liangdabiao/tikhub_api_skill",
+        stars: "https://github.com/liangdabiao/tikhub_api_skill/stargazers",
+        source: "https://linux.do/t/topic/1440729",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "exa-research-mcp-skill",
+        author: "liangdabiao",
+        oneLiner: "面向 B2B、外贸、制造业与新能源赛道的 Exa MCP 研究技能集，提供 company-research、foreign-trade-research、renewable-market-research 与 effective-harnesses 四个跨平台可移植技能，强调子代理上下文隔离、证据溯源与长任务断点续跑。",
+        tags: ["企业研究", "外贸调研", "Exa MCP", "竞品分析", "B2B", "新能源市场", "长任务框架"],
+        prerequisites: ["支持 SKILL.md 的 Agent 环境（skills/ 兼容 Codex 与 Claude Code）", "有效的 Exa MCP 服务与调用额度", "新能源搜索编排脚本需 Python 环境"],
+        useCases: ["B2B 客户与竞争对手企业背景、新闻及财务信息收集", "外贸企业切入目标国前分析品牌、工厂与经销商竞争格局", "海外风电、光伏、储能国别市场循证分析与项目台账去重", "借助 effective-harnesses 用 feature_list.json 管理长任务断点"],
+        limitations: ["公司与市场检索依赖付费 Exa MCP 额度及准确工具名映射", "公开检索难覆盖非公开财务或闭门招投标细节", "无独立 LICENSE 文件，声明仅用于合法授权研究与教育实践"],
+        detail: "docs/skills/exa-research-mcp-skill.md",
+        repository: "https://github.com/liangdabiao/exa-research-mcp-skill",
+        stars: "https://github.com/liangdabiao/exa-research-mcp-skill/stargazers",
+        source: "https://linux.do/t/topic/1557798",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "simple_claude_deep_research_agent",
+        author: "liangdabiao",
+        oneLiner: "参考 Anthropic 官方 multi-agent 研究提示词拆解出的轻量多智能体调研模板，以“主导代理 + 并行子代理 + 引用代理”三角色 SKILL.md 演示如何零代码快速搭建可运行的深度研究工作流。",
+        tags: ["深度调研", "多 Agent", "教学模板", "研究报告", "引用生成", "Playwright"],
+        prerequisites: ["支持 SKILL.md 与子代理机制的 Agent 环境", "可用 web_search / web_fetch 能力（动态页面可选 Playwright MCP）", "仓内主技能名与第 13 条 deep-research 重名，安装须注意隔离"],
+        useCases: ["学习需求 Markdown 演化为三角色协作技能的最小架构", "按简单/广度/深度三类问题自动调配 1–6 个并行子代理", "与 tikhub_api_skill 等垂域技能拼装轻量社媒调研智能体", "研究成稿后单独触发 citations 检查并补齐来源引用"],
+        limitations: ["定位为教育演示模板，不含自托管搜索或本地文档混合输入", "主技能名与已有 deep-research 重名，不宜直接全局覆盖安装", "仅依赖 Web 工具，强反爬或私有数据源须另接 MCP"],
+        detail: "docs/skills/simple-claude-deep-research-agent.md",
+        repository: "https://github.com/liangdabiao/simple_claude_deep_research_agent",
+        stars: "https://github.com/liangdabiao/simple_claude_deep_research_agent/stargazers",
+        source: "https://linux.do/t/topic/1375693",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1240,8 +1298,10 @@
       "awesome-ppt-skills": "2026-06-08",
       "banana-slides": "2026-06-08",
       "bb-browser": "2026-06-16",
+      "Bright-Data-MCP-Claude-Skill-deep-research": "2026-12-07",
       "CLI-Anything": "2026-06-16",
       "deep-research": "2026-06-12",
+      "exa-research-mcp-skill": "2026-12-07",
       "gathered-scenes-zine-skill": "2026-08-17",
       "gc-minimal-zine-poster-v0-3": "2026-08-17",
       "GenericAgent": "2026-06-09",
@@ -1260,8 +1320,10 @@
       "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
       "sif-amazon-research": "2026-12-07",
+      "simple_claude_deep_research_agent": "2026-12-07",
       "smy-seedance-storyboard": "2026-11-26",
       "thesis-defense-pptx-skill": "2026-06-08",
+      "tikhub_api_skill": "2026-12-07",
       "variant-clone-factory": "2026-07-24",
       "video-skills-toolkit": "2026-08-19",
       "wechat-article-reader": "2026-06-09",
@@ -1276,8 +1338,10 @@
       "stevenjinlong/awesome-ppt-skills": 75,
       "Anionex/banana-slides": 16150,
       "epiral/bb-browser": 6263,
+      "liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research": 53,
       "HKUDS/CLI-Anything": 71653,
       "hoolulu/deep-research": 623,
+      "liangdabiao/exa-research-mcp-skill": 121,
       "Zeejay0/gathered-scenes-zine-skill": 5738,
       "LiamGvchi/gc-minimal-zine-poster": 7591,
       "lsdefine/GenericAgent": 14526,
@@ -1296,8 +1360,10 @@
       "forguse/ref-to-pptx-skill": 687,
       "liangdabiao/seedance-storyboard-generator-realman": 303,
       "liangdabiao/sif-amazon-research": 36,
+      "liangdabiao/simple_claude_deep_research_agent": 37,
       "liangdabiao/smy-seedance-storyboard": 303,
       "zouchenzhen/thesis-defense-pptx-skill": 287,
+      "liangdabiao/tikhub_api_skill": 149,
       "lulistart/variant-clone-factory": 39,
       "liangdabiao/video-skills-toolkit": 216,
       "jeffchan813/wechat-article-reader": 4,

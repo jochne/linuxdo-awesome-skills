@@ -1,0 +1,71 @@
+{
+  "id": "exa-research-mcp-skill",
+  "name": "exa-research-mcp-skill",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/exa-research-mcp-skill",
+  "detail_page": "docs/skills/exa-research-mcp-skill.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/exa-research-mcp-skill",
+    "https://raw.githubusercontent.com/liangdabiao/exa-research-mcp-skill/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/exa-research-mcp-skill/main/skills/company-research/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/exa-research-mcp-skill/main/skills/foreign-trade-research/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/exa-research-mcp-skill/main/skills/renewable-market-research/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/exa-research-mcp-skill/main/skills/effective-harnesses/SKILL.md",
+    "https://linux.do/t/topic/1557798"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "1557798",
+    "topic_url": "https://linux.do/t/topic/1557798",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README + 4 skills/*/SKILL.md files",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "企业研究",
+    "外贸调研",
+    "Exa MCP",
+    "竞品分析",
+    "B2B",
+    "新能源市场",
+    "长任务框架"
+  ],
+  "one_liner": "面向 B2B、外贸、制造业与新能源赛道的 Exa MCP 研究技能集，提供 company-research、foreign-trade-research、renewable-market-research 与 effective-harnesses 四个跨平台可移植技能，强调子代理上下文隔离、证据溯源与长任务断点续跑。",
+  "prerequisites": [
+    "支持 SKILL.md 的编码 Agent 环境（仓库在 skills/ 提供兼容 Codex、OpenClaw 与 Claude Code 的精简结构）",
+    "有效的 Exa MCP 服务连接与检索额度（company-research / foreign-trade-research 等依赖 Exa 高级搜索工具）",
+    "运行 renewable-market-research 编排与校验脚本需 Python 环境"
+  ],
+  "skill_description": {
+    "source": "README.md + skills/*/SKILL.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "由 4 个可移植研究工作流技能组成：① company-research 借助 Exa 高级搜索收集公司工商、新闻、财务与 LinkedIn 情报并隔离上下文；② foreign-trade-research 按五步法分析目标国产品竞争格局、品牌/工厂/经销商与定价渠道；③ renewable-market-research 面向海外风电、光伏、储能等清洁能源做循证市场情报、项目台账与采购窗口报告；④ effective-harnesses 通过 feature_list.json 管理长周期研究任务的分步推进与断点恢复。"
+  },
+  "use_cases": [
+    "做 B2B 或海外客户背调时快速收集目标公司背景、财务融资、团队动态与竞争对手列表",
+    "外贸企业或制造业切入目标国家前分析当地品牌商、制造厂与经销商格局、定价策略和进入门槛",
+    "针对海外风电、光伏、储能或电网项目开展多轮发现、项目台账去重与来源置信度核验，生成完整版与精简版国别市场报告",
+    "使用 effective-harnesses 把大型跨国市场研究拆解为多个独立 feature，支持多轮会话接力推进而不丢状态"
+  ],
+  "summary": "针对公司情报、外贸出海与产业市场研究设计的 Exa MCP 技能套件（无独立 LICENSE 文件，README 声明用于合法授权的企业研究、市场分析、教育与自动化实践）。仓库在 skills/ 下维护了 4 个标准可移植技能，明确限制仅使用 Exa 高级检索并强制通过子代理隔离搜索噪声，其中新能源国别研究还配有 search_orchestration.py 搜索编排与覆盖率校验脚本，以及可搭配使用的长任务断点管理框架 effective-harnesses。",
+  "workflow": [
+    "确认 Exa MCP 就绪后，按任务选择 company-research、foreign-trade-research 或 renewable-market-research",
+    "面对大型跨阶段研究项目，先调用 effective-harnesses 初始化 feature_list.json 拆分特征任务并追踪进度",
+    "由子代理在隔离上下文中执行 Exa 高级搜索，提炼结构化事实（带 URL 来源、访问时间、置信度与不确定性标注）后返回主对话",
+    "多轮扩充前沿线索与项目台账去重（新能源研究可运行 search_orchestration.py plan/validate 校验维度覆盖）",
+    "整合产出可追溯的企业背调报告、外贸竞争格局分析或全量/精简版新能源国别市场研究报告（含策略简报可选输出）"
+  ],
+  "limitations": [
+    "公司情报、外贸调研与新能源搜索高度依赖 Exa MCP 服务质量与调用额度；各子技能分别要求特定的 Exa 工具名称（如 web_search_advanced 或 web_search_advanced_exa）",
+    "公开网页搜索无法保证拿全未公开的私人企业财务或闭门招投标细节，仍须结合正式尽调核实",
+    "仓库根目录无独立 LICENSE 文件，README 提示仅用于合法授权的企业研究、市场分析与教育实践，商业分发前须确认授权"
+  ],
+  "notes": [
+    "作者 liangdabiao，在话题 1557798 中把该仓库定位为“补齐产业与公司调研拼图”，与 Bright Data 电商调研（第 34 条）、TikHub 社媒调研（第 35 条）形成互补。",
+    "仓库同时保留 .claude/skills/ 与可移植的 skills/（含 agents/openai.yaml），其中 renewable-market-research 为新增于 skills/ 的重磅工作流，effective-harnesses 可独立作长任务骨架使用。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 1557798 当前可公开访问。"
+  ]
+}

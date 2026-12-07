@@ -1,0 +1,69 @@
+{
+  "id": "Bright-Data-MCP-Claude-Skill-deep-research",
+  "name": "Bright-Data-MCP-Claude-Skill-deep-research",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research",
+  "detail_page": "docs/skills/bright-data-mcp-claude-skill-deep-research.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research",
+    "https://raw.githubusercontent.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research/main/.claude/skills/research-brightdata/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research/main/.claude/skills/ducksearch/SKILL.md",
+    "https://linux.do/t/topic/1508653"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "1508653",
+    "topic_url": "https://linux.do/t/topic/1508653",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/.claude/skills/*/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "电商调研",
+    "Bright Data MCP",
+    "网页抓取",
+    "反爬绕过",
+    "DuckDuckGo",
+    "深度调研",
+    "市场分析"
+  ],
+  "one_liner": "将 Bright Data MCP 与 DuckDuckGo 搜索整合进 Claude Code Skill 的深度电商与竞品调研项目，包含 research-brightdata 与 ducksearch 两个子技能，用于采集带反爬保护或 JS 渲染的公开网页数据并产出结构化市场报告。",
+  "prerequisites": [
+    "有效的 Bright Data API 密钥及对应 MCP 额度（配合 .mcp.json 使用）",
+    "支持 SKILL.md 与 MCP 工具的编码 Agent 环境",
+    "使用辅助子技能 ducksearch 需具备 Node.js/npx 环境"
+  ],
+  "skill_description": {
+    "source": ".claude/skills/research-brightdata/SKILL.md + ducksearch/SKILL.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "由两个配套技能组成：① research-brightdata 基于 Bright Data MCP 工具链提供搜索发现、反爬抓取、结构化提取与浏览器自动化调研流程，适合市场分析、竞品情报、价格监控与商品采集；② ducksearch 封装 npx ducksearch CLI，用 DuckDuckGo 执行网页检索与正文提取。"
+  },
+  "use_cases": [
+    "面向亚马逊等电商平台开展品类市场规模、畅销榜单、价格带与品牌份额调研",
+    "突破目标站点反爬限制或 JS 动态渲染页面，批量采集商品参数并导出 JSON/Markdown",
+    "持续跟踪竞品定价变化、产品评论趋势与供应链线索",
+    "先用 ducksearch 低成本快速检索公开信息，再用 Bright Data MCP 对重点站点深度抓取"
+  ],
+  "summary": "基于“官方专业抓取交由 MCP、调研方法论交由 Skill”分工思路构建的电商与网页深度调研仓库（无独立 LICENSE 文件，README 未声明开源协议）。仓内包含 research-brightdata 与 ducksearch 两个子技能及 3D 打印机、便携储能电源等示范报告，可在启用 Bright Data MCP 代理与浏览器自动化能力后，对电商及公开网页数据进行结构化采集、校验与多维度市场分析。",
+  "workflow": [
+    "配置个人 Bright Data API 密钥并校验 .mcp.json 中的 MCP 服务连接（本地不复用仓库自带示例配置中的任何凭证）",
+    "先通过 ducksearch 或搜索类工具定位目标品类、热销商品及核心页面 URL",
+    "触发 research-brightdata 调用 Bright Data MCP 执行防反爬抓取、动态页面渲染读取与结构化字段提取",
+    "汇总校验采集到的数据，输出类似仓库示例的 Markdown 市场分析报告与 JSON 结构化数据文件"
+  ],
+  "limitations": [
+    "依赖付费 Bright Data 商业 MCP 服务与配额；不配置个人有效密钥时仅能使用基础 DuckDuckGo 搜索子技能",
+    "仓库根目录无独立 LICENSE 文件且 README 未写明开源协议，二次分发或商用前须先核实",
+    "须严格遵守目标站点 robots.txt、服务条款与数据合规边界，控制抓取频率且不得滥用个人隐私数据",
+    "仓库本身包含 .mcp.json 配置文件，本地接入时应使用自己签发的密钥并避免回传或泄露凭证"
+  ],
+  "notes": [
+    "作者 liangdabiao，在话题 1508653 中提出“MCP 由服务商提供、方法论用 Skill 沉淀”的分层思路，把此前用 TikHub 做社媒调研的方案拓展到电商与通用反爬抓取场景。",
+    "与 deep-research 的区别：deep-research 面向通用网页与本地资料分析；本仓库专为强反爬电商站点与结构化商品采集搭配 Bright Data MCP。",
+    "安全约定：仓库不读取、不转存原仓库 .mcp.json 中的任何密钥字段；帖子原文仅用于提炼要点，不保存原文。"
+  ]
+}

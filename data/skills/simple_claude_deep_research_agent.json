@@ -1,0 +1,70 @@
+{
+  "id": "simple_claude_deep_research_agent",
+  "name": "simple_claude_deep_research_agent",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/simple_claude_deep_research_agent",
+  "detail_page": "docs/skills/simple-claude-deep-research-agent.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/simple_claude_deep_research_agent",
+    "https://raw.githubusercontent.com/liangdabiao/simple_claude_deep_research_agent/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/simple_claude_deep_research_agent/main/.claude/skills/deep-research/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/simple_claude_deep_research_agent/main/.claude/skills/research-subagent/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/simple_claude_deep_research_agent/main/.claude/skills/citations/SKILL.md",
+    "https://linux.do/t/topic/1375693"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "1375693",
+    "topic_url": "https://linux.do/t/topic/1375693",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/.claude/skills/*/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "深度调研",
+    "多 Agent",
+    "教学模板",
+    "研究报告",
+    "引用生成",
+    "Playwright"
+  ],
+  "one_liner": "参考 Anthropic 官方 multi-agent 研究提示词拆解出的轻量多智能体调研模板，以“主导代理 + 并行子代理 + 引用代理”三角色 SKILL.md 演示如何零代码快速搭建可运行的深度研究工作流。",
+  "prerequisites": [
+    "支持 SKILL.md 与子代理机制的编码 Agent 环境，以及 web_search / web_fetch 联网能力",
+    "访问动态 JS 渲染页面时可选配置 Playwright MCP",
+    "注意仓内子技能名为 deep-research，若本机已安装同名技能（如第 13 条 hoolulu/deep-research）需避免命名冲突"
+  ],
+  "skill_description": {
+    "source": "README.md + .claude/skills/*/SKILL.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "由三个极简协同技能组成的多智能体深度研究示例：① deep-research 作为主导代理拆分问题类型并分配研究预算；② research-subagent 作为内部并行子代理使用 web_search、web_fetch 与 Playwright MCP 执行调研（单子代理硬上限 20 次工具调用）；③ citations 在成稿后专门负责补齐规范引用标注。"
+  },
+  "use_cases": [
+    "学习如何只用需求 Markdown 与 Claude Cookbooks 提示词搭建主从多 Agent 调研工作流",
+    "面向简单事实（1 子代理）、多主题横向对比（3 子代理）或多视角复杂问题（4–6 子代理）自动分流研究",
+    "作为基础研究底座与 tikhub_api_skill 等垂域取数技能组合，拼装社媒或细分领域调研智能体",
+    "调研初稿完成后单独调用 citations 技能检查关键事实和统计数字并补齐来源引用"
+  ],
+  "summary": "源自 Anthropic claude-cookbooks 研究提示词模式的简化教学与起步模板仓库（无独立 LICENSE 文件，README 声明为教育目的演示项目）。仓内既保留 research_lead_agent.md / research_subagent.md / citations_agent.md 三份原始需求设计稿，也直接给出了编排完成的 .claude/skills/{deep-research, research-subagent, citations}/SKILL.md，按查询复杂度调配 1–6 个并行子代理并设置严格工具调用预算（上限 20 次），适合初学者理解和二次改造多代理调研架构。",
+  "workflow": [
+    "参考仓内 3 份需求 Markdown 理解“主导规划—并行子代理—独立加引用”的分工模式",
+    "使用 deep-research 或 @deep-research 发起研究问题（注意 README 提示不要使用斜杠命令 /deep-research）",
+    "主导代理将问题判为直接查询、广度优先或深度优先三类，并按 1–6 个子代理与 3–20 次工具调用预算并行派单",
+    "子代理优先用 web_search + web_fetch 抓静态网页，遇到动态渲染站点切换 Playwright MCP，并将发现传回主导代理综合",
+    "如有需要，进一步调用 citations 技能为研究报告补充关键统计、引文与来源标注"
+  ],
+  "limitations": [
+    "定位为中等复杂度教学起步模板，不具备第 13 条 deep-research（hoolulu/deep-research）的 SearXNG/Scrapling 自托管链路、19 种语言自适应或本地 PDF/DOCX 混合读取",
+    "仓内主技能名称同样为 deep-research，直接全局安装会与已有同名技能冲突",
+    "仅依赖 Web 工具（不支持 GDrive、Gmail 等企业内部数据源），静态反爬站或付费数据库仍须外接额外工具",
+    "仓库根目录无独立 LICENSE 文件，README 标注为“用于教育目的的演示项目”"
+  ],
+  "notes": [
+    "作者 liangdabiao，在话题 1375693 中结合 Anthropic claude-cookbooks 提示词演示如何用“需求 Markdown + /init + skills”极简流程从零生成多智能体系统。",
+    "关联条目：与第 35 条 tikhub_api_skill 在话题 1440729 中曾被组合成“社媒 + 深度调研”双技能智能体；与第 13 条 hoolulu/deep-research 同领域且技能名重名，生产深度报告建议优先用第 13 条，本条更适合作为教学样本与轻量多代理骨架参考。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 1375693 当前可公开访问。"
+  ]
+}
