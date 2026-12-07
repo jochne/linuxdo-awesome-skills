@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">42</strong>
+          <strong id="skill-count">43</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">42</strong>
+          <strong id="source-count">43</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -759,6 +759,7 @@
           <button class="chip" type="button" data-filter="数据库" aria-pressed="false">数据库</button>
           <button class="chip" type="button" data-filter="工程决策" aria-pressed="false">工程决策</button>
           <button class="chip" type="button" data-filter="UI 设计" aria-pressed="false">UI 设计</button>
+          <button class="chip" type="button" data-filter="提示词优化" aria-pressed="false">提示词优化</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1362,6 +1363,20 @@
         stars: "https://github.com/mobbin/skills/stargazers",
         source: "https://linux.do/t/topic/3311434/18",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "sharpen",
+        author: "poteto (Lauren Tan)",
+        oneLiner: "土豆姐（@poteto / Lauren Tan）pstack 插件中的通用提示词深化技能（MIT）：把任务变“更深”而非“更大”——先追问顶尖专家视角、一手原始材料、具体工具与外部客观验收标准，再重写为可直接交给 Agent 实测与执行的提示词。",
+        tags: ["提示词优化", "任务深化", "第一性原理", "pstack", "元技能", "通用工作流", "MIT"],
+        prerequisites: ["一段待深化的粗糙需求或初始提示词", "支持 SKILL.md 与显式命令 /sharpen 的 Agent 环境", "零外部 API、脚本或 MCP 密钥依赖"],
+        useCases: ["动手前逼出领域顶尖专家会做而自己没提的关键动作", "纠正 Agent 只看二手摘要的惯性，指定一手原始材料起点", "补齐脱离主观感觉的外部客观验证标准与具体工具方法", "把可实验判定的技术选型交给原型，仅保留产品偏好给人决定"],
+        limitations: ["显式调用的元技能（disable-model-invocation: true），不含领域执行代码", "深化后强调一手核查与原型验证，执行耗时更高，不适合过碎小事"],
+        detail: "docs/skills/sharpen.md",
+        repository: "https://github.com/cursor/plugins",
+        stars: "https://github.com/cursor/plugins/stargazers",
+        source: "https://linux.do/t/topic/3311434/32",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1397,6 +1412,7 @@
       "realistic-portrait-video": "2026-12-07",
       "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
+      "sharpen": "2026-12-08",
       "sif-amazon-research": "2026-12-07",
       "simple_claude_deep_research_agent": "2026-12-07",
       "smy-seedance-storyboard": "2026-11-26",
@@ -1436,6 +1452,7 @@
       "liangdabiao/market-insight-claude-skill": 172,
       "jackwener/OpenCLI": 31980,
       "ZzzLc0405/photo-abstract-editorial": 6198,
+      "cursor/plugins": 22247,
       "hugohe3/ppt-master": 82992,
       "LifelongLazyLearner/qu-ai-wei": 934,
       "liangdabiao/realistic-portrait-video": 24,

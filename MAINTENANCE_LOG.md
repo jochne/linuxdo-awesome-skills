@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–42 条）
+## 条目维护记录（第 1–43 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -199,3 +199,9 @@
 - 定位要点：Mobbin 官方 MCP 与 UI/UX 设计技能套件，经托管 Streamable HTTP 端点 `https://api.mobbin.com/mcp` 检索 60 万+ 真实上线 App/Web 屏幕、多步流程与网站区块，并由 `best-practices`、`search`、`redesign-screen` 与 `plain-writing` 规范改版流程（在宿主自身设计体系内改良界面并输出前后对比图与真实屏幕证据）。区别于 1:1 像素还原 `image-to-code-skill` 与整站复刻 `variant-clone-factory`。
 - 许可与边界：两仓库均采用 `MIT` 协议（附独立 `LICENSE` 文件）；强依赖付费 Mobbin Pro/Team/Enterprise 订阅与浏览器 OAuth 鉴权，`platform` 筛选仅支持 `ios` 与 `web`（Android 需采用 iOS 参考并注明）。
 - 本机安装：暂未经 `skills-manager-cli` 全局安装，避免 `search`/`best-practices`/`plain-writing` 等泛化命名污染且需付费 Mobbin OAuth 账号；推荐使用原生插件市场（如 Antigravity Partner Plugin `antigravity-plugins-partners/plugin/mobbin`）或按需接入 Magpie。
+
+### 43. `sharpen`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 32 楼（`cy9527` 推荐土豆姐的万能提示词 skill `sharpen`），canonical 仓库为 `cursor/plugins`（`pstack/skills/sharpen/SKILL.md`，作者 `@poteto` / Lauren Tan），内容基于推荐回复与 `pstack/skills/sharpen/SKILL.md`、`pstack/README.md`、`pstack/LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：`pstack` 插件内通用的任务深化元技能（`disable-model-invocation: true`，通过 `/sharpen` 显式调用），贯彻“Make a task deeper, not bigger”原则，先逼出专家隐含动作、一手原始材料、具体工具方法和外部客观验收标准，再将粗糙任务重写为“能实验验证的选择先做原型推荐、只留产品偏好给人拍板”的高质量执行提示词，零外部依赖。区别于治理规则文件结构的 `agents-progressive-disclosure` 与润色中文成稿的 `qu-ai-wei`。
+- 许可与边界：`pstack` 目录采用 `MIT License`（附 `pstack/LICENSE`，Copyright 2026 Lauren Tan）；仅负责深化提示词而不含领域实现代码，且因鼓励读取一手源码并运行原型实验，不适合极简单琐事。
+- 本机安装：`sharpen` 已于 2026-12-08 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

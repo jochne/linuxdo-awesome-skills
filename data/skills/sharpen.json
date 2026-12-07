@@ -1,0 +1,70 @@
+{
+  "id": "sharpen",
+  "name": "sharpen",
+  "author": "poteto (Lauren Tan)",
+  "language": "zh-CN",
+  "repository": "https://github.com/cursor/plugins",
+  "detail_page": "docs/skills/sharpen.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/cursor/plugins",
+    "https://raw.githubusercontent.com/cursor/plugins/main/pstack/skills/sharpen/SKILL.md",
+    "https://raw.githubusercontent.com/cursor/plugins/main/pstack/README.md",
+    "https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE",
+    "https://linux.do/t/topic/3311434/32"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "topic_url": "https://linux.do/t/topic/3311434/32",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub cursor/plugins pstack/skills/sharpen/SKILL.md",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "提示词优化",
+    "任务深化",
+    "第一性原理",
+    "pstack",
+    "元技能",
+    "通用工作流",
+    "MIT"
+  ],
+  "one_liner": "土豆姐（@poteto / Lauren Tan）pstack 插件中的通用提示词深化技能（MIT）：把任务变“更深”而非“更大”——先追问顶尖专家视角、一手原始材料、具体工具与外部客观验收标准，再重写为可直接交给 Agent 实测与执行的提示词。",
+  "prerequisites": [
+    "一段待深化或容易被 AI 敷衍了事的任务描述或初始提示词",
+    "支持 SKILL.md 与显式命令调用（/sharpen）的编码/通用 Agent 环境",
+    "零外部 API、脚本或 MCP 密钥依赖"
+  ],
+  "skill_description": {
+    "source": "pstack/skills/sharpen/SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "让任务变得更深而非更大，随后重写提示词（Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.）。设置 disable-model-invocation: true，需用户显式调用。"
+  },
+  "use_cases": [
+    "接手模糊的编程、排查、调研或写作需求时，在动手前强制挖出领域专家会做的深度动作",
+    "纠正 AI 只读二手摘要、跳过原码或原始材料导致结论流于表面的惯性",
+    "将任何主观口头要求补齐具体工具方法与脱离人和模型主观打分的客观验证手段",
+    "把“能靠实验/原型验证的选择”与“只能由人拍板的产品/偏好取舍”清晰分开后再交由 Agent 执行"
+  ],
+  "summary": "源自前 Meta/Netflix 及 Cursor 工程师、React 核心团队成员 Lauren Tan（@poteto，社区常称土豆姐）开源工作流插件 pstack 的轻量元技能（pstack 目录采用 MIT License，附独立 LICENSE）。全篇核心只围绕一条原则：“让任务变得更深，而不是更大（deeper, not bigger）”。在正式重写提示词之前，强制 Agent 先回答四个问题：顶尖专家会做而用户未提到的关键动作、比二手综述更底层的原始一手材料、具体方法与工具、以及脱离人机双方主观感觉的外部客观验收依据；最后再生成可执行、带原型实测要求的深化提示词。",
+  "workflow": [
+    "用户显式触发 /sharpen 并输入初步任务想法或粗糙提示词（因设置了 disable-model-invocation: true，不会在后台擅自自动触发）",
+    "拆解深度缺口：先列出领域顶尖专业人士会做但当前需求尚未提及的动作",
+    "回溯一手输入：指出最原始的材料起点，替换已经被人消化加工过的二手摘要",
+    "明确工具与客观判据：列出应使用的具体专业工具方法，以及除“你我”之外能证明做对的外部客观信号",
+    "重写执行提示词：把上述四步合并为精准 Prompt，要求 Agent 对可实验判定的选型先做原型并基于观测给出推荐，将不可实验的产品与偏好决定交回给用户"
+  ],
+  "limitations": [
+    "定位为显式调用的提示词深化元技能（disable-model-invocation: true），只负责把粗糙任务重写为深度可验证 Prompt，本身不含领域执行代码",
+    "改写后的深度提示词往往要求直接检索一手源码、日志或制作对比原型，会带来更高的时间与上下文成本，不适合极简单的一句话琐事"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 32 楼（cy9527 推荐土豆姐的万能提示词 skill sharpen）；canonical 源码位于 cursor/plugins 仓库下的 pstack/skills/sharpen/SKILL.md（MIT 协议，Copyright 2026 Lauren Tan）。",
+    "pstack 插件内共包含 60 个工程与工作流技能（architect、interrogate、why、tdd、unslop 等），本条专注收录并单独安装其中普适度最高的 sharpen 提示词技能。",
+    "与 agents-progressive-disclosure 的区别：前者治理仓库内臃肿的 AGENTS.md/CLAUDE.md 规则文件结构；sharpen 面向单次具体任务的提示词深化与验收标准重塑。",
+    "与 qu-ai-wei 的区别：qu-ai-wei 专注于简体中文成稿润色去 AI 味；sharpen 作用于任务执行前的需求升维与实测化改写。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

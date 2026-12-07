@@ -53,3 +53,4 @@
 - 新增第四十条 `dbx`，补充轻量跨平台多数据库客户端、内置 `@dbx-app/mcp-server`、官方 `dbx` Skill 与签名沙箱插件生态收录
 - 新增第四十一条 `write-notes-like-deepseek`，补充源自 DeepSeek Harness 的仓库级工程决策笔记（`.agents/notes/` 脚本门禁、封存归档与脱机 HTML 看板）技能收录
 - 新增第四十二条 `mobbin-skills`，补充 Mobbin 官方云端 MCP（60 万+ 真实产品界面/流程/区块检索）与 4 项有据界面改版官方技能套件收录
+- 新增第四十三条 `sharpen`，补充 `@poteto`（Lauren Tan）`pstack` 中的通用 `/sharpen` 提示词深化与外部客观验收重塑元技能收录
