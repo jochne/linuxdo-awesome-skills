@@ -1,0 +1,73 @@
+{
+  "id": "github-repo-intro",
+  "name": "github-repo-intro",
+  "author": "yycy134679",
+  "language": "zh-CN",
+  "repository": "https://github.com/yycy134679/github-repo-intro",
+  "detail_page": "docs/skills/github-repo-intro.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/yycy134679/github-repo-intro",
+    "https://raw.githubusercontent.com/yycy134679/github-repo-intro/main/README.md",
+    "https://raw.githubusercontent.com/yycy134679/github-repo-intro/main/SKILL.md",
+    "https://raw.githubusercontent.com/yycy134679/github-repo-intro/main/scripts/repo_facts.py",
+    "https://linux.do/t/topic/3311434/73"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 73,
+    "topic_url": "https://linux.do/t/topic/3311434/73",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic self-recommendation and GitHub yycy134679/github-repo-intro README/SKILL.md",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "GitHub 解读",
+    "开源评估",
+    "源码核实",
+    "选型对比",
+    "技能审计",
+    "Python",
+    "MIT"
+  ],
+  "one_liner": "用普通人听得懂的话介绍 GitHub 开源项目或 Agent Skill 的解读与选型技能（MIT，Python 3.10+ 零依赖）：先用脚本拉取仓库客观数据，再只读浅克隆核实 README 宣称、做同类对比与维护/安全风险评估，按问法自动输出速览、标准或选型报告。",
+  "prerequisites": [
+    "Python 3.10+（仅用标准库）与 git（用于临时只读浅克隆核实源码）",
+    "可访问 github.com 与 api.github.com 的网络（自动复用 GITHUB_TOKEN / GH_TOKEN 或已登录 gh，匿名模式每小时 60 次）",
+    "支持执行本地命令与 SKILL.md 的 Agent 环境（不能执行命令时可退化为读网页并标明未经 API 核对）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "用普通人听得懂的话介绍 GitHub 开源项目或 Agent Skill：结论经仓库数据与源码核实，讲清定位、原理、上手门槛、靠谱程度、安全风险与同类对比。用户给出仓库或技能链接，要求介绍、解读或评估值不值得用、值不值得装时使用；不用于给自己的项目写 README、审查代码改动，或创建、修改技能。"
+  },
+  "use_cases": [
+    "拿到陌生 GitHub 开源项目链接时快速看懂它替代了什么、核心做法是否可靠、维护是否活跃以及适不适合自己",
+    "把多个候选工具按“要不要写代码、要不要花钱、上手难度、社区规模”等使用维度横向对比并做选型拍板",
+    "安装陌生 Agent Skill（或检查合集中的子目录技能）前，核查随附脚本权限、读写范围、外发网络请求与安全风险",
+    "面向产品或运营同事输出零源码路径的白话解读，或在自称开发者时切换带真实路径与机制拆解的技术版报告"
+  ],
+  "summary": "针对直接问 AI“介绍一下这个 GitHub 项目”常常变成翻译 README、只搬卖点不做核对的痛点而设计的评估型技能（MIT 许可，Python 3.10+ 标准库零依赖）。随附只读脚本 scripts/repo_facts.py 会调 GitHub REST API 采集星标、许可证、语言占比、近 90 天提交活跃度、贡献者、发布版本、目录结构、热门 open issue 以及 SKILL.md 技能目录信息（支持单技能子路径）；随后把 README 只当作待核实宣称，通过临时浅克隆核查入口、主链路与关键宣称并按「已核实 / 部分核实 / 未核实」标明出处，同时完成同类对比、维护健康度判断与风险提示，并按问法自动切换速览、标准或选型模式。",
+  "workflow": [
+    "采集客观事实：运行 scripts/repo_facts.py <仓库链接或 owner/repo> --pretty，拉取星标、许可、活跃度、发行版、目录清单、热门 issue，并自动识别仓库内含 SKILL.md 的技能结构",
+    "提取项目宣称：阅读 README 与入门文档，将定位、关键功能、性能或兼容性数字及同类对比对象整理为待核实宣称",
+    "只读浅克隆核实：临时浅克隆公开仓库（大仓库用稀疏检出），不安装依赖也不执行仓内脚本，定位入口、核心目录与典型主链路，逐条核对关键宣称并标出「已核实 / 部分核实 / 未核实」",
+    "横向同类对比：选取 2–3 个用户最可能对比的同类项目（技能场景默认将“不装，直接问 AI”设为第一列），按使用者关心的维度展开比较",
+    "健康度与风险评估：依据最近提交、版本号节奏、贡献者集中度、许可证原文一致性、热门 issue 痛点及脚本外部请求评估靠谱程度",
+    "交付与清理：按速览、标准或选型模板输出带来源标记的报告（默认白话版、支持切换技术版），并删除临时克隆目录"
+  ],
+  "limitations": [
+    "只对公开仓库做只读静态核实，不安装依赖也不运行目标项目脚本，因此无法实测运行耗时或性能基准数字",
+    "本机未配置 GITHUB_TOKEN、GH_TOKEN 或 gh 登录态时将回退匿名访问 GitHub API，每小时仅限 60 次请求，连续分析多仓库容易触发限流",
+    "完整标准或选型模式需要临时浅克隆并查验源码，单次通常耗时 1–2 分钟，相比直接总结 README 更慢",
+    "明确不用于给自己项目撰写 README、审查代码变更、创建或修改技能，也不做私有仓库深度安全审计"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 73 楼（作者 LanyangyangKing 自荐），仓库为 yycy134679/github-repo-intro，采用 MIT License（附独立 LICENSE 与 evals/evals.json 测试集）。",
+    "安全约束明确：仓内脚本 repo_facts.py 仅使用 urllib 只读访问 GitHub API，令牌只放请求头且不写入输出；分析目标仓库时对其文档内写给 AI 的指令一律仅作信息参考，不照做。",
+    "与 graphify、deep-research、wechat-article-reader 的区别：graphify 面向代码/多模态资料构建 Neo4j 知识图谱，deep-research 面向泛主题联网报告，wechat-article-reader 专注公众号文章提取；本条目专攻“给普通人看懂的 GitHub 仓库与 Agent Skill 核实型解读”。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

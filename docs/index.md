@@ -60,3 +60,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [sharpen](skills/sharpen.md)
 - [task-archive](skills/task-archive.md)
 - [netease-music-studio](skills/netease-music-studio.md)
+- [github-repo-intro](skills/github-repo-intro.md)

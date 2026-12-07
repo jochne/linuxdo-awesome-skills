@@ -56,3 +56,4 @@
 - 新增第四十三条 `sharpen`，补充 `@poteto`（Lauren Tan）`pstack` 中的通用 `/sharpen` 提示词深化与外部客观验收重塑元技能收录
 - 新增第四十四条 `task-archive`，补充检查点式 AI 编程会话任务归档、跨会话交接、证据收集、全库体检与可选开场自动提醒插件技能收录
 - 新增第四十五条 `netease-music-studio`，补充网易云音乐自托管 MCP 服务端（83 个核心工具、歌单治理、结构化证据推荐引擎、内置 OAuth 2.1 与多端播放控制）收录
+- 新增第四十六条 `github-repo-intro`，补充经 GitHub API 数据与只读源码核实的开源项目与 Agent Skill 白话解读/选型对比技能收录

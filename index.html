@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">45</strong>
+          <strong id="skill-count">46</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">45</strong>
+          <strong id="source-count">46</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -762,6 +762,7 @@
           <button class="chip" type="button" data-filter="提示词优化" aria-pressed="false">提示词优化</button>
           <button class="chip" type="button" data-filter="任务归档" aria-pressed="false">任务归档</button>
           <button class="chip" type="button" data-filter="网易云音乐" aria-pressed="false">网易云音乐</button>
+          <button class="chip" type="button" data-filter="GitHub 解读" aria-pressed="false">GitHub 解读</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1407,6 +1408,20 @@
         stars: "https://github.com/hiSlowMo/netease-music-studio/stargazers",
         source: "https://linux.do/t/topic/3311434/47",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "github-repo-intro",
+        author: "yycy134679",
+        oneLiner: "用普通人听得懂的话介绍 GitHub 开源项目或 Agent Skill 的解读与选型技能（MIT，Python 3.10+ 零依赖）：先用脚本拉取仓库客观数据，再只读浅克隆核实 README 宣称、做同类对比与维护/安全风险评估，按问法自动输出速览、标准或选型报告。",
+        tags: ["GitHub 解读", "开源评估", "源码核实", "选型对比", "技能审计", "Python", "MIT"],
+        prerequisites: ["Python 3.10+（标准库零依赖）与 git（只读浅克隆）", "可访问 GitHub API 的网络（自动复用 gh/令牌，匿名限流）", "支持执行本地命令与 SKILL.md 的 Agent 环境"],
+        useCases: ["快速判断陌生开源项目替代了什么、是否还在活跃更新", "横向对比多个同类工具并针对使用场景给出选型结论", "安装 Agent Skill 前核查脚本行为、读写范围与外联风险", "面向非研发与开发者自动切换白话或技术视角报告"],
+        limitations: ["只读核查不装依赖也不运行目标项目，无法实测性能数字", "未配 GitHub 令牌时受 60 次/小时匿名限流，单次核实耗时约 1–2 分钟", "不用于撰写自家 README、代码审查、修改技能或深审私有库"],
+        detail: "docs/skills/github-repo-intro.md",
+        repository: "https://github.com/yycy134679/github-repo-intro",
+        stars: "https://github.com/yycy134679/github-repo-intro/stargazers",
+        source: "https://linux.do/t/topic/3311434/73",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1426,6 +1441,7 @@
       "gathered-scenes-zine-skill": "2026-08-17",
       "gc-minimal-zine-poster-v0-3": "2026-08-17",
       "GenericAgent": "2026-06-09",
+      "github-repo-intro": "2026-12-08",
       "glm-image-skills": "2026-12-07",
       "GordenPPTSkill": "2026-06-09",
       "gpt-image2-ppt-skills": "2026-06-08",
@@ -1474,6 +1490,7 @@
       "Zeejay0/gathered-scenes-zine-skill": 5738,
       "LiamGvchi/gc-minimal-zine-poster": 7591,
       "lsdefine/GenericAgent": 14526,
+      "yycy134679/github-repo-intro": 13,
       "liangdabiao/glm-image-skills": 123,
       "GordenSun/GordenPPTSkill": 4342,
       "JuneYaooo/gpt-image2-ppt-skills": 1521,

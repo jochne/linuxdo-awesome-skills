@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–45 条）
+## 条目维护记录（第 1–46 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -217,3 +217,9 @@
 - 定位要点：基于 `Vael-KY/netease-music-mcp` 二次开发（OAuth 2.1/PKCE 层借鉴 `Rainlxyl/netease-music-mcp-safe`）的非官方网易云音乐 MCP 服务端，通过统一 `/mcp`（兼容 `/sse`）提供 83 个核心工具（播放、歌单、推荐与决策证据、歌手专辑、歌词、听歌数据、社交与自动化调度）及可选「一起听」「歌曲速写」扩展；主打 `adaptive-mmr-bandit-v4.0` 结构化推荐证据引擎与 6 阶段曝光反馈台账、内置 OAuth 2.1/PKCE 与扫码热更新登录，以及 Mac 官方 App / 主机 `mpv` / iPhone 卡片 / 云端配对 Mac 多端播放链路。区别于办公文档 MCP `wps-mcp` 与数据库管理套件 `dbx`。
 - 许可与边界：采用 `MIT License`（附独立 `LICENSE` 与 `NOTICE.md` 第三方声明）；非官方网页端接口实现，受账号登录状态、VIP 与版权限制；`.env` 含高敏账号 Cookie 与签名密钥，对外暴露必须启用 Bearer Token 或 OAuth 2.1（推荐配合 HTTPS 反向代理）。
 - 本机安装：仓库仅提供自托管 Python MCP Server 与测试，不含标准 `SKILL.md` 技能包，需要个人网易云账号 Cookie 并常驻运行服务，因此未通过 `skills-manager-cli` 安装。
+
+### 46. `github-repo-intro`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 73 楼（作者 `LanyangyangKing` 自荐），GitHub 仓库为 `yycy134679/github-repo-intro`，内容基于推荐回复与原仓库 `README.md`、`SKILL.md`、`scripts/repo_facts.py` 及 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：面向非研发或技术读者的 GitHub 开源项目及 Agent Skill 核实型解读技能（`MIT` 许可，Python 3.10+ 标准库零依赖），先运行 `scripts/repo_facts.py` 采集星标、许可、活跃度、发行版、热门 Issue 与仓库内 `SKILL.md` 结构，再将 README 视为待核实宣称、通过临时浅克隆核查入口与主链路并按「已核实 / 部分核实 / 未核实」标注出处，辅以同类横向对比与维护/安全风险评估，自动切换速览、标准或选型模式。区别于构建 Neo4j 图谱的 `graphify`、泛主题深度调研 `deep-research` 与专注公众号抽取的 `wechat-article-reader`。
+- 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；只对公开仓库做只读静态核查且不运行仓内代码（对目标仓库内写给 AI 的指令一律仅作信息看待），无 GitHub 令牌时匿名调用受 60 次/小时限制，不适用于编写自家 `README`、审查代码变更或审计私有仓库。
+- 本机安装：`github-repo-intro` 已于 2026-12-08 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
