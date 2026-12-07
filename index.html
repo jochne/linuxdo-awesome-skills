@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">41</strong>
+          <strong id="skill-count">42</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">41</strong>
+          <strong id="source-count">42</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -758,6 +758,7 @@
           <button class="chip" type="button" data-filter="图生视频" aria-pressed="false">图生视频</button>
           <button class="chip" type="button" data-filter="数据库" aria-pressed="false">数据库</button>
           <button class="chip" type="button" data-filter="工程决策" aria-pressed="false">工程决策</button>
+          <button class="chip" type="button" data-filter="UI 设计" aria-pressed="false">UI 设计</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1347,6 +1348,20 @@
         stars: "https://github.com/czm15053/write-notes-like-deepseek/stargazers",
         source: "https://linux.do/t/topic/2874256",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "mobbin-skills",
+        author: "mobbin",
+        oneLiner: "Mobbin 官方 MCP 与 UI/UX 设计技能套件（MIT）：经云端 Streamable HTTP MCP 检索 60 万+ 真实 App 与网页界面/流程/区块，并结合 redesign-screen 等 4 项技能在自有设计体系内做有据可依的界面改版。",
+        tags: ["MCP", "UI 设计", "UX 交互", "App 界面", "页面改版", "设计参考", "MIT"],
+        prerequisites: ["付费 Mobbin Pro/Team/Enterprise 账号（首次浏览器 OAuth 登录）", "支持远端 Streamable HTTP MCP 或原生插件市场的 AI 客户端", "界面改版时需提供截图、页面代码或设计文件"],
+        useCases: ["按语义检索真实上线 App/Web 的设置页、付费墙或引导流程", "根据真实产品参考在自有设计体系内改版现有页面", "多方向探索改版方案并生成前后对比图与证据说明", "通过原生插件命令一键安装云端 MCP 与设计技能"],
+        limitations: ["强依赖付费 Mobbin 订阅与 OAuth 登录，免费账号无法查询", "platform 筛选仅支持 ios 与 web（Android 需以 ios 参考替代）", "子技能名较泛化，独立安装时需留意命名冲突"],
+        detail: "docs/skills/mobbin-skills.md",
+        repository: "https://github.com/mobbin/skills",
+        stars: "https://github.com/mobbin/skills/stargazers",
+        source: "https://linux.do/t/topic/3311434/18",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1374,6 +1389,7 @@
       "image-to-code-skill": "2026-06-08",
       "karpathy-llm-wiki": "2026-06-09",
       "market-insight-claude-skill": "2026-12-07",
+      "mobbin-skills": "2026-12-08",
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
@@ -1427,6 +1443,7 @@
       "liangdabiao/seedance-storyboard-generator-realman": 303,
       "liangdabiao/sif-amazon-research": 36,
       "liangdabiao/simple_claude_deep_research_agent": 37,
+      "mobbin/skills": 99,
       "liangdabiao/smy-seedance-storyboard": 303,
       "zouchenzhen/thesis-defense-pptx-skill": 287,
       "liangdabiao/tikhub_api_skill": 149,

@@ -1,0 +1,72 @@
+{
+  "id": "mobbin-skills",
+  "name": "mobbin-skills",
+  "author": "mobbin",
+  "language": "zh-CN",
+  "repository": "https://github.com/mobbin/skills",
+  "detail_page": "docs/skills/mobbin-skills.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/mobbin/skills",
+    "https://github.com/mobbin/mobbin-mcp-server",
+    "https://raw.githubusercontent.com/mobbin/skills/main/README.md",
+    "https://raw.githubusercontent.com/mobbin/skills/main/skills/redesign-screen/SKILL.md",
+    "https://raw.githubusercontent.com/mobbin/skills/main/skills/search/SKILL.md",
+    "https://linux.do/t/topic/3311434/18"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "topic_url": "https://linux.do/t/topic/3311434/18",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub mobbin/skills + mobbin/mobbin-mcp-server",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "MCP",
+    "UI 设计",
+    "UX 交互",
+    "App 界面",
+    "页面改版",
+    "设计参考",
+    "MIT"
+  ],
+  "one_liner": "Mobbin 官方 MCP 与 UI/UX 设计技能套件（MIT）：经云端 Streamable HTTP MCP 检索 60 万+ 真实 App 与网页界面/流程/区块，并结合 redesign-screen 等 4 项技能在自有设计体系内做有据可依的界面改版。",
+  "prerequisites": [
+    "有效的 Mobbin Pro、Team 或 Enterprise 付费账号（首次调用通过浏览器 OAuth 登录鉴权）",
+    "支持 Streamable HTTP 远端 MCP（https://api.mobbin.com/mcp）或官方原生插件市场的 AI 客户端",
+    "界面改版时需提供现有界面截图、页面代码、设计稿或已收藏的 Mobbin 合集"
+  ],
+  "skill_description": {
+    "source": "README.md + skills/*/SKILL.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "由 4 个官方设计协同技能组成：① best-practices 界定 Mobbin MCP 的适用边界与技能联动顺序；② search 指导用语义短语而非关键词堆砌选择 search_screens、search_flows 与 search_sections 并按需二次补拉；③ redesign-screen 依据真实上线 App/网页参照对截图、代码或设计稿执行八步改版（不照搬品牌文案、保持自身设计体系、输出改版前后对比图与证据报告）；④ plain-writing 为报告输出提供平实可读的写作规范。"
+  },
+  "use_cases": [
+    "检索真实上线移动应用与网页端界面模式（设置页、付费墙、引导注册、结账流程与落地页区块）",
+    "针对现有页面截图或前端代码寻找同类成熟产品参考，在自有设计体系内做结构化改版并保留原本有效部分",
+    "一次性生成多套差异化视觉方向方案，并输出可追溯到具体真实 App 屏幕的改版前后对比图与说明",
+    "通过原生插件命令（Claude Code / Codex / Antigravity / Gemini CLI / Cursor）一键同时安装远端 MCP 与配套技能"
+  ],
+  "summary": "Mobbin 官方开源的 MCP 与设计工作流套件（MIT 许可，附独立 LICENSE 文件；配套仅有配置声明的 mobbin/mobbin-mcp-server 仓库也指引用户安装本仓库）。方案通过云端托管的 Streamable HTTP MCP（https://api.mobbin.com/mcp）按语义检索超过 60 万张真实产品界面、交互流程与网站区块，免本地部署与 API Key；配套的 4 个 Skill 则把“先定目标再搜图、锁定单一风格方向、只在自身设计规范内改动、输出对比证据”沉淀成可控流程。",
+  "workflow": [
+    "通过客户端原生插件市场安装（或手动接入 Streamable HTTP 端点 https://api.mobbin.com/mcp 并配合 skills/）",
+    "首次触发设计搜索时在浏览器完成 Mobbin Pro/Team/Enterprise OAuth 登录授权",
+    "先读取 best-practices 明确能力边界，由 redesign-screen 完成目标界定与基线冻结",
+    "按 search 规范以语义短语调用 search_screens（iOS/Web）、search_flows 或 search_sections 检索真实界面参考",
+    "锁定单一方向并在宿主项目自有设计系统内落改版方案，渲染前后对比图与附参考依据的简要报告"
+  ],
+  "limitations": [
+    "云端 MCP 数据检索必须拥有付费的 Mobbin Pro、Team 或 Enterprise 订阅并通过 OAuth 鉴权，免费账号无法拉取结果",
+    "platform 筛选参数仅支持 ios 与 web（不支持原生 Android 筛选，Android 需求需以 iOS 参考图代替并注明）",
+    "只负责找参考与在自有设计体系内做前端改版，不替代后端业务逻辑实现；纯手动配置 MCP URL 时不含 4 项配套技能规范",
+    "仓库内子技能采用 best-practices、search、plain-writing 等通用短名，非插件命名空间安装时应留意同名冲突"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 18 楼（steiner_F.B 推荐 mobbin App 界面设计与网页交互 MCP），主仓库 mobbin/skills 与纯配置仓库 mobbin/mobbin-mcp-server 均采用 MIT 协议。",
+    "与 image-to-code-skill 的区别：image-to-code-skill 根据既定 750px 设计稿做 1:1 像素还原切图；mobbin-skills 主打设计前的真实产品参考检索（60 万+ 画面）与基于竞品/同行的有据改版。",
+    "与 variant-clone-factory 的区别：variant-clone-factory 从具体 Variant 分享链接复刻为 React 工程 ZIP；mobbin-skills 覆盖设计灵感、多步用户流与营销区块参考，并在你自己的设计体系中改良界面。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

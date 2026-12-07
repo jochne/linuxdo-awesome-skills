@@ -56,3 +56,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [realistic-portrait-video](skills/realistic-portrait-video.md)
 - [dbx](skills/dbx.md)
 - [write-notes-like-deepseek](skills/write-notes-like-deepseek.md)
+- [mobbin-skills](skills/mobbin-skills.md)

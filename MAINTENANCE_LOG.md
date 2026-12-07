@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–41 条）
+## 条目维护记录（第 1–42 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -193,3 +193,9 @@
 - 定位要点：提炼自 DeepSeek Harness 工程实践的仓库级工程决策笔记技能，在 `.agents/notes/{proposed,implemented,rejected,archived}` 同步记录非平凡改动的动机、权衡、被否决方案与验证方法，通过脚本检查与封存规则兜底，并自带可脱机浏览的 HTML 决策看板。区别于重构常驻规则文件的 `agents-progressive-disclosure` 与个人学习 Markdown Wiki `karpathy-llm-wiki`。
 - 许可与边界：README 徽章与正文声明 MIT License，但仓库根目录无独立 `LICENSE` 文件；强制跳过纯机械/局部 CRUD 改动，校验脚本与看板生成依赖 Node.js 环境，宿主项目 `AGENTS.md`/`CLAUDE.md` 优先级高于本技能。
 - 本机安装：`write-notes-like-deepseek` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 42. `mobbin-skills`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 18 楼（`steiner_F.B` 推荐 `mobbin`，App 界面设计与网页交互 MCP），主仓库 `mobbin/skills`（配套纯配置仓 `mobbin/mobbin-mcp-server` 指引用户安装本仓库），内容基于推荐回复与官方两仓 `README.md`、`skills/{best-practices,search,redesign-screen,plain-writing}/SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：Mobbin 官方 MCP 与 UI/UX 设计技能套件，经托管 Streamable HTTP 端点 `https://api.mobbin.com/mcp` 检索 60 万+ 真实上线 App/Web 屏幕、多步流程与网站区块，并由 `best-practices`、`search`、`redesign-screen` 与 `plain-writing` 规范改版流程（在宿主自身设计体系内改良界面并输出前后对比图与真实屏幕证据）。区别于 1:1 像素还原 `image-to-code-skill` 与整站复刻 `variant-clone-factory`。
+- 许可与边界：两仓库均采用 `MIT` 协议（附独立 `LICENSE` 文件）；强依赖付费 Mobbin Pro/Team/Enterprise 订阅与浏览器 OAuth 鉴权，`platform` 筛选仅支持 `ios` 与 `web`（Android 需采用 iOS 参考并注明）。
+- 本机安装：暂未经 `skills-manager-cli` 全局安装，避免 `search`/`best-practices`/`plain-writing` 等泛化命名污染且需付费 Mobbin OAuth 账号；推荐使用原生插件市场（如 Antigravity Partner Plugin `antigravity-plugins-partners/plugin/mobbin`）或按需接入 Magpie。

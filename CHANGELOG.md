@@ -52,3 +52,4 @@
 - 新增第三十九条 `realistic-portrait-video`，补充真人质感 AI 图生视频防换脸提示词与 `m2v` 单条多镜头连贯短片工作流技能收录
 - 新增第四十条 `dbx`，补充轻量跨平台多数据库客户端、内置 `@dbx-app/mcp-server`、官方 `dbx` Skill 与签名沙箱插件生态收录
 - 新增第四十一条 `write-notes-like-deepseek`，补充源自 DeepSeek Harness 的仓库级工程决策笔记（`.agents/notes/` 脚本门禁、封存归档与脱机 HTML 看板）技能收录
+- 新增第四十二条 `mobbin-skills`，补充 Mobbin 官方云端 MCP（60 万+ 真实产品界面/流程/区块检索）与 4 项有据界面改版官方技能套件收录
