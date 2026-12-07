@@ -1,0 +1,72 @@
+{
+  "id": "codebase-memory-mcp",
+  "name": "codebase-memory-mcp",
+  "author": "DeusData",
+  "language": "zh-CN",
+  "repository": "https://github.com/DeusData/codebase-memory-mcp",
+  "detail_page": "docs/skills/codebase-memory-mcp.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/DeusData/codebase-memory-mcp",
+    "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/README.md",
+    "https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/LICENSE",
+    "https://linux.do/t/topic/3311434/109"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 109,
+    "topic_url": "https://linux.do/t/topic/3311434/109",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub DeusData/codebase-memory-mcp README",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "MCP",
+    "代码图谱",
+    "Tree-sitter",
+    "SQLite",
+    "代码智能",
+    "C",
+    "MIT"
+  ],
+  "one_liner": "纯 C 编写的本地代码智能知识图谱 MCP 服务端（MIT，无需外部 API 或 Docker）：内置 164 种 tree-sitter 语法、SQLite 持久化图库与 Hybrid LSP 类型解析，暴露 17 个 MCP 工具连通源码、文档与云原生基础设施，并附带 CBM Lens 可视化探索界面。",
+  "prerequisites": [
+    "macOS / Linux / Windows 本地环境，通过官方安装脚本、预编译二进制、Nix 或 AUR 安装 codebase-memory-mcp 原生可执行文件（零语言运行时与 Docker 依赖）",
+    "支持 MCP 的编码 Agent 客户端（内置安装器支持 46 种自动或条件客户端集成；亦提供 CLI 模式与 Claude Code 插件市场）",
+    "无需外部大模型 API 密钥即可完成全量索引与图谱查询；如启用 CBM Lens 浏览器端本地代码问答，需手动启用并下载本地模型"
+  ],
+  "skill_description": {
+    "source": "GitHub README",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "面向开发者与 AI Agent 的本地代码智能 MCP 服务端：用纯 C 后端与 164 种内嵌 tree-sitter 语法把源码、文档、PDF、Docker/Kubernetes/Terraform/CI 基础设施编织为本地持久化 SQLite 知识图谱，提供 17 个 MCP 工具（结构/BM25/语义检索、跨服务与部署链路追踪、Git 变更影响面评估、类 Cypher 查询、ADR 管理与快照对比）及可选 CBM Lens 可视化界面。"
+  },
+  "use_cases": [
+    "在百万行级大型仓库或跨微服务的复杂项目中以毫秒级检索符号、调用链与结构上下文，减少 AI 反复整文件读取",
+    "在修改或重构代码前通过 detect_changes 把 Git diff 映射到受影响符号与风险半径，并结合 Smart CI 筛选关联测试",
+    "沿着 Docker、Kubernetes、Helm、Terraform/OpenTofu、Make 与 CI 配置追踪构建、部署与容器启动目标到具体源码",
+    "通过浏览器端 CBM Lens Beta 查看模块架构图、热点扇入、文档关联、覆盖缺口，并增改架构决策记录（ADR）",
+    "使用 CLI 模式或 compare_graphs 对比两个代码图谱快照之间的节点与依赖边增减变化"
+  ],
+  "summary": "DeusData 开源的纯 C 本地代码智能知识图谱 MCP 服务端（MIT 许可，论文 arXiv:2603.27277），内嵌 164 种 tree-sitter 语法、SQLite 持久化存储与 Hybrid LSP 类型解析，不依赖 Docker、外部语言运行时或第三方大模型 API 密钥。服务端暴露 17 个 MCP 工具（5 个索引管理工具 + 12 个查询与 ADR 工具），可把源代码、技术文档、PDF 与云原生基础设施编织成可追踪图谱；在 Apple M3 Pro 上 Linux 内核（28M LOC）全量索引约 3 分钟、Django 约 6 秒、Cypher 查询低于 1 毫秒。安装包还自带可选可视化前端 CBM Lens（open beta v0.0.1），且发布产物经过 VirusTotal、SLSA Level 3、Sigstore cosign 与 SHA-256 校验。",
+  "workflow": [
+    "通过官方安装脚本（install.sh / install.ps1）、预编译二进制、Nix 或 AUR 安装原生二进制，按需自动配置客户端集成（或加 --skip-config 只装二进制）",
+    "在 MCP 客户端（或通过守护进程 CLI）调用 index_repository 为仓库构建本地 SQLite 知识图谱；大仓库传 async: true 转入后台索引并用状态查询轮询完成",
+    "先调用 get_graph_schema 或 get_architecture 获取节点/关系模式、语言分布、热点模块与已有 ADR 概览",
+    "按需组合 search_graph、trace_path（支持 calls/data_flow/cross_service/topology/deploy/run 六种模式）、query_graph、detect_changes 与 get_code_snippet 精确取证",
+    "需要可视化浏览架构地图、热点与 ADR 时运行 codebase-memory-mcp daemon start --open --port=9749 打开 CBM Lens 界面"
+  ],
+  "limitations": [
+    "项目核心为原生编译二进制与 MCP 服务端，不提供单独可经 skills-manager-cli 拆装的 SKILL.md 技能包；官方安装器会自动修改所选客户端配置（传 --skip-config 可跳过）",
+    "超大代码库若直接同步调用 index_repository 易触及部分 IDE/MCP 客户端固定工具超时上限，需要改为守护进程下 async: true 后台建索引",
+    "Smart CI 变更感知测试筛选当前主要覆盖受支持的 C/C++ 测试框架（证据不足时回退宽跑），CBM Lens 仍处于 open beta v0.0.1 阶段",
+    "Windows 端未签名发布二进制可能触发 Microsoft Defender / SmartScreen 误报，下载与安装前建议对照发布页 checksums.txt 及 VirusTotal/SLSA 证明核验"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 109 楼（heart4_7 推荐适合大项目代码生成图谱），仓库为 DeusData/codebase-memory-mcp，采用 MIT License（相关论文 arXiv:2603.27277）。",
+    "与 graphify、write-notes-like-deepseek 的差异：graphify 基于 Gemini API 与 Neo4j 处理代码库及音视频等多模态知识图谱，write-notes-like-deepseek 在 .agents/notes/ 维护人工可读决策文档；codebase-memory-mcp 则以纯 C 离线二进制在本地 SQLite 中构建涵盖 164 种语法与云原生部署拓扑的高速图谱。",
+    "本项目以原生可执行文件 + MCP 服务端形式交付，暂未经 skills-manager-cli 或外部安装脚本改动本机环境；可按官方文档通过 install.sh（加 --skip-config 仅装二进制）或 Claude Code 插件市场部署。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

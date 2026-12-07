@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–47 条）
+## 条目维护记录（第 1–48 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -229,3 +229,9 @@
 - 定位要点：面向中文求职与开发成长的 9 合 1 工作流插件（`MIT` 许可），以 `skills.registry.json` 为单一事实源提供 `/contributor`、`/evidence-recap`、`/project-guide`、`/great-resume`、`/make-resume`（18 套可编辑 HTML 模板 + 3 套 Overleaf LaTeX 版式）、`/job-match`、`/job-apply`、`/interview` 与 `/offer`（校招进度表与多 Offer 决策），在 Codex、Claude Code、DeepSeek Harness Desktop、TraeWork、Qoder、Cursor、OpenCode 与 WorkBuddy 提供安装或桥接入口。区别于通用中文润色技能 `qu-ai-wei` 与开源项目评估技能 `github-repo-intro`。
 - 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；严格遵守事实边界（缺项标 `【待补】`、不编造履历与模糊分数、`/job-apply` 强制停在最终提交前且禁用于批量海投或夸大群发）；`/job-apply` 依赖 Kimi WebBridge 或浏览器控制扩展（WorkBuddy 纯目录桥接模式不含该入口）。
 - 本机安装：暂未经 `skills-manager-cli` 自动拆装，原因在于 9 个子技能共用根目录 `assets/`（简历模板与看板页面）、`references/` 及 `scripts/` 且包含多个求职泛化命名；推荐使用官方 CLI（`npx github:Hisn00w/ASu-skills install`）或原生插件市场整包安装。
+
+### 48. `codebase-memory-mcp`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 109 楼（`heart4_7` 推荐适合大项目代码生成图谱），GitHub 仓库为 `DeusData/codebase-memory-mcp`（论文 `arXiv:2603.27277`），内容基于推荐回复与原仓库 `README.md`、`LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：纯 C 编写的本地代码智能知识图谱 MCP 服务端（无需外部 API、Docker 或语言运行时），内置 164 种 tree-sitter 语法、SQLite 持久化图库与 Hybrid LSP 类型解析，暴露 17 个 MCP 工具打通源码、文档/PDF 与 Docker/K8s/Terraform/CI 基础设施，附带浏览器可视化伴侣 CBM Lens（open beta v0.0.1，端口 `9749`）与实验性 Smart CI 测试筛选。区别于使用 Gemini API + Neo4j 处理多模态资料的 `graphify`，以及用 Markdown 维护工程决策的 `write-notes-like-deepseek`。
+- 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；发布产物经过 VirusTotal、SLSA Level 3、Sigstore cosign 与 SHA-256 校验，但超大仓库需要守护进程下异步索引，Smart CI 主要支持 C/C++ 测试框架。
+- 本机安装：项目以纯 C 编译原生二进制与 MCP 服务端交付（不含独立 `SKILL.md` 包），安装脚本会自动探测并写入客户端配置；本轮暂未自动下载二进制或修改本机配置。

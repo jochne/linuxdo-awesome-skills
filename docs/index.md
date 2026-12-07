@@ -62,3 +62,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [netease-music-studio](skills/netease-music-studio.md)
 - [github-repo-intro](skills/github-repo-intro.md)
 - [ASu-skills](skills/asu-skills.md)
+- [codebase-memory-mcp](skills/codebase-memory-mcp.md)
