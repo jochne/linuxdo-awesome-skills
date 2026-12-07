@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–40 条）
+## 条目维护记录（第 1–41 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -187,3 +187,9 @@
 - 定位要点：基于 Rust + Tauri 的约 25 MB 跨平台轻量数据库管理工具，原生支持 100+ 数据库与消息队列中间件（Kafka/RocketMQ/Nacos/etcd 等），内置 MCP Server（`@dbx-app/mcp-server`）、`@dbx-app/cli` 与官方 Agent Skill（`skills/dbx/SKILL.md`），并支持签名校验与独立 sidecar 沙箱的插件生态（`t8y2/dbx-store`）及 Go/TS SDK。区别于办公文档接管工具 `wps-mcp` 与通用创作软件目录 `CLI-Anything`。
 - 许可与边界：采用 `Apache-2.0` 开源协议（根目录附独立 `LICENSE`）；MCP 连接白名单与 `read_only`/`safe_write`/`high_risk_write` 三档策略由 DBX 客户端集中管控，CLI 默认强制只读且官方 Skill 需配合本地 `dbx` CLI 或后端运行。
 - 本机安装：仓库内置官方子技能 `skills/dbx`（`t8y2/dbx/dbx`）已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）；桌面端、`dbx` CLI 二进制及 Magpie MCP 服务端暂未安装配置。
+
+### 41. `write-notes-like-deepseek`
+- 来源：Linux.do 话题 `2874256` 和 GitHub 项目 `czm15053/write-notes-like-deepseek`（配套演示看板 `https://czm15053.github.io/write-notes-like-deepseek-demo/`），内容基于 Linux.do 话题、原项目 `README.md` 与 `skills/write-notes-like-deepseek/SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：提炼自 DeepSeek Harness 工程实践的仓库级工程决策笔记技能，在 `.agents/notes/{proposed,implemented,rejected,archived}` 同步记录非平凡改动的动机、权衡、被否决方案与验证方法，通过脚本检查与封存规则兜底，并自带可脱机浏览的 HTML 决策看板。区别于重构常驻规则文件的 `agents-progressive-disclosure` 与个人学习 Markdown Wiki `karpathy-llm-wiki`。
+- 许可与边界：README 徽章与正文声明 MIT License，但仓库根目录无独立 `LICENSE` 文件；强制跳过纯机械/局部 CRUD 改动，校验脚本与看板生成依赖 Node.js 环境，宿主项目 `AGENTS.md`/`CLAUDE.md` 优先级高于本技能。
+- 本机安装：`write-notes-like-deepseek` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

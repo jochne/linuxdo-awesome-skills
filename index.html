@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">40</strong>
+          <strong id="skill-count">41</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">40</strong>
+          <strong id="source-count">41</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -757,6 +757,7 @@
           <button class="chip" type="button" data-filter="广告 TVC" aria-pressed="false">广告 TVC</button>
           <button class="chip" type="button" data-filter="图生视频" aria-pressed="false">图生视频</button>
           <button class="chip" type="button" data-filter="数据库" aria-pressed="false">数据库</button>
+          <button class="chip" type="button" data-filter="工程决策" aria-pressed="false">工程决策</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1332,6 +1333,20 @@
         stars: "https://github.com/t8y2/dbx/stargazers",
         source: "https://linux.do/t/topic/3311434/9",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "write-notes-like-deepseek",
+        author: "czm15053",
+        oneLiner: "提炼自 DeepSeek Harness 的仓库级工程决策笔记技能：在 .agents/notes/ 同步沉淀“为什么这么改、放弃了什么、怎么验证”，配合脚本门禁、封存归档与脱机 HTML 决策看板防止新 AI 会话乱重构。",
+        tags: ["工程决策", "Agent Notes", "ADR", "仓库治理", "知识沉淀", "可视化看板", "工作流"],
+        prerequisites: ["待维护的代码仓库或长期软件项目", "支持 SKILL.md 的编码 Agent 环境", "运行校验脚本与导出看板需 Node.js 环境"],
+        useCases: ["AI 编码改动同步沉淀设计取舍与被否决方案", "建立提案/已实施/已驳回/封存闭环与脚本门禁", "写新笔记当场审计重名冲突并互链旧方案", "生成可脱机浏览的 HTML 工程决策看板"],
+        limitations: ["跳过常规 CRUD 与样式调整；不跑校验脚本时约束会减弱", "生成看板与运行检验需 Node.js 环境", "README 声明 MIT，但根目录无独立 LICENSE 文件"],
+        detail: "docs/skills/write-notes-like-deepseek.md",
+        repository: "https://github.com/czm15053/write-notes-like-deepseek",
+        stars: "https://github.com/czm15053/write-notes-like-deepseek/stargazers",
+        source: "https://linux.do/t/topic/2874256",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1375,7 +1390,8 @@
       "variant-clone-factory": "2026-07-24",
       "video-skills-toolkit": "2026-08-19",
       "wechat-article-reader": "2026-06-09",
-      "wps-mcp": "2026-12-07"
+      "wps-mcp": "2026-12-07",
+      "write-notes-like-deepseek": "2026-12-07"
     };
 
     const starSnapshots = {
@@ -1418,7 +1434,8 @@
       "lulistart/variant-clone-factory": 39,
       "liangdabiao/video-skills-toolkit": 216,
       "jeffchan813/wechat-article-reader": 4,
-      "ELDment/wps-mcp": 215
+      "ELDment/wps-mcp": 215,
+      "czm15053/write-notes-like-deepseek": 883
     };
 
     const grid = document.querySelector("#skills");

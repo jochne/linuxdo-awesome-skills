@@ -1,0 +1,69 @@
+{
+  "id": "write-notes-like-deepseek",
+  "name": "write-notes-like-deepseek",
+  "author": "czm15053",
+  "language": "zh-CN",
+  "repository": "https://github.com/czm15053/write-notes-like-deepseek",
+  "detail_page": "docs/skills/write-notes-like-deepseek.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/czm15053/write-notes-like-deepseek",
+    "https://raw.githubusercontent.com/czm15053/write-notes-like-deepseek/main/README.md",
+    "https://raw.githubusercontent.com/czm15053/write-notes-like-deepseek/main/skills/write-notes-like-deepseek/SKILL.md",
+    "https://linux.do/t/topic/2874256"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "2874256",
+    "topic_url": "https://linux.do/t/topic/2874256",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/skills/write-notes-like-deepseek/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "工程决策",
+    "Agent Notes",
+    "ADR",
+    "仓库治理",
+    "知识沉淀",
+    "可视化看板",
+    "工作流"
+  ],
+  "one_liner": "提炼自 DeepSeek Harness 的仓库级工程决策笔记技能：在 .agents/notes/ 同步沉淀“为什么这么改、放弃了什么、怎么验证”，配合脚本门禁、封存归档与脱机 HTML 决策看板防止新 AI 会话乱重构。",
+  "prerequisites": [
+    "待维护的代码仓库或长期软件项目（可无缝叠加到已有 AGENTS.md / CLAUDE.md / docs/adr/ 体系）",
+    "支持 SKILL.md 的编码 Agent 环境",
+    "运行仓库内置校验脚本与导出脱机 HTML 决策看板需要 Node.js 环境"
+  ],
+  "skill_description": {
+    "source": "skills/write-notes-like-deepseek/SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "当改动按 DSH 标准属于非平凡变更（涉及行为、架构、跨文件契约、流程工具链、测试策略或落盘/传输/配置格式），或在多技术方案间做取舍、取代既有决策、撰写故障复盘时触发。在 .agents/notes/ 下借助脚本门禁同步记录“为什么这么改”及被否决方案；自动跳过纯排版、样式微调、依赖补丁、打标或常规 CRUD 等纯机械改动。"
+  },
+  "use_cases": [
+    "在 AI 高频编码迭代中随代码改动同步落盘设计动机与被否决路线，避免新会话误删关键边界",
+    "建立 .agents/notes/{proposed,implemented,rejected,archived} 闭环流程并由校验脚本拦截格式漏项或篡改归档",
+    "写新决策时当场检索重名或冲突提案，及时标记替代关系、互链或彻底清理过时废案",
+    "生成可脱机浏览的交互式 HTML 工程决策看板，按月份与分类追溯半年以上架构演进脉络"
+  ],
+  "summary": "借鉴 DeepSeek Harness 工程文档实践的可安装 Agent Skill 仓库（README 徽章与正文均声明 MIT License，根目录无独立 LICENSE 文件）。技能围绕“代码只能写明现在怎么跑，写不出当初为什么这么跑以及放弃了什么”这一痛点，通过“非平凡判断红线 + 就地同步事实 + 写新当场审计 + 封存带校验”把工程决策与代码提交绑定在同一个仓库和同一次变更里，并自带模板、校验脚本与参考过千条真实决策笔记打磨出的脱机 HTML 决策看板。",
+  "workflow": [
+    "先过非平凡判断闸门：纯格式化、样式微调或常规单模块 CRUD 直接改代码；命中行为、架构、跨文件契约、工具链或数据格式变更则进入记笔记流程",
+    "探测宿主仓库现状：沿用已有 AGENTS.md / CLAUDE.md（优先级始终高于本 Skill）或既有 ADR 目录，无则按 .agents/notes/ 目录结构落地",
+    "动手前先检索现有 proposed / implemented / rejected 笔记并当场分类处理冲突，在 proposed/ 起草方案、权衡备选与验证方式",
+    "实现并验证后随代码同次提交转入 implemented/（若属旧事实微调则直接原地修改原笔记；若决定翻转则新开并互链封存）",
+    "运行内置脚本校验完整性与封存约束，按需生成或刷新脱机 HTML 工程决策看板（demo 在线预置 1,267 条 DeepSeek Harness 实例）"
+  ],
+  "limitations": [
+    "并非全量文档系统，刻意跳过常规 CRUD、局部 bugfix 与纯样式调整；如果宿主仓库未在 CI 或 pre-commit 绑定脚本校验，仅靠提示词自觉约束会打折扣",
+    "运行仓库维护校验、生成单文件看板及测试脚本需要 Node.js 环境（CI 使用 Node.js 24）",
+    "README 声明 MIT License，但仓库根目录未放置独立 LICENSE 文件，二次分发或商业集成前请确认"
+  ],
+  "notes": [
+    "作者 czm15053（Linux.do 话题 2874256），配套演示看板 https://czm15053.github.io/write-notes-like-deepseek-demo/ 收录 1,267 条源自 DeepSeek Harness 的真实决策笔记，支持脱机浏览。",
+    "与 agents-progressive-disclosure 的区别：agents-progressive-disclosure 重构和瘦身 Agent 常驻规则文件（AGENTS.md/CLAUDE.md）；write-notes-like-deepseek 专注代码库里的工程设计决策、取舍证据与演进归档（ADR / Notes）。",
+    "与 karpathy-llm-wiki 的区别：karpathy-llm-wiki 面向个人学习资料与论文的长期 Markdown Wiki 沉淀；本技能服务研发仓库的架构契约留痕与多 Agent 防破坏门禁。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 2874256 当前可公开访问。"
+  ]
+}

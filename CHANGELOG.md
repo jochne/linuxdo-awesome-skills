@@ -51,3 +51,4 @@
 - 新增第三十八条 `tvc-ad`，补充单张产品图拍 15 秒品牌 TVC（七步钱闸、产品多视图锁外观、逐帧送审与 MiniMax-H3 一条出片）技能收录
 - 新增第三十九条 `realistic-portrait-video`，补充真人质感 AI 图生视频防换脸提示词与 `m2v` 单条多镜头连贯短片工作流技能收录
 - 新增第四十条 `dbx`，补充轻量跨平台多数据库客户端、内置 `@dbx-app/mcp-server`、官方 `dbx` Skill 与签名沙箱插件生态收录
+- 新增第四十一条 `write-notes-like-deepseek`，补充源自 DeepSeek Harness 的仓库级工程决策笔记（`.agents/notes/` 脚本门禁、封存归档与脱机 HTML 看板）技能收录
