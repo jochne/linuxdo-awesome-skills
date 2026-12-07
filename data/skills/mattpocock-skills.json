@@ -1,0 +1,71 @@
+{
+  "id": "mattpocock-skills",
+  "name": "mattpocock-skills",
+  "author": "mattpocock (Matt Pocock)",
+  "language": "zh-CN",
+  "repository": "https://github.com/mattpocock/skills",
+  "detail_page": "docs/skills/mattpocock-skills.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/mattpocock/skills",
+    "https://raw.githubusercontent.com/mattpocock/skills/main/README.md",
+    "https://raw.githubusercontent.com/mattpocock/skills/main/LICENSE",
+    "https://linux.do/t/topic/3311434/139"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 139,
+    "topic_url": "https://linux.do/t/topic/3311434/139",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub mattpocock/skills README/tree",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "工程工作流",
+    "需求拷问",
+    "TDD",
+    "深度模块",
+    "元技能",
+    "MIT"
+  ],
+  "one_liner": "Matt Pocock 开源的 40 件套工程与效率技能库（MIT）：用小巧、可改、可自由拼装的技能替代接管整条流程的笨重框架，靠 /grill-me 写前拷问、/tdd 红绿重构、/codebase-design 深度模块拆分与 /setup-matt-pocock-skills 适配真实工程。",
+  "prerequisites": [
+    "支持插件市场或 SKILL.md 的编程 Agent（Claude Code、Codex、GitHub Copilot、Gemini CLI、Cursor、OpenCode 等）",
+    "可通过原生插件市场自动更新，或经 npx skills@latest add mattpocock/skills 复制可编辑本地副本（同一工具避免双装导致重复触发）",
+    "建议在每个代码仓库初次接入时运行一次 /setup-matt-pocock-skills 绑定 Issue 追踪器与文档目录"
+  ],
+  "skill_description": {
+    "source": "GitHub README",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "面向真实软件工程的 40 个可组合 Agent Skills（20 engineering + 7 productivity + 9 in-progress + 4 misc）：不强绑定整套流程框架，而通过 /grill-me 与 /grill-with-docs 写前追问对齐需求、/domain-modeling 与 /codebase-design 梳理深模块与领域语言、/tdd 与 /implement-spec 扎实落地，以及 /handoff 与 /writing-for-agents 维护交接和指令质量。"
+  },
+  "use_cases": [
+    "动手写代码或写文档前调用 /grill-me 或 /grill-with-docs，让 Agent 顺着决策树逐问拷清模糊边界",
+    "以 /to-spec、/to-tickets、/tdd 与 /implement-spec 串联规格拆解、红绿重构与分支安全实施",
+    "用 /domain-modeling、/codebase-design 与 /improve-codebase-architecture 治理领域词汇并重构臃肿浅模块",
+    "通过 /handoff、/claude-handoff 与 /retro 在长任务切换或会话收尾时快速交接与复盘",
+    "配合 /git-guardrails-claude-code 与 /setup-pre-commit 为仓库补上破坏性 Git 操作与提交前门禁"
+  ],
+  "summary": "TypeScript 布道者 Matt Pocock 把日常 `.agents/` 下的工程技能完整开源的合集（MIT 许可），按 20 个工程（engineering）、7 个效率（productivity）、9 个探索中（in-progress）和 4 个杂项（misc）组织共 40 个技能。针对 GSD/BMAD/Spec-Kit 等“全权接管但难以排错”的重框架痛点，全套技能主打小巧、独立、可按需魔改，直击 Agent 工程两大常见失真——写代码前没问清用户真实意图（由 /grill-me 解决）以及不了解项目领域行话导致代码啰嗦臃肿（由 /domain-modeling 与 /codebase-design 解决）。支持 Claude Code、Codex、Copilot 原生插件自更新安装及 skills.sh 可编辑复制。",
+  "workflow": [
+    "按常用客户端选择一种安装方式：插件自更新（如 claude plugin install / codex plugin add）或 npx skills@latest add 复制可修改的 SKILL.md 副本（同一环境切勿两者并装）",
+    "在新仓库首次执行 /setup-matt-pocock-skills，设定 Issue 追踪器（GitHub/GitLab/本地文件等）、分诊标签与文档存放目录",
+    "启动非平凡需求前先跑 /grill-me 或 /grill-with-docs 扫清歧义，再视情况用 /to-spec 与 /domain-modeling 锁定设计语言",
+    "按需拼装 /research、/prototype、/tdd、/codebase-design 与 /code-review 推进实现与架构收敛",
+    "收尾阶段用 /pr、/retro 与 /handoff 沉淀复盘和交接摘要"
+  ],
+  "limitations": [
+    "技能数量达 40 个且部分命名前缀通用（如 pr、research、tdd），全部铺开可能与本地同名自定义技能冲突，建议按需挑选或复用官方插件命名空间",
+    "在同一 Agent 中同时安装官方插件与 skills.sh 副本会导致每条技能重复出现两次",
+    "in-progress 分组下的 9 个技能（如 software-factory、writing-shape、chief-of-staff）仍在迭代演进，稳定度低于 engineering 与 productivity 主干组",
+    "部分工作流（如 /triage、/to-tickets）需要先跑 /setup-matt-pocock-skills 确认团队工单与文档约定才能顺畅配合"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 139 楼（noeldu 称“天花板 repo——grill-me skills”），仓库为 mattpocock/skills，采用 MIT License。",
+    "本机核验：skills-manager.db 中已通过 git 源（https://github.com/mattpocock/skills）安装并纳管其中 35 个技能（含 grill-me、grill-with-docs、tdd、codebase-design、improve-codebase-architecture、writing-for-agents 等）。",
+    "与 pstack、sharpen 的差异：pstack（第 50 条）偏重 Cursor/Claude 多模型并行评审与 Playbook 编排（含第 43 条 sharpen 单技能）；mattpocock-skills 侧重小而可魔改的单兵工程习惯，尤其以 /grill-me 需求拷问与深度模块重构闻名。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

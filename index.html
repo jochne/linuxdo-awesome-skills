@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">48</strong>
+          <strong id="skill-count">52</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">48</strong>
+          <strong id="source-count">52</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -765,6 +765,8 @@
           <button class="chip" type="button" data-filter="GitHub 解读" aria-pressed="false">GitHub 解读</button>
           <button class="chip" type="button" data-filter="求职" aria-pressed="false">求职</button>
           <button class="chip" type="button" data-filter="代码图谱" aria-pressed="false">代码图谱</button>
+          <button class="chip" type="button" data-filter="前端审美" aria-pressed="false">前端审美</button>
+          <button class="chip" type="button" data-filter="Chrome DevTools" aria-pressed="false">Chrome DevTools</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1452,6 +1454,62 @@
         stars: "https://github.com/DeusData/codebase-memory-mcp/stargazers",
         source: "https://linux.do/t/topic/3311434/109",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "mattpocock-skills",
+        author: "mattpocock (Matt Pocock)",
+        oneLiner: "Matt Pocock 开源的 40 件套工程与效率技能库（MIT）：用小巧、可改、可自由拼装的技能替代接管整条流程的笨重框架，靠 /grill-me 写前拷问、/tdd 红绿重构、/codebase-design 深度模块拆分与 /setup-matt-pocock-skills 适配真实工程。",
+        tags: ["工程工作流", "需求拷问", "TDD", "深度模块", "元技能", "MIT"],
+        prerequisites: ["支持插件市场或 SKILL.md 的主流编程 Agent", "官方插件与 skills.sh 本地副本二选一（避免双装重复触发）", "新仓库建议首次执行 /setup-matt-pocock-skills 配置追踪器与文档目录"],
+        useCases: ["动手前用 /grill-me 顺着分支拷清模糊需求与边界", "按 /to-spec、/tdd、/codebase-design 自由拼装研发交付链路", "用 /domain-modeling 与 /improve-codebase-architecture 收敛浅层代码", "借助 /handoff 与 /git-guardrails-claude-code 完善交接和仓库安全门禁"],
+        limitations: ["40 个技能部分命名较通用，平铺全装需留意本地重名冲突", "同一客户端勿同时安装原生插件与 skills.sh 可编辑副本", "in-progress 分组下的 9 个实验技能稳定度低于主干组"],
+        detail: "docs/skills/mattpocock-skills.md",
+        repository: "https://github.com/mattpocock/skills",
+        stars: "https://github.com/mattpocock/skills/stargazers",
+        source: "https://linux.do/t/topic/3311434/139",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "pstack",
+        author: "poteto (Lauren Tan)",
+        oneLiner: "前 Meta/Netflix/Cursor 工程师、React 核心团队成员 Lauren Tan（@poteto / 土豆姐）开源的 60 技能工程套件（MIT）：围绕“要跑得快，先往深里走”组织 22 套 /poteto-mode 剧本，融合多模型并行对抗、源码考古与运行时取证，并包含第 43 条通用单技能 sharpen。",
+        tags: ["工程工作流", "多模型协作", "Playbook", "代码审查", "pstack", "元技能", "MIT"],
+        prerequisites: ["Cursor（/add-plugin pstack）或 Claude Code 插件市场接入", "首次运行 /setup-pstack 选择模型分工与推理预算", "通用单技能需求可按第 43 条单装零依赖的 sharpen"],
+        useCases: ["用 /poteto-mode 匹配 22 套调查、排障、性能优化与发布剧本", "调用 /interrogate、/arena 与 /swarm 执行多模型互相拆台与并行探索", "用 /why 回溯提交决策、/architect 先定边界契约、/blast-radius 实跑证明", "结合 /recall 与 /ketchup 重建专题上下文并汇总会话增量"],
+        limitations: ["完整套件依赖 Cursor 与 Claude Code 适配器，部分能力仅限 Cursor", "多模型并行与高推理预算会增加 Token 开销", "60 技能高度协同，不建议整包拆装铺入普通通用技能目录"],
+        detail: "docs/skills/pstack.md",
+        repository: "https://github.com/cursor/plugins",
+        stars: "https://github.com/cursor/plugins/stargazers",
+        source: "https://linux.do/t/topic/3311434/139",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "impeccable",
+        author: "pbakaus (Paul Bakaus)",
+        oneLiner: "Paul Bakaus 开源的编码 Agent 前端设计词汇与反 AI 廉价感检测套件（Apache-2.0）：含 24 条精确设计改造指令、62 条零 LLM 确定性静态/渲染规则引擎、Agent Hook 与 /impeccable live 浏览器实时变体预览，帮界面摆脱千篇一律模板感。",
+        tags: ["前端审美", "UI 设计", "去 AI 味", "设计审查", "设计系统", "Apache-2.0"],
+        prerequisites: ["Node.js（运行 npx impeccable install / detect 及本地规则引擎）", "支持斜杠技能的编码 Agent（兼容 20 种客户端）", "扫描网页渲染对比度与小字规则需本地安装 Chrome 或 Edge"],
+        useCases: ["用 bolder、quieter、distill、typeset 等 24 条指令精确指挥调优 UI", "用 critique 与 audit 生成启发式可用性评分和 P0–P3 技术清单", "通过 /impeccable live 在本地开发服上点选元素实时切换变体并回写代码", "以 62 条零密钥规则结合 Hook 与 CI SARIF 拦截常见模板化 AI 设计"],
+        limitations: ["最擅长既有界面打磨优化，从零新建完整站点的难度更高", "仅装 SKILL.md 未启用设计 Hook 时不会在编码收尾自动阻断拦截", "Live Mode 仅限本地检出使用，渲染类像素规则必须指向本地服务 URL"],
+        detail: "docs/skills/impeccable.md",
+        repository: "https://github.com/pbakaus/impeccable",
+        stars: "https://github.com/pbakaus/impeccable/stargazers",
+        source: "https://linux.do/t/topic/3311434/139",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "chrome-devtools-mcp",
+        author: "ChromeDevTools (Google)",
+        oneLiner: "Google ChromeDevTools 官方维护的 MCP 服务端、CLI 与 8 项调试技能包（Apache-2.0）：基于 Chrome DevTools 与 Puppeteer，让编码 Agent 直接录制性能 Trace、排查带 Source Map 的控制台报错、剖析网络/Cookie/内存泄漏与无障碍问题并可靠操作网页。",
+        tags: ["MCP", "Chrome DevTools", "浏览器调试", "性能分析", "浏览器自动化", "Apache-2.0"],
+        prerequisites: ["Node.js LTS 与 npm", "Google Chrome 当前稳定版或更新版", "在 MCP 客户端配置 npx chrome-devtools-mcp@latest 或装官方插件"],
+        useCases: ["录制真实 Chrome 性能 Trace 与 CrUX 指标优化首屏 LCP", "排查带 Source Map 的控制台堆栈、网络接口与 Cookie 认证异常", "抓拍对比 JS 堆快照定位内存泄漏并依据 web.dev 审计无障碍", "通过 MCP 或 chrome-devtools CLI 自动等待网页稳定并截图验收"],
+        limitations: ["配套技能必须依托运行中的 MCP 进程与 Chrome 实例才能发挥作用", "官方仅对 Google Chrome 与 Chrome for Testing 承诺正式支持", "默认启用遥测统计且性能追踪可能请求 CrUX，按需配置退订参数并避开敏感页"],
+        detail: "docs/skills/chrome-devtools-mcp.md",
+        repository: "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        stars: "https://github.com/ChromeDevTools/chrome-devtools-mcp/stargazers",
+        source: "https://linux.do/t/topic/3311434/139",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1465,6 +1523,7 @@
       "banana-slides": "2026-06-08",
       "bb-browser": "2026-06-16",
       "Bright-Data-MCP-Claude-Skill-deep-research": "2026-12-07",
+      "chrome-devtools-mcp": "2026-12-08",
       "CLI-Anything": "2026-06-16",
       "codebase-memory-mcp": "2026-12-08",
       "dbx": "2026-12-07",
@@ -1480,13 +1539,16 @@
       "graphify": "2026-06-09",
       "guizang-ppt-skill": "2026-06-08",
       "image-to-code-skill": "2026-06-08",
+      "impeccable": "2026-12-08",
       "karpathy-llm-wiki": "2026-06-09",
       "market-insight-claude-skill": "2026-12-07",
+      "mattpocock-skills": "2026-12-08",
       "mobbin-skills": "2026-12-08",
       "netease-music-studio": "2026-12-08",
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
+      "pstack": "2026-12-08",
       "qu-ai-wei": "2026-12-07",
       "realistic-portrait-video": "2026-12-07",
       "ref-to-pptx": "2026-12-01",
@@ -1516,6 +1578,7 @@
       "Anionex/banana-slides": 16150,
       "epiral/bb-browser": 6263,
       "liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research": 53,
+      "ChromeDevTools/chrome-devtools-mcp": 61668,
       "HKUDS/CLI-Anything": 71653,
       "DeusData/codebase-memory-mcp": 49748,
       "t8y2/dbx": 32616,
@@ -1531,12 +1594,13 @@
       "safishamsi/graphify": 158032,
       "op7418/guizang-ppt-skill": 31008,
       "yuzhworkhard-wq/image-to-code": 353,
+      "pbakaus/impeccable": 123398,
       "Astro-Han/karpathy-llm-wiki": 2883,
       "liangdabiao/market-insight-claude-skill": 172,
       "hiSlowMo/netease-music-studio": 2,
       "jackwener/OpenCLI": 31980,
       "ZzzLc0405/photo-abstract-editorial": 6198,
-      "cursor/plugins": 22247,
+      "cursor/plugins": 22253,
       "hugohe3/ppt-master": 82992,
       "LifelongLazyLearner/qu-ai-wei": 934,
       "liangdabiao/realistic-portrait-video": 24,
@@ -1544,6 +1608,7 @@
       "liangdabiao/seedance-storyboard-generator-realman": 303,
       "liangdabiao/sif-amazon-research": 36,
       "liangdabiao/simple_claude_deep_research_agent": 37,
+      "mattpocock/skills": 341797,
       "mobbin/skills": 99,
       "liangdabiao/smy-seedance-storyboard": 303,
       "ichenpipi/task-archive": 3,

@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–48 条）
+## 条目维护记录（第 1–52 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -235,3 +235,27 @@
 - 定位要点：纯 C 编写的本地代码智能知识图谱 MCP 服务端（无需外部 API、Docker 或语言运行时），内置 164 种 tree-sitter 语法、SQLite 持久化图库与 Hybrid LSP 类型解析，暴露 17 个 MCP 工具打通源码、文档/PDF 与 Docker/K8s/Terraform/CI 基础设施，附带浏览器可视化伴侣 CBM Lens（open beta v0.0.1，端口 `9749`）与实验性 Smart CI 测试筛选。区别于使用 Gemini API + Neo4j 处理多模态资料的 `graphify`，以及用 Markdown 维护工程决策的 `write-notes-like-deepseek`。
 - 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；发布产物经过 VirusTotal、SLSA Level 3、Sigstore cosign 与 SHA-256 校验，但超大仓库需要守护进程下异步索引，Smart CI 主要支持 C/C++ 测试框架。
 - 本机安装：项目以纯 C 编译原生二进制与 MCP 服务端交付（不含独立 `SKILL.md` 包），安装脚本会自动探测并写入客户端配置；本轮暂未自动下载二进制或修改本机配置。
+
+### 49. `mattpocock-skills`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 139 楼（`noeldu` 推荐“天花板 repo——grill-me skills”），GitHub 仓库为 `mattpocock/skills`，内容基于推荐回复与原仓库 `README.md`、目录清单及 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：Matt Pocock 开源的 40 个小巧可组合工程与效率技能库（20 `engineering` + 7 `productivity` + 9 `in-progress` + 4 `misc`），主打拒绝全流程绑架的重框架，用 `/grill-me`、`/grill-with-docs` 在开工前逼清需求、用 `/domain-modeling` 与 `/codebase-design` 收敛浅层代码，并支持 `/setup-matt-pocock-skills` 按仓绑定工单与文档约定。区别于重剧本编排与多模型对抗的 `pstack`。
+- 许可与边界：采用 `MIT License`；`in-progress` 组 9 项尚在演进，且同一工具不得同时安装官方插件与 `skills.sh` 副本。
+- 本机安装：本机 `skills-manager.db` 中已通过 `git` 源（`https://github.com/mattpocock/skills`）安装纳管其中 35 个技能（含 `grill-me`、`tdd`、`codebase-design` 等），本轮无需重复安装。
+
+### 50. `pstack`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 139 楼（`noeldu` 推荐“土豆姐——pstack”），canonical 位置为 `cursor/plugins` 仓库下的 `pstack/` 目录（作者 Lauren Tan / `@poteto`），内容基于推荐回复与 `pstack/README.md`、`pstack/LICENSE` 及技能目录树综合提炼，不保存帖子原文。
+- 定位要点：包含 60 个技能与 22 套 `/poteto-mode` Playbook 的高严格度工程套件，主张“if you want to go fast, go deep first”，以 `/poteto-mode` 串联调查、排障、性能优化、单指标调优 `hillclimb`、运行时/Trace 取证与 PR 合栈，内置 `/arena`、`/swarm`、`/interrogate` 多模型对抗及 `/why`、`/architect`、`/blast-radius`、`/sharpen`、`/reframe` 等专项技能；与第 43 条单技能 `sharpen` 交叉关联。
+- 许可与边界：`pstack` 目录采用 `MIT License`；绑定 Cursor 插件与 Claude Code 适配器（部分 Cursor 专属能力自动跳过），多模型并发评审耗时及 Token 消耗较高。
+- 本机安装：本机已安装其中跨端通用的核心单技能 `sharpen`（第 43 条）；整套 60 技能插件以 Cursor / Claude Code 原生插件方式使用，暂不经 `skills-manager-cli` 批量铺 60 个技能。
+
+### 51. `impeccable`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 139 楼（`noeldu` 推荐“impeccable”），GitHub 仓库为 `pbakaus/impeccable`（官方站点 `https://impeccable.style/docs`），内容基于推荐回复与原仓库 `README.md` 与 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：为编码 Agent 补齐前端设计词汇表与反 AI 廉价感（slop）质检体系，包含 `PRODUCT.md`/`DESIGN.md` 上下文建档、24 条精确设计指令（`bolder`/`quieter`/`distill`/`typeset`/`layout`/`critique`/`audit`/`polish`/`live` 等）、62 条零 LLM 确定性规则引擎、Agent Hook、CI SARIF 输出与开发服 Live Mode 实时选元素热切换变体。区别于检索付费图库的 `mobbin-skills` 与截图转代码的 `image-to-code-skill`。
+- 许可与边界：采用 `Apache-2.0` 开源许可；仅安装 `SKILL.md` 而未配置设计 Hook 时不自动拦截产物，渲染像素规则须扫描本地服务 URL 或搭配 Chrome 扩展。
+- 本机安装：本机 `skills-manager.db` 中已通过 `skillssh` 源（`pbakaus/impeccable/impeccable`）安装并登记 `impeccable`。
+
+### 52. `chrome-devtools-mcp`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 139 楼（`noeldu` 推荐“chrome-devtools-mcp”），GitHub 仓库为 `ChromeDevTools/chrome-devtools-mcp`，内容基于推荐回复与原仓库 `README.md` 与 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：Google ChromeDevTools 官方 MCP 服务端、独立 `chrome-devtools` CLI 与 8 项专业调试技能（`chrome-devtools`、`chrome-devtools-cli`、`a11y-debugging`、`cookie-debugging`、`debug-optimize-lcp`、`inspect-in-devtools`、`memory-leak-debugging`、`troubleshooting`），依托 Chrome DevTools 与 Puppeteer 提供性能 Trace（可选结合 CrUX）、Source Map 控制台栈、网络/Cookie、堆快照内存泄漏及无障碍审计。区别于专注登录态读写包装的 `bb-browser`/`OpenCLI`。
+- 许可与边界：采用 `Apache-2.0` 开源许可；正式兼容仅保证 Google Chrome 与 Chrome for Testing，默认启用使用统计上报且性能工具可请求 Google CrUX API（可配 `--no-usage-statistics` 与 `--no-performance-crux` 退订）。
+- 本机安装：当前环境已安装官方插件目录（`~/.gemini/config/plugins/chrome-devtools-plugin`）及对应调试技能，本轮无需重复安装。

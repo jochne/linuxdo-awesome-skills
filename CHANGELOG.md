@@ -59,3 +59,4 @@
 - 新增第四十六条 `github-repo-intro`，补充经 GitHub API 数据与只读源码核实的开源项目与 Agent Skill 白话解读/选型对比技能收录
 - 新增第四十七条 `ASu-skills`，补充 9 合 1 中文求职工作流技能插件（简历提升与 18 套 HTML/LaTeX 简历制作、JD 匹配、浏览器填表、契约化追问面试与校招 Offer 决策）收录
 - 新增第四十八条 `codebase-memory-mcp`，补充纯 C 零运行时本地代码知识图谱 MCP 服务端（164 种 tree-sitter 语法、SQLite 图库、Hybrid LSP、17 个 MCP 工具与 CBM Lens 可视化）收录
+- 新增第四十九至五十二条 `mattpocock-skills`、`pstack`、`impeccable`、`chrome-devtools-mcp`，补齐可组合工程技能库（`/grill-me`）、土豆姐 60 技能/22 剧本工程套件（与第 43 条 `sharpen` 关联）、前端设计词汇与 62 条反 AI 廉价感确定性检测及 Google 官方 Chrome DevTools MCP 调试体系收录

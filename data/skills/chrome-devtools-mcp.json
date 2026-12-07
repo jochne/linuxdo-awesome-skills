@@ -1,0 +1,69 @@
+{
+  "id": "chrome-devtools-mcp",
+  "name": "chrome-devtools-mcp",
+  "author": "ChromeDevTools (Google)",
+  "language": "zh-CN",
+  "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "detail_page": "docs/skills/chrome-devtools-mcp.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/main/README.md",
+    "https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/main/LICENSE",
+    "https://linux.do/t/topic/3311434/139"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 139,
+    "topic_url": "https://linux.do/t/topic/3311434/139",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub ChromeDevTools/chrome-devtools-mcp README",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "MCP",
+    "Chrome DevTools",
+    "浏览器调试",
+    "性能分析",
+    "浏览器自动化",
+    "Apache-2.0"
+  ],
+  "one_liner": "Google ChromeDevTools 官方维护的 MCP 服务端、CLI 与 8 项调试技能包（Apache-2.0）：基于 Chrome DevTools 与 Puppeteer，让编码 Agent 直接录制性能 Trace、排查带 Source Map 的控制台报错、剖析网络/Cookie/内存泄漏与无障碍问题并可靠操作网页。",
+  "prerequisites": [
+    "Node.js LTS 版本与 npm",
+    "Google Chrome 当前稳定版或更新版本（官方仅保证 Google Chrome 与 Chrome for Testing 兼容性）",
+    "支持 MCP 的客户端（经 npx -y chrome-devtools-mcp@latest 或原生插件市场安装）、或全局安装 chrome-devtools CLI"
+  ],
+  "skill_description": {
+    "source": "GitHub README",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "面向编码 Agent 的 Chrome DevTools 官方 MCP 服务端、CLI 与 8 项专业调试技能（chrome-devtools、chrome-devtools-cli、a11y-debugging、cookie-debugging、debug-optimize-lcp、inspect-in-devtools、memory-leak-debugging、troubleshooting），赋予 Agent 真实浏览器性能 Trace、CrUX 现场指标对照、网络请求/Console 源码栈分析、内存与 LCP 诊断及自动等待网页自动化能力。"
+  },
+  "use_cases": [
+    "录制真实浏览器性能 Trace 并结合 CrUX 体验数据定位首屏加载与 LCP 瓶颈（debug-optimize-lcp）",
+    "排查前端报错、带 Source Map 的控制台堆栈、网络接口异常以及 Cookie/SameSite/401/403 登录问题",
+    "采集并比对 JavaScript 堆快照以诊断内存泄漏与 OOM（memory-leak-debugging）",
+    "基于 web.dev 规范审计页面无障碍语义、焦点管理、键盘导航与色彩对比度（a11y-debugging）",
+    "通过 MCP 或独立 chrome-devtools CLI 可靠点击、导航、截图并自动等待页面稳定"
+  ],
+  "summary": "由 Google ChromeDevTools 团队官方维护的浏览器调试与自动化 MCP 基础设施（Apache-2.0 许可），同时提供 MCP 服务端（npx -y chrome-devtools-mcp@latest）、终端命令 chrome-devtools CLI 以及 8 个专项调试与排障 SKILL.md 技能。底层整合 Chrome DevTools 前端引擎与 Puppeteer 自动等待机制，使 Antigravity、Claude Code、Codex、Cursor 等客户端不仅能像普通自动化工具一样点击和截图，还能深入录制性能时间轴、读取 Source Map 控制台错误、检查网络请求、对比堆快照排查内存泄漏、调试 Cookie 与无障碍合规性；同时支持 --no-usage-statistics 与 --no-performance-crux 关闭默认遥测与 CrUX 联网查数。",
+  "workflow": [
+    "按客户端接入：在 mcpServers 中配置 npx -y chrome-devtools-mcp@latest（隐私敏感或内网环境建议追加 --no-usage-statistics 与 --no-performance-crux），或直接通过原生插件市场一并安装 MCP + 8 个技能",
+    "需要脚本化调用时可全局安装 npm i chrome-devtools-mcp@latest -g，使用 chrome-devtools CLI 控制页面",
+    "在对话中下达调试、性能追踪或无障碍排查指令（首次调用涉及浏览器实例的工具时会自动拉起 Chrome）",
+    "按需触发 a11y-debugging、cookie-debugging、debug-optimize-lcp、memory-leak-debugging 等配套技能深入排障并验证修复结果"
+  ],
+  "limitations": [
+    "核心依赖 Chrome DevTools MCP 协议进程，单纯复制技能文件而未配置 MCP 服务或 Chrome 浏览器无法运行工具",
+    "官方仅对 Google Chrome 与 Chrome for Testing 提供正式支持，其余 Chromium 衍生浏览器可能存在非预期行为",
+    "会向 MCP 客户端暴露所连接浏览器实例的页面、网络与 DevTools 数据，注意避开包含敏感凭据或隐私信息的页面；默认启用使用统计遥测且性能工具可能向 Google CrUX API 发送 Trace URL，可通过启动参数或环境变量关闭"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 139 楼（noeldu 推荐“chrome-devtools-mcp”），仓库为 ChromeDevTools/chrome-devtools-mcp，采用 Apache-2.0 License。",
+    "本机核验：当前环境已安装官方插件目录（~/.gemini/config/plugins/chrome-devtools-plugin），且可用 Skill 列表中已包含 a11y-debugging、chrome-devtools、cookie-debugging、memory-leak-debugging、troubleshooting 等配套技能。",
+    "与 bb-browser、OpenCLI、agent-cli-creator 的差异：后三者侧重把已登录真实 Chrome 会话或网站包装成轻量 CLI/适配器做高频读写与业务操作；chrome-devtools-mcp 则依托 Google 官方 DevTools 协议专注工程级前端调试、性能 Trace、内存堆分析、LCP 优化与规范化自动等待测试。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

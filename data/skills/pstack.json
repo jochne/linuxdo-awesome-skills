@@ -1,0 +1,71 @@
+{
+  "id": "pstack",
+  "name": "pstack",
+  "author": "poteto (Lauren Tan)",
+  "language": "zh-CN",
+  "repository": "https://github.com/cursor/plugins",
+  "detail_page": "docs/skills/pstack.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/cursor/plugins",
+    "https://github.com/cursor/plugins/tree/main/pstack",
+    "https://raw.githubusercontent.com/cursor/plugins/main/pstack/README.md",
+    "https://raw.githubusercontent.com/cursor/plugins/main/pstack/LICENSE",
+    "https://linux.do/t/topic/3311434/139"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 139,
+    "topic_url": "https://linux.do/t/topic/3311434/139",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub cursor/plugins pstack README/tree",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "工程工作流",
+    "多模型协作",
+    "Playbook",
+    "代码审查",
+    "pstack",
+    "元技能",
+    "MIT"
+  ],
+  "one_liner": "前 Meta/Netflix/Cursor 工程师、React 核心团队成员 Lauren Tan（@poteto / 土豆姐）开源的 60 技能工程套件（MIT）：围绕“要跑得快，先往深里走”组织 22 套 /poteto-mode 剧本，融合多模型并行对抗、源码考古与运行时取证，并包含第 43 条通用单技能 sharpen。",
+  "prerequisites": [
+    "Cursor（原生 /add-plugin pstack）或 Claude Code（/plugin marketplace add cursor/plugins → /plugin install pstack@cursor-plugins，带 /pstack: 前缀映射）",
+    "首次运行 /setup-pstack 选择推理预算与多模型角色分工（如代码委派、评审面板等）",
+    "若仅需单独复用个别无多模型绑定的提示词技能（如第 43 条 sharpen），可通过 skills-manager 按子目录单装"
+  ],
+  "skill_description": {
+    "source": "pstack/README.md & skills tree",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "Cursor 与 Claude Code 高严格度工程技能套件（60 个技能 + 22 套 /poteto-mode 剧本）：主入口 /poteto-mode 自动匹配 investigation、bug-fix、perf-issue、hillclimb、runtime-forensics、feature、refactoring、visual-parity、babysit、shipping、autopilot-full 等剧本并串联 /why、/architect、/blast-radius、/arena、/swarm、/interrogate、/unslop、/sharpen 与 /reframe 执行。"
+  },
+  "use_cases": [
+    "以 /poteto-mode 作为复杂任务总入口，根据任务类型自动匹配 22 套经过打磨的工程与发布剧本并支持持久化跨轮模式",
+    "利用 /interrogate（多模型互破 Diff）、/arena（多方案并行择优）与 /swarm（分片并行聚合）消除单模型盲区",
+    "在重构或修 Bug 前调用 /why（回溯提交与 PR 决策记录）、/blast-radius（实跑证明安全范围）与 /architect（先定跨边界契约）",
+    "通过 /setup-pstack 为不同工程角色分配模型与推理强度，并借 /recall 与 /ketchup 快速重建历史脉络与增量进展"
+  ],
+  "summary": "Lauren Tan（@poteto，国内社区常称土豆姐）在 cursor/plugins 仓库中开源的全套工程插件（pstack/ 目录采用 MIT License，Copyright 2026 Lauren Tan）。相比盲目堆代码量的“AI 工厂”，pstack 主张“go deep first”——先沉到底层源码、运行时证据和提交记录把问题啃透，再借助多模型并行与反 AI 味规范产出精炼可验证的改动。整套包含 60 个技能，以 /poteto-mode 为核心路由器驱动 22 套覆盖调查、复现修 Bug、性能压测与单指标迭代（hillclimb）、内存/Trace 取证、PR 守护、合栈上线及工作区清理的 Playbook；Claude Code 端提供专门适配器映射（部分 Cursor 专属能力自动跳过并注明）。与本索引第 43 条 sharpen 交叉关联。",
+  "workflow": [
+    "按客户端安装插件：Cursor 执行 /add-plugin pstack，Claude Code 执行 /plugin marketplace add cursor/plugins 与 /plugin install pstack@cursor-plugins（建议同时开启第三方市场自动更新）",
+    "运行 /setup-pstack（Claude Code 下为 /pstack:setup-pstack）选定推理预算与各角色使用的前沿模型",
+    "通过 /poteto-mode 启动非平凡开发、排查或发布任务（在 Cursor 中可用 Option+Enter / Alt+Enter 将其固定为多轮自定义模式，或结合 /loop 长时间运行）",
+    "由 Playbook 自动调度、或按需显式调用 /sharpen、/reframe、/why、/architect、/blast-radius、/arena、/interrogate、/unslop 等专项技能",
+    "任务收尾使用 shipping / opening-a-pr / pause-safely 剧本，结合实跑检验后提交、暂停或清理工作树"
+  ],
+  "limitations": [
+    "完整套件面向 Cursor 与 Claude Code 原生插件适配器，部分步骤（如 Bugbot 或 Cursor Automations）在 Claude Code 下会自动跳过",
+    "默认模型面板预设与推理档位需要按自身订阅账号与可用模型在 /setup-pstack 中重新校准，且多模型并发评审会明显增加 Token 开销",
+    "整套内含 60 个技能且多处依赖 /poteto-mode 剧本体系，不建议用通用技能管理器一次全量平铺拆装（单独需要通用提示词深化时请优先安装第 43 条 sharpen）"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 139 楼（noeldu 推荐“土豆姐——pstack”），canonical 源码位于 cursor/plugins 仓库的 pstack/ 目录（MIT 协议）。",
+    "与第 43 条 sharpen 的关系：sharpen 是 pstack 内的 60 个技能之一，因跨客户端通用且零外部依赖已在第 43 条单独收录并安装到本机；本条完整介绍整个 pstack 插件体系与 22 套 Playbook。",
+    "与 mattpocock-skills（第 49 条）的区别：后者主打 40 个轻量化、鼓励自己改着用的单兵 SKILL.md；pstack 则提供严密 Playbook、多模型评审编排以及大量面向运行时/Trace/PR 合栈的工程级流程控制。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

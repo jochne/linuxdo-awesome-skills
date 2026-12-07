@@ -1,0 +1,69 @@
+{
+  "id": "impeccable",
+  "name": "impeccable",
+  "author": "pbakaus (Paul Bakaus)",
+  "language": "zh-CN",
+  "repository": "https://github.com/pbakaus/impeccable",
+  "detail_page": "docs/skills/impeccable.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/pbakaus/impeccable",
+    "https://raw.githubusercontent.com/pbakaus/impeccable/main/README.md",
+    "https://raw.githubusercontent.com/pbakaus/impeccable/main/LICENSE",
+    "https://linux.do/t/topic/3311434/139"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 139,
+    "topic_url": "https://linux.do/t/topic/3311434/139",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub pbakaus/impeccable README",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "前端审美",
+    "UI 设计",
+    "去 AI 味",
+    "设计审查",
+    "设计系统",
+    "Apache-2.0"
+  ],
+  "one_liner": "Paul Bakaus 开源的编码 Agent 前端设计词汇与反 AI 廉价感（slop）检测套件（Apache-2.0）：含 24 条精确设计改造指令、62 条零 LLM 确定性静态/渲染规则引擎、Agent Hook 与 /impeccable live 浏览器实时变体预览，帮界面摆脱千篇一律模板感。",
+  "prerequisites": [
+    "Node.js 环境（运行 npx impeccable install / detect 及本地规则引擎，首次按需将独立引擎二进制同步到 ~/.impeccable/bin/）",
+    "支持斜杠技能的编码 Agent（支持 Claude Code、Cursor、Codex、Antigravity、Gemini CLI、Copilot、OpenCode 等 20 种工具）",
+    "扫描已渲染网页对比度与小字规则时，需要本机已安装 Chrome 或 Edge 浏览器"
+  ],
+  "skill_description": {
+    "source": "GitHub README",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "面向编码 Agent 的前端设计词汇与质检技能包：通过 /impeccable init 与 document 建立 PRODUCT.md / DESIGN.md 上下文，用 24 条精确指令（bolder、quieter、distill、typeset、layout、critique、audit、polish、harden、live 等）迭代界面，并以 62 条无 API Key 确定性检测规则、Agent Hook、CI SARIF 报告与 Chrome 扩展拦截典型 AI 廉价设计。"
+  },
+  "use_cases": [
+    "告别泛泛要求“优化界面”，直接下达 /impeccable bolder、quieter、distill、typeset 或 layout 做精确视觉转向",
+    "用 critique 做可用性启发式评分，用 audit 输出从 P0 阻塞到 P3 细节的无障碍、性能、主题与响应式技术体检报告",
+    "启动 /impeccable live 在本地 Vite、Next、Astro、SvelteKit、Nuxt 或纯 HTML 开发服上点选元素实时切换变体并一键写回源码",
+    "在 Agent Hook、终端 CLI 或 GitHub Code Scanning（--sarif）中零 LLM 成本自动拦截滥用 Inter 字体、紫蓝渐变、多层嵌套卡片、低对比度与假图标砖块等 AI 常见毛病"
+  ],
+  "summary": "前 Google/AMP 核心人物 Paul Bakaus 开源的前端设计工程套件（Apache-2.0，官网 https://impeccable.style/docs），针对大模型写前端常陷入“Inter 字体、紫蓝渐变、嵌套卡片、灰底灰字与标题前圆角方框”的模板套路而打造。全套由三部分构成：一是覆盖引导、评审、收尾、实时迭代与设计体系建档（PRODUCT.md / DESIGN.md）的 24 条精密指令；二是无需任何 LLM 或 API 密钥即可运行的 62 条确定性检测引擎（通过 Hook 在 Agent 交差前拦截，或经 npx impeccable detect 输出 JSON / GitHub Annotations / SARIF 2.1.0）；三是直接挂载在本地开发服务器上的 Live Mode 实时选元素迭代能力与 Chrome 可视化覆盖扩展。",
+  "workflow": [
+    "在项目根目录运行 npx impeccable install（可选项目级或全局，并按提示开启设计 Hook；Codex/Grok/Hermes 需按各自文档放行 Hook）",
+    "在项目首次调用 /impeccable init 生成 PRODUCT.md，再跑 /impeccable document 将既有视觉规范沉淀为 DESIGN.md（重复样式可用 extract 抽离）",
+    "针对具体模块下达 24 条指令中的精细动作（如 critique 评估痛点、polish 打磨收尾、bolder 或 distill 调整视觉张力，或用 live 开启开发服实时变体叠加层）",
+    "在本地开发与 CI 阶段运行 npx impeccable detect src/ 与 dev server URL 检查低对比度、微小字号与模板化样式，必要时用注释或 ignores add-value 显式豁免品牌字体"
+  ],
+  "limitations": [
+    "最擅长对既有页面与组件做精细打磨和局部改造，从零搭建全新站点难度更高（需配合其专门指南）",
+    "仅安装 SKILL.md 而不启用设计 Hook 时，规则检测不会自动阻断“AI 廉价模板”产物；部分宿主（Codex、Grok Build、Hermes）需额外执行一次 Hook 信任命令，VS Code Copilot 扩展版则不含 Hook",
+    "Live Mode 严格面向本地代码检出环境，不可注入线上生产站，且开启 Apply 写回时会执行项目 package.json 中可选的 impeccable:manual-edit-validate 脚本（不熟仓库需先审阅）",
+    "静态源代码扫描仅运行语法模式规则，低对比度和渲染字号等像素规则必须把 detect 指向真实启动的本地页面或通过 Chrome 扩展执行"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 139 楼（noeldu 推荐“impeccable”），仓库为 pbakaus/impeccable，采用 Apache-2.0 License。",
+    "本机核验：skills-manager.db 中已通过 skillssh 源（pbakaus/impeccable/impeccable）安装并登记；如需自动规则 Hook 与独立引擎二进制可按仓库说明运行 npx impeccable install。",
+    "与 mobbin-skills、image-to-code-skill 的差异：mobbin-skills 通过云端付费 MCP 检索 60 万+ 真实产品图库作为改版依据，image-to-code-skill 聚焦截图 1:1 像素转代码；impeccable 专注用精确设计词汇、本土化 DESIGN.md 契约和 62 条零成本确定性检测把页面彻底“去 AI 廉价感”。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

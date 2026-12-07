@@ -63,3 +63,7 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [github-repo-intro](skills/github-repo-intro.md)
 - [ASu-skills](skills/asu-skills.md)
 - [codebase-memory-mcp](skills/codebase-memory-mcp.md)
+- [mattpocock-skills](skills/mattpocock-skills.md)
+- [pstack](skills/pstack.md)
+- [impeccable](skills/impeccable.md)
+- [chrome-devtools-mcp](skills/chrome-devtools-mcp.md)
