@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">38</strong>
+          <strong id="skill-count">39</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">38</strong>
+          <strong id="source-count">39</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -755,6 +755,7 @@
           <button class="chip" type="button" data-filter="社媒数据" aria-pressed="false">社媒数据</button>
           <button class="chip" type="button" data-filter="企业研究" aria-pressed="false">企业研究</button>
           <button class="chip" type="button" data-filter="广告 TVC" aria-pressed="false">广告 TVC</button>
+          <button class="chip" type="button" data-filter="图生视频" aria-pressed="false">图生视频</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1302,6 +1303,20 @@
         stars: "https://github.com/liangdabiao/tvc-ad/stargazers",
         source: "https://linux.do/t/topic/3314397",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "realistic-portrait-video",
+        author: "liangdabiao",
+        oneLiner: "面向真人质感 AI 视频的中文提示词与执行管线技能：覆盖单图逼真动作（不写五官防换脸、帧级非等距眨眼）、爆款提示词适配改写，以及 m2v 单条多镜头连贯短片（含台词语速精算与先报价再出片铁律）。",
+        tags: ["视频生成", "图生视频", "逼真人物", "Seedance", "视频分镜", "防换脸", "真人实拍"],
+        prerequisites: ["人物照片或故事大纲", "仅写中文提示词零平台成本，适用主流图生视频模型", "自动生图出片需接入即梦 CLI 与付费积分"],
+        useCases: ["单张人物照直出不换脸、非机械眨眼动作提示词", "剥离爆款提示词五官冲突部分适配自己的人像图", "用 m2v 一次出单条多镜头连贯短片防场景撕裂", "按 3–3.5 字/秒核定近中景台词时长防吞字"],
+        limitations: ["自动出片依赖即梦 CLI 账号与积分（480p 约 7 积分/秒）", "混用首帧与参考图模式或单图塞人景合一易漂移", "README 声明 MIT 且仅用于学习与个人创作，无独立 LICENSE 文件"],
+        detail: "docs/skills/realistic-portrait-video.md",
+        repository: "https://github.com/liangdabiao/realistic-portrait-video",
+        stars: "https://github.com/liangdabiao/realistic-portrait-video/stargazers",
+        source: "https://linux.do/t/topic/3292300",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1332,6 +1347,7 @@
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
       "qu-ai-wei": "2026-12-07",
+      "realistic-portrait-video": "2026-12-07",
       "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
       "sif-amazon-research": "2026-12-07",
@@ -1373,6 +1389,7 @@
       "ZzzLc0405/photo-abstract-editorial": 6198,
       "hugohe3/ppt-master": 82992,
       "LifelongLazyLearner/qu-ai-wei": 934,
+      "liangdabiao/realistic-portrait-video": 24,
       "forguse/ref-to-pptx-skill": 687,
       "liangdabiao/seedance-storyboard-generator-realman": 303,
       "liangdabiao/sif-amazon-research": 36,

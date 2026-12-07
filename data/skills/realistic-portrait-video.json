@@ -1,0 +1,69 @@
+{
+  "id": "realistic-portrait-video",
+  "name": "realistic-portrait-video",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/realistic-portrait-video",
+  "detail_page": "docs/skills/realistic-portrait-video.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/realistic-portrait-video",
+    "https://raw.githubusercontent.com/liangdabiao/realistic-portrait-video/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/realistic-portrait-video/main/SKILL.md",
+    "https://linux.do/t/topic/3292300"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3292300",
+    "topic_url": "https://linux.do/t/topic/3292300",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "视频生成",
+    "图生视频",
+    "逼真人物",
+    "Seedance",
+    "视频分镜",
+    "防换脸",
+    "真人实拍"
+  ],
+  "one_liner": "面向真人质感 AI 视频的中文提示词与执行管线技能：覆盖单图逼真动作（不写五官防换脸、帧级非等距眨眼）、爆款提示词适配改写，以及 m2v 单条多镜头连贯短片（含台词语速精算与先报价再出片铁律）。",
+  "prerequisites": [
+    "至少一张人物照片（单条图生视频）或故事文本/创意大纲（分镜短片）",
+    "仅生成中文提示词可直接用于即梦、Seedance、可灵、Veo、Runway 等平台（零成本）",
+    "全自动生图出片需接入即梦 CLI（dreamina-canvas，Seedream 5.5 + Seedance 2.5 Flash，480p 约 7 积分/秒）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "为真人质感 AI 视频生成中文提示词与执行管线，覆盖两类任务：(1) 单条人物图生视频——用一张人物照做出不换脸、有真人质感的中文提示词与防崩负面词；(2) 多镜头叙事短片——把故事做成文→资→视→剪的分镜短片，产出角色/场景资产提示词、Seedance 分镜提示词与带对白口型的成片。用户发来人物照片想做逼真视频、写图生视频/Muse/Seedance 提示词、解决换脸/AI味/机械眨眼，或要把自己的人物图套进别人的爆款提示词，或要做故事短片/分镜/成片/多镜头叙事时，都应使用本 Skill。"
+  },
+  "use_cases": [
+    "单张人物照片直出不换脸、非机械眨眼的真人图生视频中文提示词",
+    "把网上看到的爆款图生视频提示词剥离五官和光影冲突词，适配到自己的人物照片",
+    "通过 m2v 多模态参考一次生成一条含多镜头段落的 15 秒叙事短片，解决多段拼片场景断裂问题",
+    "按 3–3.5 字/秒核定台词字数并限定仅在近/中景开口说话，避免模型吞字或全片无声"
+  ],
+  "summary": "在单人图生视频防换脸方法论与多镜头短片实战复盘基础上整理的可执行技能（README 声明 MIT 且仅用于学习与个人创作，仓库根无独立 LICENSE 文件）。技能在第 0 步将任务明确分流为单图直出（模式 A）、爆款改写（模式 B）和 m2v 多镜头分镜短片（模式 C）：单图路线把五官彻底交给首帧、用帧级物理动作取代“唯美/高级感”空词；短片路线坚持“白底角色图 + 无人场景图、一次生成一条含多镜段落的视频”，并强制执行“先报价获批再执行、成片原文件交付过目”的积分审批铁律。",
+  "workflow": [
+    "第 0 步任务路由：先区分用户是要单条图生视频（模式 A/B，走首帧模式与 7 段物理动作文体）还是要多镜头故事短片（模式 C，走 m2v 多模态参考与电影小说文体）",
+    "单图路线体检与撰写：检查首帧水印与鼻尖安全转头方向，不写五官描述防换脸，按整数帧时间轴编排非等距眨眼、动作链及防崩负面词",
+    "短片路线资产分离：坚持一张图只管一件事——角色纯白底 i2i 锁脸、场景无人 t2i 生成、道具独立生图，防止模型混用人物与场景主体",
+    "计算台词长度并先报价：按 3–3.5 字/秒 + 1 秒余韵核验近/中景对白长度；调用任何收费模型前先查余额、跑 node quote 报价并等待用户明确确认",
+    "单条多镜一次出片与验收：在 m2v 单条视频提示词中串起多镜头段落并附同期声说明，出片后直接交付原视频文件由用户过目确认"
+  ],
+  "limitations": [
+    "全自动资产派生与出片依赖即梦 CLI（dreamina-canvas）账号及付费积分（Seedance 2.5 Flash 480p 约 7 积分/秒、720p 约 19 积分/秒）；仅产出提示词时无需 CLI 费用",
+    "视频生成时长与画面构图受首帧模式（钉死构图）与参考图模式（自由运镜）机制限制，混用或单张图塞入人景合一极易导致动作僵硬或主体漂移",
+    "README 声明 MIT License 并提示“仅用于学习与个人创作”，但仓库根目录无独立 LICENSE 文件，用于商业项目前须核实授权与平台内容规范"
+  ],
+  "notes": [
+    "作者 liangdabiao（参考了 WaytoAGI 整理的 Muse 实拍提示词文章及 X 用户 @bobolv235824 的公开案例，并吸收了此前第 24 条 seedance-storyboard-generator-realman 的多镜头断裂复盘经验）。",
+    "与第 24 条 seedance-storyboard-generator-realman 的区别：第 24 条偏多集短剧分镜脚本生产；本条在此基础上补全单张人物照防换脸与帧级微动作物理控制，并收紧为“m2v 一次出单条多镜成片”以消除段间撕裂。",
+    "与第 38 条 tvc-ad 的区别：tvc-ad 专注单个商品主图拍 15 秒商业品牌广告片；本条面向人物肖像图生视频、爆款提示词移植与故事类真人短片。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 3292300 当前可公开访问。"
+  ]
+}

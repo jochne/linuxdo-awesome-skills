@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–38 条）
+## 条目维护记录（第 1–39 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -175,3 +175,9 @@
 - 定位要点：基于单张产品图制作 15 秒品牌 TVC 的广告摄制技能（先免费过 Brief / 3 条差异化创意路线 / 0–3 秒钩子与四段式镜头表，再以产品多视图锁外观、逐帧独立生成并送审，最后交给 MiniMax-H3 按 `@ImageN` 职责声明一条 R2V 合成 480p 小样并输出后期贴字清单）。区别于面向叙事短剧的 `seedance-*` 与偏风格蒸馏快切的 `glm-image-skills`。
 - 许可与边界：代码部分采用 MIT License（根目录附 `LICENSE`）；强依赖 `apiz` CLI 付费生图/视频积分（一条 15s 480p 小样约 277 积分起），且只教方法与运行配方、由 Agent 现写 Python/`ffmpeg` 脚本。
 - 本机安装：`tvc-ad` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 39. `realistic-portrait-video`
+- 来源：Linux.do 话题 `3292300` 和 GitHub 项目 `liangdabiao/realistic-portrait-video`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：面向真人质感 AI 视频的中文提示词与执行管线技能，分流单图直出/爆款手术改写（不描述五官防换脸、帧级非等距眨眼、禁空词）与 `m2v` 多镜头故事短片（白底角色 + 无人场景分离、一次生成单条含多镜视频消除接缝、按 3–3.5 字/秒核定近/中景台词及先报价再执行铁律）。区别于多集短剧分镜 `seedance-storyboard-generator-realman`（第 24 条）与商品广告片 `tvc-ad`（第 38 条）。
+- 许可与边界：README 声明 MIT 且仅用于学习与个人创作，仓库根目录无独立 `LICENSE` 文件；自动生图出片需接入即梦 CLI 与付费积分（480p 约 7 积分/秒），仅产提示词则无费用。
+- 本机安装：`realistic-portrait-video` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

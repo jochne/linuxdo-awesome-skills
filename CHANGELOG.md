@@ -49,3 +49,4 @@
 - 新增第三十三条 `market-insight-claude-skill`，补充四段式用户需求洞察、情绪动因文案与《小而美》创业落地分析技能（`/insight`）收录
 - 新增第三十四至三十七条 `Bright-Data-MCP-Claude-Skill-deep-research`、`tikhub_api_skill`、`exa-research-mcp-skill`、`simple_claude_deep_research_agent`，补齐电商反爬网页抓取、多平台社媒 OpenAPI、B2B/外贸/新能源企业情报与三角色多智能体深度调研教学模板系列条目
 - 新增第三十八条 `tvc-ad`，补充单张产品图拍 15 秒品牌 TVC（七步钱闸、产品多视图锁外观、逐帧送审与 MiniMax-H3 一条出片）技能收录
+- 新增第三十九条 `realistic-portrait-video`，补充真人质感 AI 图生视频防换脸提示词与 `m2v` 单条多镜头连贯短片工作流技能收录
