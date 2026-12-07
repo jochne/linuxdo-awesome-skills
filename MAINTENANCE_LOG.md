@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–39 条）
+## 条目维护记录（第 1–40 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -181,3 +181,9 @@
 - 定位要点：面向真人质感 AI 视频的中文提示词与执行管线技能，分流单图直出/爆款手术改写（不描述五官防换脸、帧级非等距眨眼、禁空词）与 `m2v` 多镜头故事短片（白底角色 + 无人场景分离、一次生成单条含多镜视频消除接缝、按 3–3.5 字/秒核定近/中景台词及先报价再执行铁律）。区别于多集短剧分镜 `seedance-storyboard-generator-realman`（第 24 条）与商品广告片 `tvc-ad`（第 38 条）。
 - 许可与边界：README 声明 MIT 且仅用于学习与个人创作，仓库根目录无独立 `LICENSE` 文件；自动生图出片需接入即梦 CLI 与付费积分（480p 约 7 积分/秒），仅产提示词则无费用。
 - 本机安装：`realistic-portrait-video` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 40. `dbx`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 9 楼（`zifengb` 推荐 `dbx-mcp`），GitHub 项目为 `t8y2/dbx`，内容基于推荐回复与原项目 `README.zh-CN.md`、`skills/dbx/SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：基于 Rust + Tauri 的约 25 MB 跨平台轻量数据库管理工具，原生支持 100+ 数据库与消息队列中间件（Kafka/RocketMQ/Nacos/etcd 等），内置 MCP Server（`@dbx-app/mcp-server`）、`@dbx-app/cli` 与官方 Agent Skill（`skills/dbx/SKILL.md`），并支持签名校验与独立 sidecar 沙箱的插件生态（`t8y2/dbx-store`）及 Go/TS SDK。区别于办公文档接管工具 `wps-mcp` 与通用创作软件目录 `CLI-Anything`。
+- 许可与边界：采用 `Apache-2.0` 开源协议（根目录附独立 `LICENSE`）；MCP 连接白名单与 `read_only`/`safe_write`/`high_risk_write` 三档策略由 DBX 客户端集中管控，CLI 默认强制只读且官方 Skill 需配合本地 `dbx` CLI 或后端运行。
+- 本机安装：仓库内置官方子技能 `skills/dbx`（`t8y2/dbx/dbx`）已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）；桌面端、`dbx` CLI 二进制及 Magpie MCP 服务端暂未安装配置。

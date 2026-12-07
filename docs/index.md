@@ -54,3 +54,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [simple_claude_deep_research_agent](skills/simple-claude-deep-research-agent.md)
 - [tvc-ad](skills/tvc-ad.md)
 - [realistic-portrait-video](skills/realistic-portrait-video.md)
+- [dbx](skills/dbx.md)

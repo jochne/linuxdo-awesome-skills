@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">39</strong>
+          <strong id="skill-count">40</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">39</strong>
+          <strong id="source-count">40</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -756,6 +756,7 @@
           <button class="chip" type="button" data-filter="企业研究" aria-pressed="false">企业研究</button>
           <button class="chip" type="button" data-filter="广告 TVC" aria-pressed="false">广告 TVC</button>
           <button class="chip" type="button" data-filter="图生视频" aria-pressed="false">图生视频</button>
+          <button class="chip" type="button" data-filter="数据库" aria-pressed="false">数据库</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1317,6 +1318,20 @@
         stars: "https://github.com/liangdabiao/realistic-portrait-video/stargazers",
         source: "https://linux.do/t/topic/3292300",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "dbx",
+        author: "t8y2",
+        oneLiner: "约 25 MB 的跨平台轻量数据库工具（Apache-2.0），原生覆盖 100+ 数据库与消息队列中间件，内置 MCP Server（@dbx-app/mcp-server）、CLI、官方 Agent Skill（dbx）及签名沙箱插件生态。",
+        tags: ["MCP", "数据库", "SQL", "CLI", "插件生态", "中间件", "Apache-2.0"],
+        prerequisites: ["安装 DBX 桌面端、Docker/Web 或 @dbx-app/cli（dbx）", "AI 助手经 MCP 调用需 npx @dbx-app/mcp-server", "扩展数据源或 S3/K8s 等能力需安装对应签名沙箱插件"],
+        useCases: ["MCP 直连已托管数据库列连接、查 Schema 并执行受控 SQL/Redis", "用 dbx CLI 配合官方 dbx Skill 默认以只读限时模式查表与出 DBML 文档", "在一个客户端内统筹 100+ 数据库及 Kafka/RocketMQ/Nacos 等中间件", "从插件商店安装 S3/K8s/LDAP/SSH 等签名沙箱插件或用 SDK 扩展"],
+        limitations: ["官方 dbx Skill 需配合本机已装可用的 dbx CLI 或 DBX 桌面端/Web 后端", "连接白名单与三档权限由 DBX 中央管理；Redis 与多步会话不走 dbx query", "部分扩展数仓与小众数据库需另配 Agent/JDBC 驱动扩展"],
+        detail: "docs/skills/dbx.md",
+        repository: "https://github.com/t8y2/dbx",
+        stars: "https://github.com/t8y2/dbx/stargazers",
+        source: "https://linux.do/t/topic/3311434/9",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1330,6 +1345,7 @@
       "bb-browser": "2026-06-16",
       "Bright-Data-MCP-Claude-Skill-deep-research": "2026-12-07",
       "CLI-Anything": "2026-06-16",
+      "dbx": "2026-12-07",
       "deep-research": "2026-06-12",
       "exa-research-mcp-skill": "2026-12-07",
       "gathered-scenes-zine-skill": "2026-08-17",
@@ -1372,6 +1388,7 @@
       "epiral/bb-browser": 6263,
       "liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research": 53,
       "HKUDS/CLI-Anything": 71653,
+      "t8y2/dbx": 32616,
       "hoolulu/deep-research": 623,
       "liangdabiao/exa-research-mcp-skill": 121,
       "Zeejay0/gathered-scenes-zine-skill": 5738,

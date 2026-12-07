@@ -1,0 +1,69 @@
+{
+  "id": "dbx",
+  "name": "dbx",
+  "author": "t8y2",
+  "language": "zh-CN",
+  "repository": "https://github.com/t8y2/dbx",
+  "detail_page": "docs/skills/dbx.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/t8y2/dbx",
+    "https://raw.githubusercontent.com/t8y2/dbx/main/README.zh-CN.md",
+    "https://raw.githubusercontent.com/t8y2/dbx/main/skills/dbx/SKILL.md",
+    "https://linux.do/t/topic/3311434/9"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "topic_url": "https://linux.do/t/topic/3311434/9",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub README.zh-CN.md/skills/dbx/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "MCP",
+    "数据库",
+    "SQL",
+    "CLI",
+    "插件生态",
+    "中间件",
+    "Apache-2.0"
+  ],
+  "one_liner": "约 25 MB 的跨平台轻量数据库工具（Apache-2.0），原生覆盖 100+ 数据库与消息队列中间件，内置 MCP Server（@dbx-app/mcp-server）、CLI、官方 Agent Skill（dbx）及签名沙箱插件生态。",
+  "prerequisites": [
+    "安装 DBX 桌面端、Docker/Web 服务或 @dbx-app/cli（含 dbx 二进制命令）",
+    "AI 编程助手经 MCP 调用需可用 npx @dbx-app/mcp-server（连接 Web/Docker 后端时需设 DBX_WEB_URL 与 DBX_WEB_PASSWORD）",
+    "连接扩展类型数据源或使用社区扩展需在内置插件商店安装对应签名沙箱插件"
+  ],
+  "skill_description": {
+    "source": "skills/dbx/SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "使用 DBX CLI 检查 DBX 托管的数据库连接、浏览库表 Schema、执行有边界限制的只读查询、生成 DBML 或 Schema 文档，并在 DBX Desktop 中打开指定数据表。适用于具备 Shell 能力的 AI Agent 操作 DBX 内已配置数据库的场景；除非用户明确批准具体写入语句，否则默认禁止一切写操作。"
+  },
+  "use_cases": [
+    "通过 MCP Server 让 Claude Code、Cursor 等助手安全列出连接、查看表结构并执行 SQL 或 Redis 查询",
+    "在终端用 dbx CLI 配合 --json 与官方 dbx Skill 默认以只读限时模式探索 Schema 并生成 DBML 文档",
+    "在一个约 25 MB 的客户端内统一管理 MySQL、PostgreSQL、Redis、MongoDB、DuckDB、达梦及 Kafka/RocketMQ 等 100+ 数据源与中间件",
+    "按需安装经过签名校验的沙箱插件扩展 S3、Kubernetes、LDAP、SSH/SFTP 等运维能力，或基于 Go/TS SDK 自研插件"
+  ],
+  "summary": "基于 Rust 与 Tauri 构建的跨平台轻量数据库客户端与开发者数据枢纽（Apache-2.0 许可）。项目无需 Java、Python 或内嵌 Chromium 运行时即可连接 100+ 种关系型、NoSQL、时序/向量数据库与消息队列中间件，并配套提供三套 Agent 接入能力：① 通过 @dbx-app/mcp-server 直接复用客户端内已加密保存的连接（由“设置→MCP”统一管控 allowlist 与 read_only/safe_write/high_risk_write 三档策略）；② 提供 @dbx-app/cli 与内置官方 Skill（skills/dbx/SKILL.md），默认严格只读且输出稳定 JSON；③ 内置支持签名校验与独立 sidecar 沙箱的插件生态及 SDK。",
+  "workflow": [
+    "安装 DBX 桌面端 / 自托管 Docker / dbx CLI 并配置数据库连接（不向 AI 暴露原始密钥）",
+    "在 DBX「设置 → MCP」中确认连接白名单与执行策略档位（read_only / safe_write / high_risk_write）",
+    "为 AI 编程助手接入 MCP Server（npx -y @dbx-app/mcp-server）或安装官方 dbx Skill 配合 Shell 使用 CLI",
+    "由助手先执行 dbx doctor --json / dbx connections list --json 与 Schema 检查，再运行带行数与超时限制的只读查询或生成 DBML 文档",
+    "如确需写入或危险 DDL，先由人核验并明确批准具体语句后再开放对应策略或执行参数；按需从插件商店扩展 S3/K8s/SSH 等插件"
+  ],
+  "limitations": [
+    "官方 Agent Skill（skills/dbx/SKILL.md）强依赖本机已安装可用的 dbx CLI 二进制或已运行的 DBX 桌面端/Web 服务",
+    "MCP 连接白名单与三档执行权限集中由 DBX 客户端管理，客户端静态环境变量无法越权开启写入；Redis 命令与有状态多步会话需走工作区或 MCP 工具而非 dbx query",
+    "部分扩展数据库（如 Snowflake、Trino、Hive、Sap HANA 等）依赖 Agent/JDBC 驱动扩展配置"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 9 楼（zifengb 推荐 dbx-mcp），指向开源项目 t8y2/dbx（Apache-2.0 协议，含独立 LICENSE 文件）。",
+    "与 wps-mcp 的区别：wps-mcp 接管本机 WPS 桌面端处理 Word/Excel/PPT 办公文档；dbx 面向数据库、中间件与开发数据源的 Schema 检查、只读/受控查询及插件扩展。",
+    "与 CLI-Anything 的区别：CLI-Anything 是面向专业创作软件的通用 CLI 目录；dbx 专注多数据库接入，提供桌面端、Docker Web、MCP Server、CLI 及签名沙箱插件生态一体化方案。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

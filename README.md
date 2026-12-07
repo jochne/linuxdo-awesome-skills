@@ -50,6 +50,7 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 | [simple_claude_deep_research_agent](docs/skills/simple-claude-deep-research-agent.md) | 基于 Anthropic multi-agent 提示词的轻量三角色多智能体深度调研教学模板（主导代理、并行子代理、引用代理） | 支持子代理的 Agent 环境、`web_search` / `web_fetch`；动态页面可选 Playwright MCP | 深度调研、多 Agent、教学模板、研究报告 | [![GitHub](https://img.shields.io/badge/GitHub-simple__claude__deep__research__agent-24292f?logo=github)](https://github.com/liangdabiao/simple_claude_deep_research_agent) | [![Stars](https://img.shields.io/github/stars/liangdabiao/simple_claude_deep_research_agent?style=social)](https://github.com/liangdabiao/simple_claude_deep_research_agent/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/1375693) |
 | [tvc-ad](docs/skills/tvc-ad.md) | 把一张产品照片拍成 15 秒品牌 TVC 的广告摄制技能：按七步钱闸流程完成 Brief、0–3 秒钩子、产品多视图锁外观、逐帧定妆审图，再以 MiniMax-H3 全参考一条合成成片 | 产品实拍图、Python 3.9+、Pillow、ffmpeg、apiz CLI（含生图/视频积分） | 视频生成、广告 TVC、MiniMax-H3、MIT | [![GitHub](https://img.shields.io/badge/GitHub-tvc--ad-24292f?logo=github)](https://github.com/liangdabiao/tvc-ad) | [![Stars](https://img.shields.io/github/stars/liangdabiao/tvc-ad?style=social)](https://github.com/liangdabiao/tvc-ad/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3314397) |
 | [realistic-portrait-video](docs/skills/realistic-portrait-video.md) | 面向真人质感 AI 视频的中文提示词与执行管线技能：单图不换脸防机械眨眼、爆款提示词改写，以及 m2v 单条多镜头连贯短片 | 人物照片或故事大纲；自动出片需即梦 CLI 与积分（仅写提示词免费） | 视频生成、图生视频、逼真人物、Seedance | [![GitHub](https://img.shields.io/badge/GitHub-realistic--portrait--video-24292f?logo=github)](https://github.com/liangdabiao/realistic-portrait-video) | [![Stars](https://img.shields.io/github/stars/liangdabiao/realistic-portrait-video?style=social)](https://github.com/liangdabiao/realistic-portrait-video/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3292300) |
+| [dbx](docs/skills/dbx.md) | 约 25 MB 的跨平台轻量数据库工具（Apache-2.0），原生覆盖 100+ 数据库与消息队列中间件，内置 MCP Server（`@dbx-app/mcp-server`）、CLI、官方 Agent Skill（`dbx`）及签名沙箱插件生态 | DBX 桌面端 / Docker / `dbx` CLI，按需安装 `@dbx-app/mcp-server` 或插件商店扩展 | MCP、数据库、SQL、Apache-2.0 | [![GitHub](https://img.shields.io/badge/GitHub-dbx-24292f?logo=github)](https://github.com/t8y2/dbx) | [![Stars](https://img.shields.io/github/stars/t8y2/dbx?style=social)](https://github.com/t8y2/dbx/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/9) |
 
 ## 技能简介
 
@@ -159,6 +160,11 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 
 - [wechat-article-reader](docs/skills/wechat-article-reader.md)：轻量级微信公众号文章读取工具，用 `curl` 和 Python 从文章 HTML 中提取正文、摘要、图片链接或原始 HTML。
   > description：获取微信公众号文章内容的技能。使用 curl 模拟浏览器请求 + 正则表达式提取正文，绕过微信的反爬机制。触发场景：用户分享微信公众号文章链接，需要获取文章内容、摘要或关键信息。技术原理：微信的"反爬"主要是防"看"而不是防"拿"，正文数据就在 HTML 源码的 js_content 标签里。
+
+### 开发与数据工具
+
+- [dbx](docs/skills/dbx.md)：基于 Rust 与 Tauri 的约 25 MB 跨平台轻量数据库管理工具（`Apache-2.0` 许可），支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库及 Kafka/RocketMQ 等中间件，提供内置 MCP Server（`@dbx-app/mcp-server`）、CLI、官方 Agent Skill（`dbx`）与签名沙箱插件生态。
+  > description：使用 DBX CLI 检查 DBX 托管的数据库连接、浏览库表 Schema、执行有边界限制的只读查询、生成 DBML 或 Schema 文档，并在 DBX Desktop 中打开指定数据表。适用于具备 Shell 能力的 AI Agent 操作 DBX 内已配置数据库的场景；除非用户明确批准具体写入语句，否则默认禁止一切写操作。
 
 ### 元技能与方法论
 
