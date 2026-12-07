@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–37 条）
+## 条目维护记录（第 1–38 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -169,3 +169,9 @@
 - 定位要点：源自 Anthropic `claude-cookbooks` 研究提示词的三角色极简多智能体教学与起步模板（主导代理 + 并行子代理 20 次调用硬上限 + 独立引用代理），按直接/广度/深度三类问题调配 1–6 个子代理与 Playwright 兜底。区别于功能完备的生产向第 13 条 `hoolulu/deep-research`。
 - 许可与边界：无独立 `LICENSE` 文件，README 标注为“用于教育目的的演示项目”，且仓内主技能名 `deep-research` 与本机已装第 13 条同名。
 - 本机安装：暂未安装本机；因内置 `deep-research` 与本机已装第 13 条 `hoolulu/deep-research` 重名冲突，默认不建议覆盖安装，仅待用户如需另作教学对照时再按需决策。
+
+### 38. `tvc-ad`
+- 来源：Linux.do 话题 `3314397` 和 GitHub 项目 `liangdabiao/tvc-ad`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：基于单张产品图制作 15 秒品牌 TVC 的广告摄制技能（先免费过 Brief / 3 条差异化创意路线 / 0–3 秒钩子与四段式镜头表，再以产品多视图锁外观、逐帧独立生成并送审，最后交给 MiniMax-H3 按 `@ImageN` 职责声明一条 R2V 合成 480p 小样并输出后期贴字清单）。区别于面向叙事短剧的 `seedance-*` 与偏风格蒸馏快切的 `glm-image-skills`。
+- 许可与边界：代码部分采用 MIT License（根目录附 `LICENSE`）；强依赖 `apiz` CLI 付费生图/视频积分（一条 15s 480p 小样约 277 积分起），且只教方法与运行配方、由 Agent 现写 Python/`ffmpeg` 脚本。
+- 本机安装：`tvc-ad` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

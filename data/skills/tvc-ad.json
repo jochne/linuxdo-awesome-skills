@@ -1,0 +1,70 @@
+{
+  "id": "tvc-ad",
+  "name": "tvc-ad",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/tvc-ad",
+  "detail_page": "docs/skills/tvc-ad.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/tvc-ad",
+    "https://raw.githubusercontent.com/liangdabiao/tvc-ad/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/tvc-ad/main/SKILL.md",
+    "https://linux.do/t/topic/3314397"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3314397",
+    "topic_url": "https://linux.do/t/topic/3314397",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "视频生成",
+    "广告 TVC",
+    "品牌短片",
+    "MiniMax-H3",
+    "关键帧分镜",
+    "产品视频",
+    "MIT"
+  ],
+  "one_liner": "把一张产品照片拍成 15 秒品牌 TVC 的广告摄制技能：按七步钱闸流程完成 Brief、0–3 秒钩子、产品多视图锁外观、逐帧定妆审图，再以 MiniMax-H3 全参考一条合成成片。",
+  "prerequisites": [
+    "至少一张产品实拍图或产品照片",
+    "Python 3.9+、Pillow、ffmpeg（在 PATH）与已登录且有积分的 apiz CLI（apiz.ai）",
+    "支持 SKILL.md 与现写运行脚本的编码 Agent 环境（生图使用 gpt-image-2.6-flare、生视频使用 minimax/h3，一条 15s 480p 小样约 277 积分起）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "把产品照片做成一条 15 秒品牌 TVC：brief 判断 → 3 条差异化创意路线 → 0-3 秒钩子与任务分段镜头表（报批）→ 产品多视图资产锁定外观 → 按视频脉络逐镜生成关键帧（逐张用户审图）→ MiniMax-H3 一条出片（动作+运镜时间轴 + @ImageN 逐镜引用）。本 skill 只教方法与规则（md），代码在运行时按 references/recipes-tvc.md 现写现用。只要用户想为产品/品牌做广告片、TVC、产品动画短片，就使用本 skill。Use whenever the user wants a product TVC or brand commercial built from a product photo."
+  },
+  "use_cases": [
+    "基于单张商品图片策划并制作 15 秒品牌 TVC 或产品商业宣传短片",
+    "在花积分出片前先通过免费 Brief、3 条差异化创意路线与 0–3 秒钩子镜头表对齐方向",
+    "利用产品多视图资产锁与 @ImageN 素材职责声明保持商品外观在视频中不走样",
+    "分镜关键帧逐张生成送审后再用 MiniMax-H3 按五环事件链一条合成 480p 小样，通过后按需升档并后期加 Logo/Slogan"
+  ],
+  "summary": "面向商品宣传与品牌广告片的 AI 摄制工作流技能（代码部分 MIT License，仓库根附带 LICENSE 文件）。项目只提供方法与导演规则（SKILL.md 与 references/{tvc-sop,h3-prompt,recipes-tvc}.md），不捆绑黑盒脚本，由 Agent 在运行时按配方现写代码，配合七步付费审批闸门（Brief→创意→镜头表→产品多视图→逐镜关键帧→MiniMax-H3 R2V 一条出片→交付与后期清单），用最低返工成本控制商品外观一致性与 15 秒商业广告节奏。",
+  "workflow": [
+    "① Brief 判断与 ② 创意路线：提取产品、核心主张与禁区后先给出 3 条机制不同的创意路线报批（均免费）",
+    "③ 钩子与镜头表：按 0–3s 钩子、3–7s 触发、7–11s 证明、11–15s 收束写出逐镜九字段镜头表报批",
+    "④ 资产锁定与 ⑤ 关键帧：先生成产品多视图锁定外观（约 15 积分），再按六层结构逐镜独立生成关键帧并逐张送审",
+    "⑥ R2V 一条成片：写清 @ImageN 素材职责声明与动作/运镜/声音时间轴（避免在视频提示词复述产品外观），交 MiniMax-H3 出 480p 小样送审",
+    "⑦ 交付与后期：输出积分账目与后期清单，由人按需确认升档与 ffmpeg 贴加 Logo/Slogan/文字"
+  ],
+  "limitations": [
+    "依赖 apiz CLI 与付费积分消耗（多视图、关键帧约 15 积分/张，15 秒 480p 成片约 187 积分起，整条约 277 积分起），且需按 10 条以上导演铁律逐阶报批",
+    "视频提示词若错误复述商品外观细节易引发模型重画变形；同时不写负面清单且仅支持 @ImageN 引用格式",
+    "仓库只教方法与代码配方（markdown），需运行环境具备写脚本并执行 Python/ffmpeg/apiz 的能力",
+    "Logo、Slogan 与压屏文字统一留到后期贴字完成，且落版须预留 30–40% 干净区域"
+  ],
+  "notes": [
+    "作者 liangdabiao，代码部分采用 MIT License（根目录附 LICENSE，示例假发 TVC 关键帧为 AI 生成测试素材）。",
+    "与 seedance-storyboard-generator-realman / smy-seedance-storyboard 的区别：这两者面向叙事类 AI 短剧剧本与分段分镜；tvc-ad 专攻单张产品图驱动的 15 秒商业品牌广告片，强调商品多视图外观锁与逐帧付费审批闸门。",
+    "与 glm-image-skills（style-video-episode）的区别：glm-image-skills 侧重风格蒸馏后做快切短视频，tvc-ad 则围绕电商/品牌产品卖点、0–3 秒广告钩子与四段式商业转化节奏。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 3314397 当前可公开访问。"
+  ]
+}

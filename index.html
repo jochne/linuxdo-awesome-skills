@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">37</strong>
+          <strong id="skill-count">38</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">37</strong>
+          <strong id="source-count">38</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -754,6 +754,7 @@
           <button class="chip" type="button" data-filter="用户洞察" aria-pressed="false">用户洞察</button>
           <button class="chip" type="button" data-filter="社媒数据" aria-pressed="false">社媒数据</button>
           <button class="chip" type="button" data-filter="企业研究" aria-pressed="false">企业研究</button>
+          <button class="chip" type="button" data-filter="广告 TVC" aria-pressed="false">广告 TVC</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1287,6 +1288,20 @@
         stars: "https://github.com/liangdabiao/simple_claude_deep_research_agent/stargazers",
         source: "https://linux.do/t/topic/1375693",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "tvc-ad",
+        author: "liangdabiao",
+        oneLiner: "把一张产品照片拍成 15 秒品牌 TVC 的广告摄制技能：按七步钱闸流程完成 Brief、0–3 秒钩子、产品多视图锁外观、逐帧定妆审图，再以 MiniMax-H3 全参考一条合成成片。",
+        tags: ["视频生成", "广告 TVC", "品牌短片", "MiniMax-H3", "关键帧分镜", "产品视频", "MIT"],
+        prerequisites: ["至少一张产品实拍图或产品照片", "Python 3.9+、Pillow、ffmpeg 与已登录的 apiz CLI", "付费积分额度（一条 15s 480p 小样约 277 积分起）"],
+        useCases: ["单张商品图策划制作 15 秒品牌 TVC 或宣传短片", "先免费报批 Brief、3 条创意路线与 0–3 秒钩子镜头表", "通过产品多视图与 @ImageN 职责声明防止商品外观走形", "关键帧逐张审图后用 MiniMax-H3 出 480p 小样并后期贴字"],
+        limitations: ["依赖 apiz CLI 与付费积分消耗，无免费本地离线渲染路径", "视频提示词禁复述商品外观与负面清单，仅认 @ImageN 引用", "仓内只提供方法与代码配方，Logo/Slogan 须在后期贴字完成"],
+        detail: "docs/skills/tvc-ad.md",
+        repository: "https://github.com/liangdabiao/tvc-ad",
+        stars: "https://github.com/liangdabiao/tvc-ad/stargazers",
+        source: "https://linux.do/t/topic/3314397",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1324,6 +1339,7 @@
       "smy-seedance-storyboard": "2026-11-26",
       "thesis-defense-pptx-skill": "2026-06-08",
       "tikhub_api_skill": "2026-12-07",
+      "tvc-ad": "2026-12-07",
       "variant-clone-factory": "2026-07-24",
       "video-skills-toolkit": "2026-08-19",
       "wechat-article-reader": "2026-06-09",
@@ -1364,6 +1380,7 @@
       "liangdabiao/smy-seedance-storyboard": 303,
       "zouchenzhen/thesis-defense-pptx-skill": 287,
       "liangdabiao/tikhub_api_skill": 149,
+      "liangdabiao/tvc-ad": 8,
       "lulistart/variant-clone-factory": 39,
       "liangdabiao/video-skills-toolkit": 216,
       "jeffchan813/wechat-article-reader": 4,

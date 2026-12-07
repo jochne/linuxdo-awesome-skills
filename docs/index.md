@@ -52,3 +52,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [tikhub_api_skill](skills/tikhub-api-skill.md)
 - [exa-research-mcp-skill](skills/exa-research-mcp-skill.md)
 - [simple_claude_deep_research_agent](skills/simple-claude-deep-research-agent.md)
+- [tvc-ad](skills/tvc-ad.md)
