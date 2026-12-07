@@ -43,6 +43,8 @@
 7. 更新 `CLAUDE.md` 的条目记忆，尤其记录和相近技能的差异化定位、不可忽略的授权/商业限制、来源访问限制。
 8. 更新 `CHANGELOG.md`。
 9. 运行 `npm run check`，必要时再用浏览器打开 `index.html` 做冒烟检查。
+10. 校验通过并在本仓库完成本地提交后，默认直接推送 `origin/main`（`git push origin main`）发布线上；仅当用户明确要求“暂不推送”时跳过。
+11. 若收录项目包含标准可安装 `SKILL.md`，默认通过 `~/.skills-manager/bin/skills-manager-cli skills install --git <repo_url>` 导入本机、投放至五端（`codex`、`claude_code`、`workbuddy`、`zcode`、`antigravity`）并在 `~/.skills-manager/技能维护日志.md` 追加记录（不含 `SKILL.md` 的框架/工具类条目跳过本机安装并在回复中说明）。
 
 发布或提交前检查：
 
