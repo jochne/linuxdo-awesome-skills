@@ -169,14 +169,21 @@
       top: 0;
       z-index: 5;
       display: grid;
-      grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.6fr);
+      grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.55fr);
       gap: 10px;
-      align-items: center;
+      align-items: start;
       margin: 12px 0 18px;
       padding: 10px;
       border: 1px solid var(--line);
       background: rgba(245, 248, 241, 0.9);
       backdrop-filter: blur(16px);
+    }
+
+    .control-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
     }
 
     .search {
@@ -198,6 +205,65 @@
       font: inherit;
     }
 
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .sort-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      padding: 0 10px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .sort-btn:last-child {
+      border-right: 0;
+    }
+
+    .sort-btn:hover,
+    .sort-btn:focus-visible {
+      background: rgba(18, 109, 87, 0.08);
+    }
+
+    .sort-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .sort-arrow {
+      font-size: 11px;
+      color: var(--yellow);
+      font-weight: 800;
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -214,8 +280,15 @@
       min-width: 0;
     }
 
-    .filter-toggle {
+    .filter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-top: 7px;
+    }
+
+    .filter-toggle {
       border: 0;
       padding: 0;
       background: transparent;
@@ -230,6 +303,12 @@
     .filter-toggle:hover,
     .filter-toggle:focus-visible {
       color: var(--green-deep);
+    }
+
+    .result-count {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
     }
 
     .chip {
@@ -591,11 +670,22 @@
       </div>
     </section>
 
-    <section class="controls" aria-label="筛选技能">
-      <label class="search" for="searchInput">
-        <span aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="搜索技能、用途、标签或来源">
-      </label>
+    <section class="controls" aria-label="筛选与排序技能">
+      <div class="control-left">
+        <label class="search" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索技能、用途、标签或来源">
+        </label>
+        <div class="sort-bar" role="group" aria-label="排序方式">
+          <span class="sort-label">排序</span>
+          <div class="sort-group">
+            <button class="sort-btn" type="button" data-sort="default" aria-pressed="true">默认</button>
+            <button class="sort-btn" type="button" data-sort="date" aria-pressed="false">收录时间</button>
+            <button class="sort-btn" type="button" data-sort="stars" aria-pressed="false">Stars</button>
+            <button class="sort-btn" type="button" data-sort="name" aria-pressed="false">名称</button>
+          </div>
+        </div>
+      </div>
       <div class="filter-panel">
         <div id="filters" class="filters is-collapsed" aria-label="标签筛选">
           <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
@@ -656,7 +746,10 @@
           <button class="chip" type="button" data-filter="去 AI 味" aria-pressed="false">去 AI 味</button>
           <button class="chip" type="button" data-filter="中文改写" aria-pressed="false">中文改写</button>
         </div>
-        <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
+        <div class="filter-footer">
+          <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
+          <span id="resultCount" class="result-count" aria-live="polite"></span>
+        </div>
       </div>
     </section>
 
@@ -1078,6 +1171,36 @@
       "wechat-article-reader": "2026-06-09"
     };
 
+    const starSnapshots = {
+      "better-world-ai/agent-cli-creator": 28,
+      "Caph-dev/agents-progressive-disclosure": 79,
+      "stevenjinlong/awesome-ppt-skills": 75,
+      "Anionex/banana-slides": 16150,
+      "epiral/bb-browser": 6263,
+      "HKUDS/CLI-Anything": 71653,
+      "hoolulu/deep-research": 623,
+      "Zeejay0/gathered-scenes-zine-skill": 5738,
+      "LiamGvchi/gc-minimal-zine-poster": 7591,
+      "lsdefine/GenericAgent": 14526,
+      "GordenSun/GordenPPTSkill": 4342,
+      "JuneYaooo/gpt-image2-ppt-skills": 1521,
+      "safishamsi/graphify": 158032,
+      "op7418/guizang-ppt-skill": 31008,
+      "yuzhworkhard-wq/image-to-code": 353,
+      "Astro-Han/karpathy-llm-wiki": 2883,
+      "jackwener/OpenCLI": 31980,
+      "ZzzLc0405/photo-abstract-editorial": 6198,
+      "hugohe3/ppt-master": 82992,
+      "LifelongLazyLearner/qu-ai-wei": 934,
+      "forguse/ref-to-pptx-skill": 687,
+      "liangdabiao/seedance-storyboard-generator-realman": 303,
+      "liangdabiao/smy-seedance-storyboard": 303,
+      "zouchenzhen/thesis-defense-pptx-skill": 287,
+      "lulistart/variant-clone-factory": 39,
+      "liangdabiao/video-skills-toolkit": 216,
+      "jeffchan813/wechat-article-reader": 4
+    };
+
     const grid = document.querySelector("#skills");
     const searchInput = document.querySelector("#searchInput");
     const emptyState = document.querySelector("#emptyState");
@@ -1085,14 +1208,64 @@
     const sourceCount = document.querySelector("#source-count");
     const filters = document.querySelector("#filters");
     const filterToggle = document.querySelector("#filterToggle");
+    const resultCount = document.querySelector("#resultCount");
     const chips = Array.from(document.querySelectorAll(".chip"));
+    const sortButtons = Array.from(document.querySelectorAll(".sort-btn"));
+    const skillOrder = new Map(skills.map((skill, index) => [skill.name, index]));
+    const sortMeta = {
+      default: { label: "默认", defaultDir: "asc" },
+      date: { label: "收录时间", defaultDir: "desc" },
+      stars: { label: "Stars", defaultDir: "desc" },
+      name: { label: "名称", defaultDir: "asc" }
+    };
     let activeFilter = "all";
-    const starCache = new Map();
+    let activeSort = "default";
+    let sortDir = "desc";
+    const STAR_CACHE_KEY = "linuxdo_awesome_skills_stars_v1";
+    const STAR_CACHE_TTL = 30 * 60 * 1000;
+    const starNumbers = new Map();
+    const starPending = new Map();
+    const starFetched = new Set();
     const knownLocalLinks = new Set([
       "README.md",
       "docs/collection-policy.md",
       ...skills.map((skill) => skill.detail)
     ]);
+
+    function restoreStarCache() {
+      try {
+        const raw = localStorage.getItem(STAR_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.ts || Date.now() - parsed.ts > STAR_CACHE_TTL || !parsed.values) return;
+        Object.entries(parsed.values).forEach(([repo, count]) => {
+          if (Number.isFinite(count)) {
+            starNumbers.set(repo, count);
+            starFetched.add(repo);
+          }
+        });
+      } catch {
+        // Ignore storage access errors in restricted environments
+      }
+    }
+
+    function persistStarCache() {
+      try {
+        const values = {};
+        starNumbers.forEach((count, repo) => {
+          if (Number.isFinite(count)) values[repo] = count;
+        });
+        localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ ts: Date.now(), values }));
+      } catch {
+        // Ignore storage write errors
+      }
+    }
+
+    function getKnownStars(repo) {
+      if (!repo) return null;
+      if (starNumbers.has(repo)) return starNumbers.get(repo);
+      return Number.isFinite(starSnapshots[repo]) ? starSnapshots[repo] : null;
+    }
 
     function matchesSkill(skill, query) {
       const haystack = [
@@ -1152,24 +1325,119 @@
       return String(count);
     }
 
-    async function loadStarCount(repo) {
-      if (!repo) return "--";
-      if (!starCache.has(repo)) {
-        starCache.set(repo, fetch(`https://api.github.com/repos/${repo}`)
+    function loadStarNumber(repo) {
+      if (!repo) return Promise.resolve(null);
+      if (starFetched.has(repo)) return Promise.resolve(getKnownStars(repo));
+      if (!starPending.has(repo)) {
+        starPending.set(repo, fetch(`https://api.github.com/repos/${repo}`)
           .then((response) => response.ok ? response.json() : Promise.reject(new Error("GitHub API failed")))
-          .then((data) => formatStars(data.stargazers_count))
-          .catch(() => "--"));
+          .then((data) => {
+            const count = Number(data && data.stargazers_count);
+            starFetched.add(repo);
+            if (Number.isFinite(count)) {
+              starNumbers.set(repo, count);
+              persistStarCache();
+              return count;
+            }
+            return getKnownStars(repo);
+          })
+          .catch(() => {
+            starFetched.add(repo);
+            return getKnownStars(repo);
+          })
+          .finally(() => {
+            starPending.delete(repo);
+          }));
       }
-      return starCache.get(repo);
+      return starPending.get(repo);
     }
 
     function hydrateStars() {
+      const updates = [];
       document.querySelectorAll(".star-count[data-repo]").forEach((item) => {
         const repo = item.dataset.repo;
-        loadStarCount(repo).then((count) => {
-          item.textContent = `Stars ${count}`;
-          item.setAttribute("aria-label", `${repo} GitHub Stars ${count}`);
+        if (!repo || starFetched.has(repo)) return;
+        const prev = getKnownStars(repo);
+        updates.push(loadStarNumber(repo).then((count) => {
+          const text = formatStars(count);
+          item.textContent = `Stars ${text}`;
+          item.setAttribute("aria-label", `${repo} GitHub Stars ${text}`);
+          return count !== null && count !== prev;
+        }));
+      });
+      if (updates.length) {
+        Promise.all(updates).then((flags) => {
+          if (activeSort === "stars" && flags.some(Boolean)) {
+            render();
+          }
         });
+      }
+    }
+
+    function compareOrder(a, b) {
+      return (skillOrder.get(a.name) ?? 0) - (skillOrder.get(b.name) ?? 0);
+    }
+
+    function compareDates(a, b, dir) {
+      const da = collectionDates[a.name] || "";
+      const db = collectionDates[b.name] || "";
+      if (!da && !db) return compareOrder(a, b);
+      if (!da) return 1;
+      if (!db) return -1;
+      if (da !== db) {
+        return dir === "desc" ? db.localeCompare(da) : da.localeCompare(db);
+      }
+      return dir === "desc" ? compareOrder(b, a) : compareOrder(a, b);
+    }
+
+    function sortSkills(list) {
+      const copy = [...list];
+      if (activeSort === "default") {
+        return copy.sort(compareOrder);
+      }
+      if (activeSort === "date") {
+        return copy.sort((a, b) => compareDates(a, b, sortDir));
+      }
+      if (activeSort === "stars") {
+        return copy.sort((a, b) => {
+          const sa = getKnownStars(getGitHubRepoSlug(a.repository));
+          const sb = getKnownStars(getGitHubRepoSlug(b.repository));
+          if (sa === null && sb === null) return compareDates(a, b, "desc");
+          if (sa === null) return 1;
+          if (sb === null) return -1;
+          if (sa !== sb) return sortDir === "desc" ? sb - sa : sa - sb;
+          return compareDates(a, b, "desc");
+        });
+      }
+      if (activeSort === "name") {
+        return copy.sort((a, b) => {
+          const cmp = a.name.localeCompare(b.name, "zh-CN", { sensitivity: "base" });
+          if (cmp !== 0) return sortDir === "asc" ? cmp : -cmp;
+          return compareOrder(a, b);
+        });
+      }
+      return copy;
+    }
+
+    function updateSortButtons() {
+      sortButtons.forEach((btn) => {
+        const key = btn.dataset.sort;
+        const pressed = key === activeSort;
+        const meta = sortMeta[key] || { label: key, defaultDir: "asc" };
+        btn.setAttribute("aria-pressed", String(pressed));
+        if (pressed && key !== "default") {
+          const arrow = sortDir === "desc" ? "↓" : "↑";
+          const dirText = key === "date"
+            ? (sortDir === "desc" ? "从新到旧" : "从旧到新")
+            : key === "stars"
+              ? (sortDir === "desc" ? "从高到低" : "从低到高")
+              : (sortDir === "asc" ? "A 到 Z" : "Z 到 A");
+          btn.innerHTML = `${meta.label} <span class="sort-arrow" aria-hidden="true">${arrow}</span>`;
+          btn.title = `当前：按${meta.label}${dirText}，点击切换方向`;
+        } else {
+          btn.textContent = meta.label;
+          btn.title = key === "default" ? "恢复收录清单默认顺序" : `按${meta.label}排序`;
+        }
       });
     }
 
@@ -1179,12 +1447,14 @@
 
     function createActions(skill) {
       const repo = getGitHubRepoSlug(skill.repository);
+      const initialCount = getKnownStars(repo);
+      const initialText = formatStars(initialCount);
       const actions = [
         { label: "详情", href: getRenderedDetailUrl(skill.detail), className: "primary" },
         { label: "GitHub", href: skill.repository, className: "secondary" },
         { label: "论坛", href: skill.source, className: "secondary forum-link", icon: skill.forumIcon }
       ];
-      const starBadge = `<span class="button secondary star-count" data-repo="${escapeHtml(repo)}" aria-label="${escapeHtml(repo)} GitHub Stars">Stars --</span>`;
+      const starBadge = `<span class="button secondary star-count" data-repo="${escapeHtml(repo)}" aria-label="${escapeHtml(repo)} GitHub Stars ${initialText}">Stars ${initialText}</span>`;
       return `${actions
         .filter((action) => isRenderableLink(action.href))
         .map((action) => `
@@ -1197,13 +1467,16 @@
 
     function render() {
       const query = searchInput.value.trim();
-      const filtered = skills.filter((skill) => {
+      const filtered = sortSkills(skills.filter((skill) => {
         const filterMatched = activeFilter === "all" || skill.tags.includes(activeFilter);
         return filterMatched && matchesSkill(skill, query);
-      });
+      }));
 
       skillCount.textContent = String(skills.length);
       sourceCount.textContent = String(skills.filter((skill) => skill.source).length);
+      resultCount.textContent = filtered.length === skills.length
+        ? `共 ${skills.length} 项`
+        : `显示 ${filtered.length} / ${skills.length} 项`;
       grid.innerHTML = filtered.map((skill) => `
         <article class="skill-card">
           <div class="card-head">
@@ -1241,6 +1514,22 @@
       hydrateStars();
     }
 
+    sortButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sort;
+        if (key === "default") {
+          activeSort = "default";
+        } else if (activeSort === key) {
+          sortDir = sortDir === "desc" ? "asc" : "desc";
+        } else {
+          activeSort = key;
+          sortDir = (sortMeta[key] && sortMeta[key].defaultDir) || "desc";
+        }
+        updateSortButtons();
+        render();
+      });
+    });
+
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
         activeFilter = chip.dataset.filter;
@@ -1257,6 +1546,8 @@
     });
 
     searchInput.addEventListener("input", render);
+    restoreStarCache();
+    updateSortButtons();
     render();
   </script>
 </body>

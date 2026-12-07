@@ -40,3 +40,4 @@
 - 新增第二十四条 `seedance-storyboard-generator-realman` 与第二十五条 `smy-seedance-storyboard`，补充真人实拍质感与上美影复古手绘动画两类 Seedance 短剧分镜技能，并在静态页补齐 `video-skills-toolkit` 的收录日期及视频/短剧筛选标签
 - 新增第二十六条 `ref-to-pptx`，补充视觉参考拆解、单页试排质量门、HTML 预览核验与 PPT Master 6.9.0+ 原生可编辑导出类演示文稿技能
 - 新增第二十七条 `qu-ai-wei`，补充简体中文去 AI 味改写、信息账本保真、八大模式族诊断与结构重组类技能
+- 静态导航页新增按默认、收录时间、Star 数量与名称排序（支持升降序切换），补充 Star 数值缓存与离线兜底快照，并优化顶部控制栏排版
