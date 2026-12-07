@@ -46,3 +46,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [glm-image-skills](skills/glm-image-skills.md)
 - [amazon-sorftime-research-MCP-skill](skills/amazon-sorftime-research-MCP-skill.md)
 - [sif-amazon-research](skills/sif-amazon-research.md)
+- [amazon-skills](skills/amazon-skills.md)

@@ -1,0 +1,71 @@
+{
+  "id": "amazon-skills",
+  "name": "amazon-skills",
+  "author": "zach22-1999",
+  "language": "zh-CN",
+  "repository": "https://github.com/zach22-1999/amazon-skills",
+  "detail_page": "docs/skills/amazon-skills.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/zach22-1999/amazon-skills",
+    "https://raw.githubusercontent.com/zach22-1999/amazon-skills/main/README.md",
+    "https://raw.githubusercontent.com/zach22-1999/amazon-skills/main/skills/zach-product-research/SKILL.md",
+    "https://raw.githubusercontent.com/zach22-1999/amazon-skills/main/skills/zach-search-term-analyzer/SKILL.md",
+    "https://raw.githubusercontent.com/zach22-1999/amazon-skills/main/skills/zach-search-term-report-analyzer/SKILL.md",
+    "https://linux.do/t/topic/1784531"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "1784531",
+    "topic_url": "https://linux.do/t/topic/1784531",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub README + 7 SKILL.md files",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "跨境电商",
+    "亚马逊选品",
+    "Sorftime MCP",
+    "广告分析",
+    "搜索词分析",
+    "Listing 巡检",
+    "MIT"
+  ],
+  "one_liner": "面向亚马逊卖家的 7 件套公开 Agent Skills（MIT 许可），采用确定性脚本计算 + AI 语义判断分层设计，覆盖选品交叉分析、微创新验证、Listing 巡检、ABA/广告搜索词、CVR 阈值回测与卖家 Skill 创建器。",
+  "prerequisites": [
+    "支持 SKILL.md 的编码 Agent 环境与 Python 运行环境",
+    "按所选子技能准备对应数据源：Sorftime MCP（选品/微创新）、Brand Analytics CSV 或 Amazon Ads 搜索词报告（搜索词分析）、领星 ASIN 360 报表 + 自有 Sif MCP（CVR 阈值）或可访问亚马逊页面的网络（Listing 巡检）",
+    "所有公开子技能均自包含，不依赖作者私有工作区、真实店铺配置或领星服务端脚本"
+  ],
+  "skill_description": {
+    "source": "README.md + skills/*/SKILL.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "面向亚马逊卖家的 7 个公开自包含 Agent Skills：① zach-product-research 基于 Sorftime MCP 做多维度交叉选品与 Go/No-Go 决策；② zach-feature-demand-validator 用 Review/关键词/社区三维验证微创新真伪；③ zach-listing-health-checker 以真实消费者视角抓取巡检 Listing 健康；④ zach-search-term-analyzer 场景化分析 Brand Analytics 热门搜索词；⑤ zach-search-term-report-analyzer 用确定性脚本与词根语义继承分析 SP/SB/SD 广告搜索词报告；⑥ zach-sif-cvr-threshold-analyzer 联合领星 ASIN 360 与 Sif 排名回测 CVR 阈值线；⑦ zach-seller-skill-creator 以 6 问硬门禁帮卖家沉淀可复用 skill。"
+  },
+  "use_cases": [
+    "选品立项前通过 Sorftime MCP 做类目属性标注、多维交叉分析与 Go/No-Go 结论报告",
+    "发现竞品差异点后结合评论、关键词与社区线索验证微创新是否为真实需求",
+    "新品上架后或日常排查 Listing 异常时以真实消费者视角巡检价格、购物车、配送与排名可见性",
+    "导出 Brand Analytics 热门搜索词或 SP/SB/SD 广告搜索词报告，输出否定词、放量与词根聚类决策",
+    "结合领星 ASIN 360 日报与 Sif 自然排名回测 CVR 观察线、危险线与广告确认线，或把运营经验沉淀为新 Skill"
+  ],
+  "summary": "由亚马逊卖家 Zach（zach22-1999）开源的 7 件套 Agent Skills 仓库（独立 MIT LICENSE）。相比通用调研提示词，这套技能强调业务结构化分工：把聚合清洗、象限划分、Lift 回测等计算交给 Python 确定性脚本，让 AI 聚焦词根语义分类、属性标注和运营判断，覆盖选品交叉分析、微创新真伪验证、Listing 健康巡检、Brand Analytics 热门搜索词场景路由、广告搜索词报告分析、CVR 阈值回测以及带“6 问硬门禁”的卖家 Skill 创建器。",
+  "workflow": [
+    "根据目标工作流选择并安装对应子技能（仓库内 skills/ 下共 7 个独立 SKILL.md 目录）",
+    "先读取该子技能自带的 references/ 结构说明（如 payload_schema_v2.md、judgment_criteria.md、input_schema.md 等）",
+    "准备对应输入：Sorftime/Sif MCP 权限，或导出的 Brand Analytics CSV、Amazon Ads 搜索词报告、领星 ASIN 360 日报",
+    "运行确定性脚本完成清洗、时间窗聚合、词根聚类或阈值回测，再由 Agent 完成词根语义判定与属性交叉分析",
+    "输出 Markdown / CSV / HTML / JSON 或 Go/No-Go 报告并据此调整广告投放、选品与 Listing 优化策略"
+  ],
+  "limitations": [
+    "7 个子技能各自依赖不同前置条件：选品与微创新需 Sorftime MCP 额度，CVR 阈值需领星 ASIN 360 日报与用户自有 Sif MCP，Listing 巡检依赖可访问亚马逊前台的网络环境",
+    "公开仓库刻意剥离了领星 MCP、固定出口网关和私有品牌资料，接入团队内部系统时仍需自行对接或导出报表",
+    "广告否定、控成本与 Go/No-Go 结论涉及经营决策和资金风险，报告建议须结合实际利润与库存由人确认"
+  ],
+  "notes": [
+    "作者 zach22-1999（公众号「Zach的进化笔记」），仓库根目录配有独立 MIT LICENSE 文件。",
+    "来源关联：在 Linux.do 话题 1784531 中，liangdabiao 介绍自己受 Regan跨境 与 Zach22 开源项目的多维度交叉分析与 10 章标准化结构启发，并特别推荐阅读 zach22-1999/amazon-skills。",
+    "与第 30 条（amazon-sorftime-research-MCP-skill）的区别：第 30 条聚焦 Sorftime/卖家精灵 v2/Sif/西柚洞察多源整合与 1688 找货找厂全链路；本条更偏向品牌卖家实战经营细节（ABA TOP3 场景路由、Ads 词根继承、CVR 阈值回测、微创新验证与 6 问硬门禁 Skill 创建器）。"
+  ]
+}

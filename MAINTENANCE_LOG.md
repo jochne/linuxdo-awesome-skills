@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–31 条）
+## 条目维护记录（第 1–32 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -123,8 +123,8 @@
 - 本机安装：仓内 3 个标准子 skill（`photo-visual-id`、`image-style-distill`、`style-video-episode`）于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
 
 ### 30. `amazon-sorftime-research-MCP-skill`
-- 来源：Linux.do 话题 `3262916` 和 GitHub 项目 `liangdabiao/amazon-sorftime-research-MCP-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILLS/skills/1688-xuanpin-sourcing/SKILL.md` 综合提炼，不保存帖子原文，亦不保留原仓库 `.mcp.json` 中的示例密钥。
-- 定位要点：亚马逊跨境电商调研与 1688 寻源技能集，整合卖家精灵 MCP v2、Sorftime、Sif、西柚洞察 MCP 与 `1688-xuanpin-sourcing` 编排流水线（查词→四维看词→本地利润测算→1688 找货找厂→批量询盘→设计简报）。区别于面向公开网页/本地资料的通用调研 `deep-research`；其中 `SKILLS/skills/sif-amazon-research/SKILL.md` 与第 31 条 `sif-amazon-research` 可视化平台配套。
+- 来源：Linux.do 话题 `3262916`（及前置 `product-research` 话题 `1784531`）和 GitHub 项目 `liangdabiao/amazon-sorftime-research-MCP-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILLS/skills/1688-xuanpin-sourcing/SKILL.md` 综合提炼，不保存帖子原文，亦不保留原仓库 `.mcp.json` 中的示例密钥。
+- 定位要点：亚马逊跨境电商调研与 1688 寻源技能集，整合卖家精灵 MCP v2、Sorftime、Sif、西柚洞察 MCP 与 `1688-xuanpin-sourcing` 编排流水线（查词→四维看词→本地利润测算→1688 找货找厂→批量询盘→设计简报）。区别于面向公开网页/本地资料的通用调研 `deep-research` 与聚焦卖家经营细分的第 32 条 `amazon-skills`；其中 `SKILLS/skills/sif-amazon-research/SKILL.md` 与第 31 条 `sif-amazon-research` 可视化平台配套。
 - 许可与边界：README 声明 MIT License（仓库根无独立 `LICENSE` 文件）；强依赖第三方商业数据 MCP 密钥、`1688-xuanpin-sourcing` 依赖同级目录 3 个 1688 兄弟技能及 1688 AK；报告测算含假设项且询盘/下单付款须人工拍板。
 - 本机安装：`1688-xuanpin-sourcing` 与 `sif-amazon-research` 两个标准子技能已于 2026-12-07 通过 `skills-manager-cli` 导入中央库；其中 `1688-xuanpin-sourcing` 维持五端投放，`sif-amazon-research` 按用户指令仅保留在中央库不投放五端（默认关闭，登记记录见 `~/.skills-manager/技能维护日志.md`）。
 
@@ -133,3 +133,9 @@
 - 定位要点：面向亚马逊卖家的 Sif MCP 可视化分析与 API 平台，封装 Operations / Keywords / Ads / Scenarios 四模块 30+ 底层工具，提供 Chart.js 9 视图 Web UI 仪表盘、10+ 组 RESTful API、JavaScript SDK、8 个 CLI 示例以及本地 `reports/` 报告归档中心，覆盖 13 个亚马逊站点。
 - 形态与本机安装：`liangdabiao/sif-amazon-research` 本身是 Express + Chart.js 应用，不含独立 `SKILL.md`；标准 Agent Skill 本体位于第 30 条 `liangdabiao/amazon-sorftime-research-MCP-skill` 的 `SKILLS/skills/sif-amazon-research/SKILL.md`，已导入 `~/.skills-manager/skills/sif-amazon-research`，并按用户指令经 `skills-manager-cli skills undeploy` 取消五端投放（默认关闭，仅在中央库留存备用）。
 - 许可与边界：`README.md` 与 `package.json` 声明 MIT License，但仓库根目录无独立 `LICENSE` 文件；依赖 Sif MCP 商业额度与有效 `secretKey`，作者提供的在线测试站点积分有限且会耗尽停用，本地部署需替换为个人密钥。
+
+### 32. `amazon-skills`
+- 来源：推荐来源于 Linux.do 话题 `1784531`（该帖主项目 `liangdabiao/amazon-sorftime-research-MCP-skill` 已作为第 30 条收录，并在帖内启发来源中明确推荐 `zach22-1999/amazon-skills`），GitHub 项目为 `zach22-1999/amazon-skills`，内容基于话题推荐、原项目 `README.md` 与 7 个子技能 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：亚马逊卖家 `zach22-1999` 开源的 7 件套公开自包含 Agent Skills（`zach-product-research`、`zach-feature-demand-validator`、`zach-listing-health-checker`、`zach-search-term-analyzer`、`zach-search-term-report-analyzer`、`zach-sif-cvr-threshold-analyzer`、`zach-seller-skill-creator`），采用“确定性脚本计算 + AI 语义判断”分层设计，覆盖选品交叉分析、微创新三维验证、Listing 消费者视角巡检、ABA/广告搜索词分析、CVR 阈值回测与“6 问硬门禁”Skill 创建器。
+- 许可与边界：根目录配有独立 MIT `LICENSE` 文件；公开版已剥离领星 MCP、固定出口网关和私有品牌数据，不同子技能各自依赖 Sorftime MCP、导出的 ABA/Ads 报表、领星 ASIN 360 + 自有 Sif 数据或亚马逊访问网络。
+- 本机安装：按用户明确要求（“不安装本机”），未通过 `skills-manager-cli` 导入或投放本机。

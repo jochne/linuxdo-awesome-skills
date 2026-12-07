@@ -42,6 +42,7 @@
 - 与 `deep-research` 相比：`deep-research` 面向公开互联网搜索与本地文档的通用多语言研究报告生成；`amazon-sorftime-research-MCP-skill` 专攻**跨境电商垂直场景**，深度依赖商业数据 MCP 接口、亚马逊广告/ABA/ASIN 指标与 1688 供应链寻源编排。
 - 与 `graphify`、`karpathy-llm-wiki` 相比：后两者偏通用知识图谱或个人学习 Markdown Wiki 沉淀，不涉及电商 API 数据采集、利润公式测算或 1688 找厂询盘。
 - 与 [sif-amazon-research](sif-amazon-research.md)（第 31 条）的配合：本仓库 `SKILLS/skills/sif-amazon-research/SKILL.md` 提供标准 Agent Skill 入口；同作者在话题 `2386412` 另行开源了独立工程 `liangdabiao/sif-amazon-research`，把 Sif MCP 进一步封装为 Express + Chart.js Web UI 看板与 RESTful API 服务。
+- 与 [amazon-skills](amazon-skills.md)（第 32 条）的差异：原作者在话题 `1784531` 发布 `product-research` 选品调研模块时引用并推荐了 Zach22 的 `zach22-1999/amazon-skills`；本工具集侧重多商业数据源（Sorftime/卖家精灵 v2/西柚洞察/Sif）与 1688 寻源流水线，第 32 条则聚焦品牌卖家精细运营（ABA 点击前三场景路由、Ads 词根继承与 CVR 阈值回测）。
 
 ## 工作流程
 
@@ -63,10 +64,11 @@
 
 - 项目仓库：<https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill>
 - 伴随可视化平台（第 31 条）：[sif-amazon-research](sif-amazon-research.md)（话题 `2386412`）
+- 同源推荐与对比（第 32 条）：[amazon-skills](amazon-skills.md)（话题 `1784531`）
 - 演示报告示例：<https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill/blob/main/REPORTS-ALL/xuanpin-sourcing-reports/r36s_US_20261128/report.md>
 - 收录来源：<https://linux.do/t/topic/3262916>
 - 来源可见性：Linux.do 话题，当前可公开访问
 
 ## 备注
 
-本页基于 Linux.do 话题 `3262916`（及前置 Sif MCP 域更新话题 [`2386412`](https://linux.do/t/topic/2386412)）与 GitHub 原仓库 `README.md`、`1688-xuanpin-sourcing/SKILL.md` 提炼而成。帖子原文只用于整理阶段理解用途、特色、流程和局限性，不作为仓库存档保留。
+本页基于 Linux.do 话题 `3262916`（及前置 `product-research` 话题 [`1784531`](https://linux.do/t/topic/1784531)、Sif MCP 域更新话题 [`2386412`](https://linux.do/t/topic/2386412)）与 GitHub 原仓库 `README.md`、`1688-xuanpin-sourcing/SKILL.md` 提炼而成。帖子原文只用于整理阶段理解用途、特色、流程和局限性，不作为仓库存档保留。

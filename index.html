@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">31</strong>
+          <strong id="skill-count">32</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">31</strong>
+          <strong id="source-count">32</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -1200,12 +1200,27 @@
         stars: "https://github.com/liangdabiao/sif-amazon-research/stargazers",
         source: "https://linux.do/t/topic/2386412",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "amazon-skills",
+        author: "zach22-1999",
+        oneLiner: "面向亚马逊卖家的 7 件套公开 Agent Skills（MIT 许可），采用确定性脚本计算 + AI 语义判断分层设计，覆盖选品交叉分析、微创新验证、Listing 巡检、ABA/广告搜索词、CVR 阈值回测与卖家 Skill 创建器。",
+        tags: ["跨境电商", "亚马逊选品", "Sorftime MCP", "广告分析", "搜索词分析", "Listing 巡检", "MIT"],
+        prerequisites: ["Python 与支持 SKILL.md 的 Agent 环境", "Sorftime MCP（选品与微创新验证）", "ABA CSV、Ads 搜索词报告或领星 ASIN 360 + 自有 Sif 数据", "所有公开子技能均自包含，不依赖作者私有工作区"],
+        useCases: ["Sorftime MCP 多维交叉选品与 Go/No-Go 报告", "Review/关键词/社区三维验证微创新真伪", "真实消费者视角巡检 Listing 健康与搜索可见性", "Brand Analytics 与 SP/SB/SD 广告搜索词词根级分析", "领星 ASIN 360 联合 Sif 回测 CVR 阈值线或沉淀新 Skill"],
+        limitations: ["7 个子技能各自依赖对应数据源与外部接口条件", "公开版已剥离领星 MCP 与固定出口网关脚本", "广告否定词、调价放量与立项结论须结合实际利润由人确认"],
+        detail: "docs/skills/amazon-skills.md",
+        repository: "https://github.com/zach22-1999/amazon-skills",
+        stars: "https://github.com/zach22-1999/amazon-skills/stargazers",
+        source: "https://linux.do/t/topic/1784531",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
     const collectionDates = {
       "agent-cli-creator": "2026-06-16",
       "agents-progressive-disclosure": "2026-06-12",
+      "amazon-skills": "2026-12-07",
       "amazon-sorftime-research-MCP-skill": "2026-12-07",
       "awesome-ppt-skills": "2026-06-08",
       "banana-slides": "2026-06-08",
@@ -1240,6 +1255,7 @@
     const starSnapshots = {
       "better-world-ai/agent-cli-creator": 28,
       "Caph-dev/agents-progressive-disclosure": 79,
+      "zach22-1999/amazon-skills": 278,
       "liangdabiao/amazon-sorftime-research-MCP-skill": 1436,
       "stevenjinlong/awesome-ppt-skills": 75,
       "Anionex/banana-slides": 16150,
