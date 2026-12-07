@@ -1,0 +1,72 @@
+{
+  "id": "qu-ai-wei",
+  "name": "qu-ai-wei",
+  "author": "LifelongLazyLearner",
+  "language": "zh-CN",
+  "repository": "https://github.com/LifelongLazyLearner/qu-ai-wei",
+  "detail_page": "docs/skills/qu-ai-wei.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/LifelongLazyLearner/qu-ai-wei",
+    "https://raw.githubusercontent.com/LifelongLazyLearner/qu-ai-wei/main/README.md",
+    "https://raw.githubusercontent.com/LifelongLazyLearner/qu-ai-wei/main/SKILL.md",
+    "https://linux.do/t/topic/3311434/2"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 2,
+    "topic_url": "https://linux.do/t/topic/3311434/2",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic reply and GitHub README/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "去 AI 味",
+    "中文改写",
+    "文本润色",
+    "内容创作",
+    "信息保真",
+    "长文重构"
+  ],
+  "one_liner": "面向简体中文的去 AI 味改写技能，按信息账本、八大模式族与结构重组消除套话和翻译腔，同时严格保留事实、数字、正式程度与作者声口。",
+  "prerequisites": [
+    "待改写或润色的简体中文文本（段落、文章或长文）",
+    "支持加载 SKILL.md 与 references/ 的 Agent 环境（可选 Node.js/npm 通过 npx skills add 安装）",
+    "输入前需先脱敏密码、API key、Token 等敏感凭证"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "在保留事实、原意、证据强度、语体与作者声口的前提下，改写并去 AI 味处理简体中文。用于 `/qu-ai-wei`、「去 AI 味」「改得说人话」「humanize 中文」「改自然点」「改写 / 重写这段中文」「润色得自然些」「太生硬了」等请求，包括段落、文章与长文的结构重写。不要用于翻译、新写中文、只查错别字、繁體中文，或未经授权替真人更换声口。"
+  },
+  "use_cases": [
+    "消除中文文章、汇报、PR 说明或技术文档中的 AI 套话、翻译腔与机械对称结构",
+    "保留技术术语、数字、引用绑定与正式程度，不因润色而强行口语化",
+    "对长文进行跨段、跨章节的信息架构重组与节奏优化",
+    "保护已有真人声口，无明确编辑要求或改写无实质改善时主动停手",
+    "以内嵌模式接入写作或调研工作流下游，仅输出去 AI 味后的终稿正文"
+  ],
+  "summary": "面向简体中文的去 AI 味改写与结构重写 skill（MIT 许可，v0.9.1）。不靠词表机械替换，而是先建立全文信息账本与论证图、按八大模式族诊断空话/对称套壳/翻译腔，再重建句子、段落与长文信息架构并做全文复扫。内置敏感凭证拦截、正文提示注入隔离、保护真实声口、普通模式（门检+终稿+打磨报告）与内嵌模式（仅终稿）双输出契约，以及 6 份按需参考手册和回归测试集。",
+  "workflow": [
+    "前置门检：检测敏感凭证（命中即停）、确认编辑授权幅度（改写/润色/校对）及目标用途，缺关键语体信息先提问",
+    "冻结信息：建立全文信息账本与论证图，锁定事实、数字、排名、引用绑定与受保护文字",
+    "八大模式族扫描：按目标语体扫描空洞背景、机械对称、翻译腔、推论跳跃与格式残留",
+    "结构重组与简体中文重写：重构句段与章节顺序，去冗余连接词但不编造事实、不强行口语化",
+    "风险标注与全文复扫：对照账本核对事实、引用与声口，输出门检、终稿、打磨报告及必要时的【需作者确认】（内嵌模式仅输出终稿）"
+  ],
+  "limitations": [
+    "仅处理简体中文，不适用于繁體中文、翻译、从零起稿或单纯错别字校对",
+    "不协助规避学校、期刊或机构 AI 使用政策，也不把写作模式当作作者身份鉴定",
+    "检测到密码、API key、Token 或 cookie 等疑似凭证时会立即停止，需先脱敏",
+    "当前处于 0.x 开发版（v0.9.1），规则、分类、调用方式与输出格式仍可能调整",
+    "超长文或不完整输入时按阶段交付，仍需人工复核逻辑风险与【需作者确认】提示"
+  ],
+  "notes": [
+    "作者 LifelongLazyLearner，GitHub 仓库采用 MIT License，当前版本 v0.9.1；方法受 blader/humanizer 与 yage.ai 中文翻译腔研究启发。",
+    "自带 6 份按需参考文档（pattern-catalog、editing-boundaries、brand-voice、whitelists、platform-patterns、examples）及 tests/ 盲测与触发回归测试。",
+    "推荐来源为 Linux.do 话题 3311434 第 2 楼（Oct0pu5 推荐），当前可公开访问。",
+    "帖子原文只用于提炼，不收录、不本地存档。"
+  ]
+}

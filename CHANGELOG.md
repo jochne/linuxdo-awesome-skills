@@ -39,3 +39,4 @@
 - 新增第二十三条 `video-skills-toolkit`，补充 Remotion 视频生产工具包、整本书转长视频、公众号文章转视频、数学证明几何动画与字幕驱动生产线类技能
 - 新增第二十四条 `seedance-storyboard-generator-realman` 与第二十五条 `smy-seedance-storyboard`，补充真人实拍质感与上美影复古手绘动画两类 Seedance 短剧分镜技能，并在静态页补齐 `video-skills-toolkit` 的收录日期及视频/短剧筛选标签
 - 新增第二十六条 `ref-to-pptx`，补充视觉参考拆解、单页试排质量门、HTML 预览核验与 PPT Master 6.9.0+ 原生可编辑导出类演示文稿技能
+- 新增第二十七条 `qu-ai-wei`，补充简体中文去 AI 味改写、信息账本保真、八大模式族诊断与结构重组类技能

@@ -581,11 +581,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">26</strong>
+          <strong id="skill-count">27</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">26</strong>
+          <strong id="source-count">27</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -653,6 +653,8 @@
           <button class="chip" type="button" data-filter="视频分镜" aria-pressed="false">视频分镜</button>
           <button class="chip" type="button" data-filter="参考转 PPT" aria-pressed="false">参考转 PPT</button>
           <button class="chip" type="button" data-filter="科研汇报" aria-pressed="false">科研汇报</button>
+          <button class="chip" type="button" data-filter="去 AI 味" aria-pressed="false">去 AI 味</button>
+          <button class="chip" type="button" data-filter="中文改写" aria-pressed="false">中文改写</button>
         </div>
         <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
       </div>
@@ -1029,6 +1031,20 @@
         stars: "https://github.com/forguse/ref-to-pptx-skill/stargazers",
         source: "https://linux.do/t/topic/3261236",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "qu-ai-wei",
+        author: "LifelongLazyLearner",
+        oneLiner: "面向简体中文的去 AI 味改写技能，按信息账本、八大模式族与结构重组消除套话和翻译腔，同时严格保留事实、数字、正式程度与作者声口。",
+        tags: ["去 AI 味", "中文改写", "文本润色", "内容创作", "信息保真", "长文重构"],
+        prerequisites: ["待改写或润色的简体中文文本", "支持 SKILL.md 与 references/ 的 Agent 环境", "输入前先脱敏密码、API key 等凭证"],
+        useCases: ["消除文章、汇报或技术文档中的套话与翻译腔", "保留数字、术语与引用绑定不强行口语化", "长文跨段、跨章节信息架构重组", "保护真人声口，无需改写时主动停手", "内嵌模式接入下游仅输出终稿正文"],
+        limitations: ["仅处理简体中文，不用于繁體中文、翻译、从零起稿或单纯错别字校对", "检测到疑似密码、API key 或 Token 时立即停止并要求脱敏", "处于 0.x 开发版（v0.9.1），规则与输出格式仍可能调整"],
+        detail: "docs/skills/qu-ai-wei.md",
+        repository: "https://github.com/LifelongLazyLearner/qu-ai-wei",
+        stars: "https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers",
+        source: "https://linux.do/t/topic/3311434/2",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1052,6 +1068,7 @@
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
+      "qu-ai-wei": "2026-12-07",
       "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
       "smy-seedance-storyboard": "2026-11-26",
