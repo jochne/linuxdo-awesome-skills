@@ -1,0 +1,74 @@
+{
+  "id": "wps-mcp",
+  "name": "wps-mcp",
+  "author": "ELDment",
+  "language": "zh-CN",
+  "repository": "https://github.com/ELDment/wps-mcp",
+  "detail_page": "docs/skills/wps-mcp.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/ELDment/wps-mcp",
+    "https://raw.githubusercontent.com/ELDment/wps-mcp/main/README.md",
+    "https://linux.do/t/topic/3311434/3",
+    "https://linux.do/t/topic/3064793"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 3,
+    "topic_url": "https://linux.do/t/topic/3311434/3",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic reply and GitHub README",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "MCP",
+    "WPS Office",
+    "办公文档",
+    "Word",
+    "Excel",
+    "PPTX",
+    "桌面自动化"
+  ],
+  "one_liner": "跨平台 WPS Office MCP 服务（45 个工具组、252 项操作），让 AI 直接接管本机 WPS 编辑 Word 文档、处理表格、制作 PPT 并导出 PDF，减少直接改文件导致的格式错乱。",
+  "prerequisites": [
+    "本机已安装 WPS Office 桌面版（Windows/Linux/macOS）",
+    "Python 3.11+ 与 uv/uvx（Linux x86_64 须指定 CPython 3.11、Qt5 与 X11/XWayland 图形桌面）",
+    "支持 MCP 的客户端（配置 uvx wps-mcp@latest，非可安装 SKILL.md 包）",
+    "AGPL-3.0-only 许可；同一 WPS 实例避免同时连接多个 MCP 服务"
+  ],
+  "skill_description": {
+    "source": "GitHub README",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "WPS MCP 为 AI 助手提供 Word 文档编辑、Excel 表格处理、PowerPoint（PPT）制作及 PDF 导出与预览能力，基于 WPS Office 运行，支持 Windows、Linux 和 macOS。包含 45 个工具组、252 项操作，覆盖 WPS 文字、表格与演示。"
+  },
+  "use_cases": [
+    "让 AI 直接操作本机 WPS 撰写或修改实验报告、论文与办公 Word 文档，避免直接改写文件破坏原格式",
+    "在 WPS 表格中读写单元格、配置公式重算、筛选排序、条件格式、图表与数据透视表",
+    "在 WPS 演示中操作母版、版式、形状、表格、动画、批注并做 Markdown 提取与排版检查修复",
+    "接管已打开的 WPS 窗口（Windows/macOS）或导出 PDF 与页面预览图用于核对",
+    "执行本地 CSV 邮件合并、修订跟踪、批注与目录/交叉引用管理"
+  ],
+  "summary": "基于 WPS Office 的跨平台 MCP 服务端（PyPI 包 wps-mcp，AGPL-3.0-only），提供 45 个工具组与 252 项细粒度操作，覆盖 WPS 文字（正文/样式/页眉页脚/修订批注/目录/邮件合并）、WPS 表格（公式/条件格式/数据验证/图表/透视表）与 WPS 演示（母版/排版检查/形状/SmartArt/动画/导出）及 PDF 导出预览。Windows 通过 COM 接口功能最全，macOS 通过内置自动化驱动可接管现有窗口，Linux 需 CPython 3.11 与图形桌面会话。",
+  "workflow": [
+    "在本机安装 WPS Office 桌面版与 uv，确认 Python 3.11+（Linux 须使用 CPython 3.11）",
+    "在 MCP 客户端配置 mcpServers（Windows/macOS 使用 uvx wps-mcp@latest；Linux 需加 --no-config --python 3.11）",
+    "必要时通过 WPS_OFFICE_DIR、WPS_TEMPLATES_DIR、WPS_DRIVER_DIR 或 WPS_DRIVER_SOCKET 环境变量指定安装目录或目标 WPS 进程",
+    "由 AI 通过 MCP 工具连接或启动 WPS 实例，在原文档结构上直接编辑文字、表格、演示稿并支持批量撤销分组",
+    "调用导出与预览能力输出 PDF 或页面图片，核对最终版面效果"
+  ],
+  "limitations": [
+    "本项目是 MCP Server（Python 包），不提供标准 SKILL.md，需在客户端配置 mcpServers 而非通过 skills-manager 安装",
+    "强依赖本机已安装的 WPS Office 桌面版；同一 WPS 实例应避免同时连接多个 MCP 服务",
+    "跨平台能力存在差异：Windows COM 最完整；Linux 不支持接管已有桌面窗口且必须指定 CPython 3.11；macOS 暂不支持演示放映控制、贝塞尔自由形状、SmartArt 节点编辑及图表数据修改，且访问受限目录时需先在 WPS 对话框授权",
+    "部分能力依赖 WPS 当前版本接口，图表数据修改在 Linux/macOS 不可用、Windows 仅部分支持",
+    "采用 AGPL-3.0-only 开源许可，用于网络服务或二次分发时需遵守强传染性开源义务"
+  ],
+  "notes": [
+    "作者 ELDment，仓库采用 AGPL-3.0-only 许可，通过 PyPI 发布（wps-mcp）。",
+    "非标准 SKILL.md 技能包，而是通过 uvx 运行的 MCP 服务端；不经 skills-manager 安装。",
+    "推荐来源为 Linux.do 话题 3311434 第 3 楼（kihere 推荐，常用于写实验报告防格式错乱），README 底部亦附作者原帖 https://linux.do/t/topic/3064793。",
+    "帖子原文只用于提炼，不收录、不本地存档。"
+  ]
+}

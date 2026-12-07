@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">27</strong>
+          <strong id="skill-count">28</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">27</strong>
+          <strong id="source-count">28</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -745,6 +745,7 @@
           <button class="chip" type="button" data-filter="科研汇报" aria-pressed="false">科研汇报</button>
           <button class="chip" type="button" data-filter="去 AI 味" aria-pressed="false">去 AI 味</button>
           <button class="chip" type="button" data-filter="中文改写" aria-pressed="false">中文改写</button>
+          <button class="chip" type="button" data-filter="WPS Office" aria-pressed="false">WPS Office</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1138,6 +1139,20 @@
         stars: "https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers",
         source: "https://linux.do/t/topic/3311434/2",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "wps-mcp",
+        author: "ELDment",
+        oneLiner: "跨平台 WPS Office MCP 服务（45 个工具组、252 项操作），让 AI 直接接管本机 WPS 编辑 Word 文档、处理表格、制作 PPT 并导出 PDF，减少直接改文件导致的格式错乱。",
+        tags: ["MCP", "WPS Office", "办公文档", "Word", "Excel", "PPTX", "桌面自动化"],
+        prerequisites: ["本机已安装 WPS Office 桌面版", "Python 3.11+ 与 uv/uvx（Linux 须指定 CPython 3.11）", "支持 MCP 的客户端（配置 uvx wps-mcp@latest）", "AGPL-3.0-only 许可"],
+        useCases: ["直接操作本机 WPS 撰写/修改 Word 报告防止格式崩溃", "WPS 表格读写、公式重算、条件格式、图表与透视表", "WPS 演示母版、排版检查修复、形状、动画与导出", "接管已打开 WPS 窗口或导出 PDF/预览图核对", "本地 CSV 邮件合并与修订批注管理"],
+        limitations: ["本项目是 MCP Server（Python 包），不提供标准 SKILL.md，需配置 mcpServers 使用", "强依赖本机 WPS Office 桌面版，且同一实例避免同时连接多个 MCP 服务", "Linux 不接管已有窗口，macOS 与 Linux 部分图表修改及高阶特性受限"],
+        detail: "docs/skills/wps-mcp.md",
+        repository: "https://github.com/ELDment/wps-mcp",
+        stars: "https://github.com/ELDment/wps-mcp/stargazers",
+        source: "https://linux.do/t/topic/3311434/3",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1168,7 +1183,8 @@
       "thesis-defense-pptx-skill": "2026-06-08",
       "variant-clone-factory": "2026-07-24",
       "video-skills-toolkit": "2026-08-19",
-      "wechat-article-reader": "2026-06-09"
+      "wechat-article-reader": "2026-06-09",
+      "wps-mcp": "2026-12-07"
     };
 
     const starSnapshots = {
@@ -1198,7 +1214,8 @@
       "zouchenzhen/thesis-defense-pptx-skill": 287,
       "lulistart/variant-clone-factory": 39,
       "liangdabiao/video-skills-toolkit": 216,
-      "jeffchan813/wechat-article-reader": 4
+      "jeffchan813/wechat-article-reader": 4,
+      "ELDment/wps-mcp": 215
     };
 
     const grid = document.querySelector("#skills");

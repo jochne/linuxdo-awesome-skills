@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–27 条）
+## 条目维护记录（第 1–28 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -108,3 +108,9 @@
 - 来源：推荐来源于 Linux.do 话题 `3311434` 第 2 楼（`Oct0pu5` 推荐），GitHub 项目为 `LifelongLazyLearner/qu-ai-wei`，内容基于推荐回复与原项目 `README.md`、`SKILL.md` 综合提炼，不保存帖子原文。
 - 定位要点：对外介绍重点放在“简体中文去 AI 味改写与长文结构重组、先建全文信息账本与论证图锁定事实/数字/引用、按八大模式族诊断套话与翻译腔、五级仲裁保护真实声口与正式程度（不强行口语化）、普通模式（门检+终稿+打磨报告+风险提示）与内嵌模式（仅终稿）双输出契约、敏感凭证拦截与提示注入隔离”。该项目采用 MIT License，当前处于 v0.9.1 开发阶段，且明确不适用于繁體中文、翻译、从零起稿、单纯校对或规避 AI 检测政策。
 - 本机安装：已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 28. `wps-mcp`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 3 楼（`kihere` 推荐，用于直接操作 WPS 写实验报告防止改乱格式），GitHub 项目为 `ELDment/wps-mcp`（作者原帖 `https://linux.do/t/topic/3064793`），内容基于推荐回复与原项目 `README.md` 综合提炼，不保存帖子原文。
+- 定位要点：跨平台 WPS Office MCP 服务端（PyPI 包 `wps-mcp`，45 个工具组、252 项操作），覆盖 WPS 文字、表格、演示与 PDF 导出预览；核心优势是通过原生进程接口在原文档上增量编辑以保留格式，区别于 `ppt-master`/`ref-to-pptx` 等文件生成路线及 `CLI-Anything` 通用 CLI 矩阵。
+- 形态与本机安装：项目为 Python MCP Server（通过 `uvx wps-mcp@latest` 运行，Linux 须指定 CPython 3.11），仓库不含标准 `SKILL.md`，按约定跳过 `skills-manager-cli` 本机安装。
+- 许可与平台限制：采用 `AGPL-3.0-only` 强传染性许可；Windows COM 接口最完整，Linux 不支持接管已有桌面窗口，macOS 与 Linux 部分高阶演示与图表修改能力受限，且同一 WPS 实例应避免同时连接多个 MCP 服务。

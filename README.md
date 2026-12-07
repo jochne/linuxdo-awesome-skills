@@ -38,6 +38,7 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 | [smy-seedance-storyboard](docs/skills/smy-seedance-storyboard.md) | 把故事、小说或神话转成上美影复古手绘动画风格的 Seedance 2.0 短剧剧本、色盘、资产提示词与分镜文档 | 故事或小说、AI 绘图与 Seedance 2.0、外部剪辑软件 | AI 短剧、Seedance、上美影、国风动画、视频分镜 | [![GitHub](https://img.shields.io/badge/GitHub-smy--seedance--storyboard-24292f?logo=github)](https://github.com/liangdabiao/smy-seedance-storyboard) | [![Stars](https://img.shields.io/github/stars/liangdabiao/smy-seedance-storyboard?style=social)](https://github.com/liangdabiao/smy-seedance-storyboard/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/2807171) |
 | [ref-to-pptx](docs/skills/ref-to-pptx.md) | 根据上传的 PPT 模板、PDF、截图或照片拆解视觉风格，经逐页大纲、单页试排与 HTML 预览核验后，借助 PPT Master 导出原生可编辑 PPTX | Python 3.12+、Node.js 20+、运行 setup.py（自动配齐 PPT Master 6.9+ 与浏览器）、视觉参考稿 | PPTX、参考转 PPT、原生可编辑、科研汇报 | [![GitHub](https://img.shields.io/badge/GitHub-ref--to--pptx--skill-24292f?logo=github)](https://github.com/forguse/ref-to-pptx-skill) | [![Stars](https://img.shields.io/github/stars/forguse/ref-to-pptx-skill?style=social)](https://github.com/forguse/ref-to-pptx-skill/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3261236) |
 | [qu-ai-wei](docs/skills/qu-ai-wei.md) | 面向简体中文的去 AI 味改写技能，按信息账本、八大模式族与结构重组消除套话和翻译腔，同时严格保留事实、数字、正式程度与作者声口 | 简体中文文本、支持 SKILL.md 的 Agent 环境（不含未脱敏凭证） | 去 AI 味、中文改写、文本润色、内容创作 | [![GitHub](https://img.shields.io/badge/GitHub-qu--ai--wei-24292f?logo=github)](https://github.com/LifelongLazyLearner/qu-ai-wei) | [![Stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/2) |
+| [wps-mcp](docs/skills/wps-mcp.md) | 跨平台 WPS Office MCP 服务（45 个工具组、252 项操作），让 AI 直接接管本机 WPS 编辑 Word 文档、处理表格、制作 PPT 并导出 PDF | 本机 WPS Office、Python 3.11+、uvx、支持 MCP 的客户端 | MCP、WPS Office、办公文档、Word | [![GitHub](https://img.shields.io/badge/GitHub-wps--mcp-24292f?logo=github)](https://github.com/ELDment/wps-mcp) | [![Stars](https://img.shields.io/github/stars/ELDment/wps-mcp?style=social)](https://github.com/ELDment/wps-mcp/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/3) |
 
 ## 技能简介
 
@@ -95,6 +96,9 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 
 - [qu-ai-wei](docs/skills/qu-ai-wei.md)：简体中文去 AI 味改写技能，先建立全文信息账本与论证图、扫描八大模式族，再做句段与信息架构重写，消除套话和翻译腔的同时保留事实、数字、正式程度与作者声口；支持普通模式与仅输出终稿的内嵌模式。
   > description：在保留事实、原意、证据强度、语体与作者声口的前提下，改写并去 AI 味处理简体中文。用于 `/qu-ai-wei`、「去 AI 味」「改得说人话」「humanize 中文」「改自然点」「改写 / 重写这段中文」「润色得自然些」「太生硬了」等请求，包括段落、文章与长文的结构重写。不要用于翻译、新写中文、只查错别字、繁體中文，或未经授权替真人更换声口。
+
+- [wps-mcp](docs/skills/wps-mcp.md)：跨平台 WPS Office MCP 服务端（PyPI 包 `wps-mcp`，`AGPL-3.0-only` 许可），通过接管本机 WPS 桌面端实现 Word 文档撰写、Excel 表格处理、PPT 制作与 PDF 导出，减少直接改写文件引发的格式错乱；不含独立 `SKILL.md`。
+  > description：WPS MCP 为 AI 助手提供 Word 文档编辑、Excel 表格处理、PowerPoint（PPT）制作及 PDF 导出与预览能力，基于 WPS Office 运行，支持 Windows、Linux 和 macOS。包含 45 个工具组、252 项操作，覆盖 WPS 文字、表格与演示。
 
 ### 知识管理
 
