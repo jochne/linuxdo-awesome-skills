@@ -66,8 +66,8 @@
   ],
   "notes": [
     "作者 liangdabiao，README 声明 MIT License（仓库根未放独立 LICENSE 文件）；仓库另提及无 key 替代方案 Amazon-Skills-Liang。",
-    "仓库在 SKILLS/skills/ 下包含多个子技能，话题 3262916 重点发布的是新增编排技能 1688-xuanpin-sourcing（卖家精灵 MCP v2 + 1688 官方技能族）。",
+    "仓库在 SKILLS/skills/ 下包含多个子技能，首发于 Linux.do 话题 1680271（2026-03-02，amazon-analyse Listing 穿透分析），后续在话题 1784531（product-research）、话题 2386412（Sif MCP 域，配套第 31 条 sif-amazon-research）及话题 3262916（新增编排技能 1688-xuanpin-sourcing）持续演进。",
     "与 deep-research 的区别：deep-research 面向公开网页与本地文档的通用主题深度调研，本工具集面向垂直跨境电商商业 MCP 数据与 1688 供应链寻源。",
-    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 3262916 当前可公开访问。"
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 3262916 及首发帖 1680271 当前均可公开访问。"
   ]
 }

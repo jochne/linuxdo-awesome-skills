@@ -71,4 +71,4 @@
 
 ## 备注
 
-本页基于 Linux.do 话题 `3262916`（及前置 `product-research` 话题 [`1784531`](https://linux.do/t/topic/1784531)、Sif MCP 域更新话题 [`2386412`](https://linux.do/t/topic/2386412)）与 GitHub 原仓库 `README.md`、`1688-xuanpin-sourcing/SKILL.md` 提炼而成。帖子原文只用于整理阶段理解用途、特色、流程和局限性，不作为仓库存档保留。
+本页基于 Linux.do 话题 `3262916`（以及项目首发 `amazon-analyse` 话题 [`1680271`](https://linux.do/t/topic/1680271)、`product-research` 话题 [`1784531`](https://linux.do/t/topic/1784531)、Sif MCP 域更新话题 [`2386412`](https://linux.do/t/topic/2386412)）与 GitHub 原仓库 `README.md`、`1688-xuanpin-sourcing/SKILL.md` 提炼而成。帖子原文只用于整理阶段理解用途、特色、流程和局限性，不作为仓库存档保留。

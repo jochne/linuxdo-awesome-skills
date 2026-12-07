@@ -123,7 +123,7 @@
 - 本机安装：仓内 3 个标准子 skill（`photo-visual-id`、`image-style-distill`、`style-video-episode`）于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
 
 ### 30. `amazon-sorftime-research-MCP-skill`
-- 来源：Linux.do 话题 `3262916`（及前置 `product-research` 话题 `1784531`）和 GitHub 项目 `liangdabiao/amazon-sorftime-research-MCP-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILLS/skills/1688-xuanpin-sourcing/SKILL.md` 综合提炼，不保存帖子原文，亦不保留原仓库 `.mcp.json` 中的示例密钥。
+- 来源：Linux.do 话题 `3262916`（及首发 `amazon-analyse` 话题 `1680271`、`product-research` 话题 `1784531`）和 GitHub 项目 `liangdabiao/amazon-sorftime-research-MCP-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILLS/skills/1688-xuanpin-sourcing/SKILL.md` 综合提炼，不保存帖子原文，亦不保留原仓库 `.mcp.json` 中的示例密钥。
 - 定位要点：亚马逊跨境电商调研与 1688 寻源技能集，整合卖家精灵 MCP v2、Sorftime、Sif、西柚洞察 MCP 与 `1688-xuanpin-sourcing` 编排流水线（查词→四维看词→本地利润测算→1688 找货找厂→批量询盘→设计简报）。区别于面向公开网页/本地资料的通用调研 `deep-research` 与聚焦卖家经营细分的第 32 条 `amazon-skills`；其中 `SKILLS/skills/sif-amazon-research/SKILL.md` 与第 31 条 `sif-amazon-research` 可视化平台配套。
 - 许可与边界：README 声明 MIT License（仓库根无独立 `LICENSE` 文件）；强依赖第三方商业数据 MCP 密钥、`1688-xuanpin-sourcing` 依赖同级目录 3 个 1688 兄弟技能及 1688 AK；报告测算含假设项且询盘/下单付款须人工拍板。
 - 本机安装：`1688-xuanpin-sourcing` 与 `sif-amazon-research` 两个标准子技能已于 2026-12-07 通过 `skills-manager-cli` 导入中央库；其中 `1688-xuanpin-sourcing` 维持五端投放，`sif-amazon-research` 按用户指令仅保留在中央库不投放五端（默认关闭，登记记录见 `~/.skills-manager/技能维护日志.md`）。
