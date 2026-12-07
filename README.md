@@ -40,6 +40,7 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 | [qu-ai-wei](docs/skills/qu-ai-wei.md) | 面向简体中文的去 AI 味改写技能，按信息账本、八大模式族与结构重组消除套话和翻译腔，同时严格保留事实、数字、正式程度与作者声口 | 简体中文文本、支持 SKILL.md 的 Agent 环境（不含未脱敏凭证） | 去 AI 味、中文改写、文本润色、内容创作 | [![GitHub](https://img.shields.io/badge/GitHub-qu--ai--wei-24292f?logo=github)](https://github.com/LifelongLazyLearner/qu-ai-wei) | [![Stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/2) |
 | [wps-mcp](docs/skills/wps-mcp.md) | 跨平台 WPS Office MCP 服务（45 个工具组、252 项操作），让 AI 直接接管本机 WPS 编辑 Word 文档、处理表格、制作 PPT 并导出 PDF | 本机 WPS Office、Python 3.11+、uvx、支持 MCP 的客户端 | MCP、WPS Office、办公文档、Word | [![GitHub](https://img.shields.io/badge/GitHub-wps--mcp-24292f?logo=github)](https://github.com/ELDment/wps-mcp) | [![Stars](https://img.shields.io/github/stars/ELDment/wps-mcp?style=social)](https://github.com/ELDment/wps-mcp/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/3) |
 | [glm-image-skills](docs/skills/glm-image-skills.md) | 模型看图、脚本画板的三件套 Skill：给照片办 4K 视觉身份证、从参考图蒸馏可复用中文风格提示词与档案，并可接力出风格锁定快切短视频 | 强视觉大模型、Python 3.9+（Pillow/numpy/中文字体）、本地图片 | 视觉分析、风格蒸馏、生图、参考图分析 | [![GitHub](https://img.shields.io/badge/GitHub-glm--image--skills-24292f?logo=github)](https://github.com/liangdabiao/glm-image-skills) | [![Stars](https://img.shields.io/github/stars/liangdabiao/glm-image-skills?style=social)](https://github.com/liangdabiao/glm-image-skills/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3308185) |
+| [amazon-sorftime-research-MCP-skill](docs/skills/amazon-sorftime-research-MCP-skill.md) | 亚马逊×1688 跨境电商选品与寻源技能工具集，集成卖家精灵 v2、Sorftime、Sif、西柚洞察 MCP 与 1688 寻源编排，覆盖查词、竞品、差评、利润测算与找货询盘全链路 | 跨境数据 MCP 密钥、Python 3 + requests；1688 寻源需 3 个兄弟技能与 AK | 跨境电商、亚马逊选品、1688 寻源、MCP | [![GitHub](https://img.shields.io/badge/GitHub-amazon--sorftime--research--MCP--skill-24292f?logo=github)](https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill) | [![Stars](https://img.shields.io/github/stars/liangdabiao/amazon-sorftime-research-MCP-skill?style=social)](https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3262916) |
 
 ## 技能简介
 
@@ -114,6 +115,9 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 
 - [deep-research](docs/skills/deep-research.md)：深度调研报告生成工作流，围绕一个主题自动规划大纲、采集资料、并行撰写章节、转换引用并完成质量检查。
   > description：专业深度调研报告生成：通过多 Agent 协作、并行章节撰写、自动锁定最新数据、多语言输出和内置质量检查生成报告。
+
+- [amazon-sorftime-research-MCP-skill](docs/skills/amazon-sorftime-research-MCP-skill.md)：面向亚马逊跨境电商与 1688 供应链寻源的 MCP + Agent Skills 工具集，整合卖家精灵 v2、Sorftime、Sif、西柚洞察商业数据与 `1688-xuanpin-sourcing` 编排流水线，覆盖选品、竞品、差评、利润测算与找厂询盘全链路。
+  > description：亚马逊×1688 跨境选品寻源编排技能。用卖家精灵 MCP（v2）做市场调研（核心词趋势/ASIN 商品池/头部评论），四维度看词（流量等级/蓝海度/ABA前三垄断度/相关性），本地算账（毛利率/保本ACoS/CPC上限），再编排本机已装的 1688 技能族：product-find 找货（文字搜/图搜）、source-suppliers 找工厂、sourcing-inquiry 批量询盘，最后出图案设计简报。对应「查词→看词→算利润→找货→询盘→出图→下单」全链路，下单/付钱等资金动作由人拍板。
 
 ### 内容阅读与资料处理
 

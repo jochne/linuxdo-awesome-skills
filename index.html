@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">29</strong>
+          <strong id="skill-count">30</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">29</strong>
+          <strong id="source-count">30</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -748,6 +748,8 @@
           <button class="chip" type="button" data-filter="WPS Office" aria-pressed="false">WPS Office</button>
           <button class="chip" type="button" data-filter="视觉分析" aria-pressed="false">视觉分析</button>
           <button class="chip" type="button" data-filter="风格蒸馏" aria-pressed="false">风格蒸馏</button>
+          <button class="chip" type="button" data-filter="跨境电商" aria-pressed="false">跨境电商</button>
+          <button class="chip" type="button" data-filter="亚马逊选品" aria-pressed="false">亚马逊选品</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1169,12 +1171,27 @@
         stars: "https://github.com/liangdabiao/glm-image-skills/stargazers",
         source: "https://linux.do/t/topic/3308185",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "amazon-sorftime-research-MCP-skill",
+        author: "liangdabiao",
+        oneLiner: "亚马逊×1688 跨境电商选品与寻源技能工具集，集成卖家精灵 v2、Sorftime、Sif、西柚洞察 MCP 与 1688 寻源编排，覆盖查词、竞品、差评、利润测算与找货询盘全链路。",
+        tags: ["跨境电商", "亚马逊选品", "1688 寻源", "MCP", "市场调研", "研究报告", "选品分析"],
+        prerequisites: ["对应跨境数据 MCP 密钥（卖家精灵 v2/Sorftime/Sif/西柚）", "Python 3 与 requests（Excel 导出需 xlsxwriter）", "1688 寻源需同级安装 3 个 1688 兄弟技能与 AK", "询盘与下单付款须人工确认"],
+        useCases: ["亚马逊×1688 选品寻源与毛利率/保本 ACoS 测算", "单个竞品 Listing 全维度穿透与 6 维差评分析", "全品类 Top100 五维评分与 1500+ 关键词广告分类", "生成 Markdown、Excel 与 HTML ECharts 看板", "Cosmo/Rufus 趋势 Listing 文案优化"],
+        limitations: ["依赖商业跨境 MCP 服务密钥与计费额度；1688 寻源依赖 3 个兄弟技能与各自 AK", "测算参数含假设项，未公开资质需向工厂核实", "批量询盘属写操作，下单付款须人工拍板"],
+        detail: "docs/skills/amazon-sorftime-research-MCP-skill.md",
+        repository: "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill",
+        stars: "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill/stargazers",
+        source: "https://linux.do/t/topic/3262916",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
     const collectionDates = {
       "agent-cli-creator": "2026-06-16",
       "agents-progressive-disclosure": "2026-06-12",
+      "amazon-sorftime-research-MCP-skill": "2026-12-07",
       "awesome-ppt-skills": "2026-06-08",
       "banana-slides": "2026-06-08",
       "bb-browser": "2026-06-16",
@@ -1207,6 +1224,7 @@
     const starSnapshots = {
       "better-world-ai/agent-cli-creator": 28,
       "Caph-dev/agents-progressive-disclosure": 79,
+      "liangdabiao/amazon-sorftime-research-MCP-skill": 1436,
       "stevenjinlong/awesome-ppt-skills": 75,
       "Anionex/banana-slides": 16150,
       "epiral/bb-browser": 6263,

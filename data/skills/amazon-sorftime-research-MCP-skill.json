@@ -1,0 +1,73 @@
+{
+  "id": "amazon-sorftime-research-MCP-skill",
+  "name": "amazon-sorftime-research-MCP-skill",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill",
+  "detail_page": "docs/skills/amazon-sorftime-research-MCP-skill.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill",
+    "https://raw.githubusercontent.com/liangdabiao/amazon-sorftime-research-MCP-skill/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/amazon-sorftime-research-MCP-skill/main/SKILLS/skills/1688-xuanpin-sourcing/SKILL.md",
+    "https://linux.do/t/topic/3262916"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3262916",
+    "topic_url": "https://linux.do/t/topic/3262916",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/1688-xuanpin-sourcing SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "跨境电商",
+    "亚马逊选品",
+    "1688 寻源",
+    "MCP",
+    "市场调研",
+    "研究报告",
+    "选品分析"
+  ],
+  "one_liner": "亚马逊×1688 跨境电商选品与寻源技能工具集，集成卖家精灵 v2、Sorftime、Sif、西柚洞察 MCP 与 1688 寻源编排，覆盖查词、竞品、差评、利润测算与找货询盘全链路。",
+  "prerequisites": [
+    "按所选技能配置对应跨境数据 MCP 密钥（卖家精灵 MCP v2、Sorftime、Sif 或西柚洞察）",
+    "Python 3 与 requests（导出 Excel 报告需 xlsxwriter）",
+    "使用 1688-xuanpin-sourcing 需在同级 skills 目录安装 1688-product-find、1688-source-suppliers、1688-sourcing-inquiry 并配置 1688 AK",
+    "询盘为写操作、下单付款等资金动作须由人工确认"
+  ],
+  "skill_description": {
+    "source": "1688-xuanpin-sourcing/SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "亚马逊×1688 跨境选品寻源编排技能。用卖家精灵 MCP（v2）做市场调研（核心词趋势/ASIN 商品池/头部评论），四维度看词（流量等级/蓝海度/ABA前三垄断度/相关性），本地算账（毛利率/保本ACoS/CPC上限），再编排本机已装的 1688 技能族：product-find 找货（文字搜/图搜）、source-suppliers 找工厂、sourcing-inquiry 批量询盘，最后出图案设计简报。对应「查词→看词→算利润→找货→询盘→出图→下单」全链路，下单/付钱等资金动作由人拍板。"
+  },
+  "use_cases": [
+    "亚马逊×1688 一件代发/跨境选品全链路调研：词趋势、ASIN 池、利润/保本 ACoS 测算与 1688 图搜比价找厂",
+    "单个竞品 Listing 全维度穿透分析与 6 维差评痛点挖掘",
+    "全品类 Top100 市场大盘五维评分与 1500+ 关键词 8 维分类及广告策略规划",
+    "接入卖家精灵 MCP v2、Sif MCP 或西柚洞察 MCP 生成 Markdown、Excel 与 HTML ECharts 看板报告",
+    "基于 Cosmo/Rufus 对话式购物趋势打造与优化亚马逊 Listing 文案"
+  ],
+  "summary": "面向亚马逊跨境电商的 MCP + Agent Skills 调研与寻源工具集（README 声明 MIT License）。整合 Sorftime、Sif、西柚洞察与卖家精灵 MCP v2 等商业数据服务，覆盖 Listing 穿透、品类选品、关键词分类、评论痛点、广告流量诊断与 Listing 打造，并新增 1688-xuanpin-sourcing 编排技能，把亚马逊市场调研、本地利润测算与 1688 技能族（找货、找厂、批量询盘）串成可复现的选品寻源流水线。",
+  "workflow": [
+    "配置所需商业数据 MCP 密钥（卖家精灵 MCP v2、Sorftime、Sif 或西柚洞察）；使用 1688 寻源时额外安装 3 个 1688 兄弟技能并配置 1688 AK",
+    "运行自检（如 1688-xuanpin-sourcing 的 cli.py check）确认依赖与密钥就绪",
+    "按场景触发对应技能（如 1688-xuanpin-sourcing、amazon-analyse、category-selection、keyword-research、review-analysis 等）采集市场、关键词与评论数据",
+    "由本地公式完成毛利率、保本 ACoS 与 CPC 上限测算，并按需调用 1688 找货、找工厂比价",
+    "输出 Markdown / Excel / HTML 可视化报告与设计简报；批量询盘参数确认后才发送，下单与付款由人工拍板"
+  ],
+  "limitations": [
+    "核心数据依赖第三方商业跨境 MCP 服务（卖家精灵 v2、Sorftime、Sif、西柚洞察）及各自计费额度或密钥",
+    "1688-xuanpin-sourcing 为编排层，强依赖同级目录安装的 3 个 1688 技能（product-find / source-suppliers / sourcing-inquiry）及各自 1688 AK",
+    "报告中的 FBA 费、CPC、转化率等测算参数含假设项，1688 未公开资质需人工向工厂核实，实际经营决策不能盲信自动评分",
+    "批量询盘属于有副作用的写操作，下单付款等资金动作不支持全自动执行",
+    "README 声明 MIT License，但仓库根目录无独立 LICENSE 文件，商用或二次分发前请确认范围"
+  ],
+  "notes": [
+    "作者 liangdabiao，README 声明 MIT License（仓库根未放独立 LICENSE 文件）；仓库另提及无 key 替代方案 Amazon-Skills-Liang。",
+    "仓库在 SKILLS/skills/ 下包含多个子技能，话题 3262916 重点发布的是新增编排技能 1688-xuanpin-sourcing（卖家精灵 MCP v2 + 1688 官方技能族）。",
+    "与 deep-research 的区别：deep-research 面向公开网页与本地文档的通用主题深度调研，本工具集面向垂直跨境电商商业 MCP 数据与 1688 供应链寻源。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 3262916 当前可公开访问。"
+  ]
+}
