@@ -113,4 +113,5 @@
 - 来源：推荐来源于 Linux.do 话题 `3311434` 第 3 楼（`kihere` 推荐，用于直接操作 WPS 写实验报告防止改乱格式），GitHub 项目为 `ELDment/wps-mcp`（作者原帖 `https://linux.do/t/topic/3064793`），内容基于推荐回复与原项目 `README.md` 综合提炼，不保存帖子原文。
 - 定位要点：跨平台 WPS Office MCP 服务端（PyPI 包 `wps-mcp`，45 个工具组、252 项操作），覆盖 WPS 文字、表格、演示与 PDF 导出预览；核心优势是通过原生进程接口在原文档上增量编辑以保留格式，区别于 `ppt-master`/`ref-to-pptx` 等文件生成路线及 `CLI-Anything` 通用 CLI 矩阵。
 - 形态与本机安装：项目为 Python MCP Server（通过 `uvx wps-mcp@latest` 运行，Linux 须指定 CPython 3.11），仓库不含标准 `SKILL.md`，按约定跳过 `skills-manager-cli` 本机安装。
+- 本机接入：已于 2026-12-07 通过 `magpie library mcp add` 纳入 Magpie 统一管理（`command=/Users/xlzhao/.local/bin/uvx`、`args=["wps-mcp@latest"]`、`startupTimeout=60`；启用 agent：`agy`、`antigravity`、`claude`、`codex`、`workbuddy`、`zcode`，经 Magpie MCP Hub 单实例共享）。
 - 许可与平台限制：采用 `AGPL-3.0-only` 强传染性许可；Windows COM 接口最完整，Linux 不支持接管已有桌面窗口，macOS 与 Linux 部分高阶演示与图表修改能力受限，且同一 WPS 实例应避免同时连接多个 MCP 服务。
