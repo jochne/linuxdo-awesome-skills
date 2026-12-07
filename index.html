@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">30</strong>
+          <strong id="skill-count">31</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">30</strong>
+          <strong id="source-count">31</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -750,6 +750,7 @@
           <button class="chip" type="button" data-filter="风格蒸馏" aria-pressed="false">风格蒸馏</button>
           <button class="chip" type="button" data-filter="跨境电商" aria-pressed="false">跨境电商</button>
           <button class="chip" type="button" data-filter="亚马逊选品" aria-pressed="false">亚马逊选品</button>
+          <button class="chip" type="button" data-filter="Sif MCP" aria-pressed="false">Sif MCP</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1185,6 +1186,20 @@
         stars: "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill/stargazers",
         source: "https://linux.do/t/topic/3262916",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "sif-amazon-research",
+        author: "liangdabiao",
+        oneLiner: "基于 Sif MCP 的亚马逊流量、市场与广告三大域智能调研平台，提供 Chart.js Web UI 仪表盘、10+ RESTful API、JS SDK 与命令行示例，配合同作者 sif-amazon-research 技能使用。",
+        tags: ["跨境电商", "亚马逊选品", "Sif MCP", "MCP", "流量分析", "广告分析", "可视化看板"],
+        prerequisites: ["Node.js >= 16.0.0 与现代浏览器", "有效的 Sif MCP secretKey（config.json）", "目标 ASIN、关键词与 13 站点代码", "标准 Skill 形态需另装第 30 条同名子技能"],
+        useCases: ["Web UI 查看 ASIN 流量趋势、渠道与销量图表", "批量反查关键词健康度与机会词筛选", "拆解竞品广告活动结构与投放词表现", "流量异常下滑时的多维度智能诊断", "通过 RESTful API / JS SDK 接入内部看板"],
+        limitations: ["本仓库为 Node.js Web UI / API 工程，不含独立 SKILL.md", "依赖商业 Sif MCP 服务与有效 secretKey 额度", "作者测试站点积分有限，长期使用须自行部署并替换密钥"],
+        detail: "docs/skills/sif-amazon-research.md",
+        repository: "https://github.com/liangdabiao/sif-amazon-research",
+        stars: "https://github.com/liangdabiao/sif-amazon-research/stargazers",
+        source: "https://linux.do/t/topic/2386412",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1213,6 +1228,7 @@
       "qu-ai-wei": "2026-12-07",
       "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
+      "sif-amazon-research": "2026-12-07",
       "smy-seedance-storyboard": "2026-11-26",
       "thesis-defense-pptx-skill": "2026-06-08",
       "variant-clone-factory": "2026-07-24",
@@ -1246,6 +1262,7 @@
       "LifelongLazyLearner/qu-ai-wei": 934,
       "forguse/ref-to-pptx-skill": 687,
       "liangdabiao/seedance-storyboard-generator-realman": 303,
+      "liangdabiao/sif-amazon-research": 36,
       "liangdabiao/smy-seedance-storyboard": 303,
       "zouchenzhen/thesis-defense-pptx-skill": 287,
       "lulistart/variant-clone-factory": 39,

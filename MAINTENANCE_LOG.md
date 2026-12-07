@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–30 条）
+## 条目维护记录（第 1–31 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -124,5 +124,12 @@
 
 ### 30. `amazon-sorftime-research-MCP-skill`
 - 来源：Linux.do 话题 `3262916` 和 GitHub 项目 `liangdabiao/amazon-sorftime-research-MCP-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `SKILLS/skills/1688-xuanpin-sourcing/SKILL.md` 综合提炼，不保存帖子原文，亦不保留原仓库 `.mcp.json` 中的示例密钥。
-- 定位要点：亚马逊跨境电商调研与 1688 寻源技能集，整合卖家精灵 MCP v2、Sorftime、Sif、西柚洞察 MCP 与 `1688-xuanpin-sourcing` 编排流水线（查词→四维看词→本地利润测算→1688 找货找厂→批量询盘→设计简报）。区别于面向公开网页/本地资料的通用调研 `deep-research`。
+- 定位要点：亚马逊跨境电商调研与 1688 寻源技能集，整合卖家精灵 MCP v2、Sorftime、Sif、西柚洞察 MCP 与 `1688-xuanpin-sourcing` 编排流水线（查词→四维看词→本地利润测算→1688 找货找厂→批量询盘→设计简报）。区别于面向公开网页/本地资料的通用调研 `deep-research`；其中 `SKILLS/skills/sif-amazon-research/SKILL.md` 与第 31 条 `sif-amazon-research` 可视化平台配套。
 - 许可与边界：README 声明 MIT License（仓库根无独立 `LICENSE` 文件）；强依赖第三方商业数据 MCP 密钥、`1688-xuanpin-sourcing` 依赖同级目录 3 个 1688 兄弟技能及 1688 AK；报告测算含假设项且询盘/下单付款须人工拍板。
+- 本机安装：`1688-xuanpin-sourcing` 与 `sif-amazon-research` 两个标准子技能于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 31. `sif-amazon-research`
+- 来源：Linux.do 话题 `2386412`（作者 `liangdabiao` 为 `amazon-sorftime-research-MCP-skill` 增加 Sif 流量/市场/广告三大域更新时同步开源的配套可视化工程）与 GitHub 项目 `liangdabiao/sif-amazon-research`，内容基于话题信息、原项目 `README.md`、`package.json` 及伴随子技能 `sif-amazon-research/SKILL.md` 综合提炼，不保存帖子原文，亦不读取、不转存原仓库 `config.json` 中的任何密钥。
+- 定位要点：面向亚马逊卖家的 Sif MCP 可视化分析与 API 平台，封装 Operations / Keywords / Ads / Scenarios 四模块 30+ 底层工具，提供 Chart.js 9 视图 Web UI 仪表盘、10+ 组 RESTful API、JavaScript SDK、8 个 CLI 示例以及本地 `reports/` 报告归档中心，覆盖 13 个亚马逊站点。
+- 形态与本机安装：`liangdabiao/sif-amazon-research` 本身是 Express + Chart.js 应用，不含独立 `SKILL.md`；标准 Agent Skill 本体位于第 30 条 `liangdabiao/amazon-sorftime-research-MCP-skill` 的 `SKILLS/skills/sif-amazon-research/SKILL.md`，已同步经 `skills-manager-cli` 导入并投放到五端。
+- 许可与边界：`README.md` 与 `package.json` 声明 MIT License，但仓库根目录无独立 `LICENSE` 文件；依赖 Sif MCP 商业额度与有效 `secretKey`，作者提供的在线测试站点积分有限且会耗尽停用，本地部署需替换为个人密钥。

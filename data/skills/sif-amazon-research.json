@@ -1,0 +1,72 @@
+{
+  "id": "sif-amazon-research",
+  "name": "sif-amazon-research",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/sif-amazon-research",
+  "detail_page": "docs/skills/sif-amazon-research.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/sif-amazon-research",
+    "https://raw.githubusercontent.com/liangdabiao/sif-amazon-research/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/sif-amazon-research/main/package.json",
+    "https://raw.githubusercontent.com/liangdabiao/amazon-sorftime-research-MCP-skill/main/SKILLS/skills/sif-amazon-research/SKILL.md",
+    "https://linux.do/t/topic/2386412"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "2386412",
+    "topic_url": "https://linux.do/t/topic/2386412",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/package.json (plus companion sif-amazon-research SKILL.md)",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "跨境电商",
+    "亚马逊选品",
+    "Sif MCP",
+    "MCP",
+    "流量分析",
+    "广告分析",
+    "可视化看板"
+  ],
+  "one_liner": "基于 Sif MCP 的亚马逊流量、市场与广告三大域智能调研平台，提供 Chart.js Web UI 仪表盘、10+ RESTful API、JS SDK 与命令行示例，配合同作者 sif-amazon-research 技能使用。",
+  "prerequisites": [
+    "Node.js >= 16.0.0 与现代浏览器",
+    "有效的 Sif MCP secretKey（写入 config.json，接入 https://mcp.sif.com/mcp）",
+    "目标亚马逊 ASIN、关键词与站点代码（支持 US/UK/DE/CA/JP 等 13 个站点）",
+    "如需在 Agent 内以标准 Skill 形态调用，另需安装伴随仓库 amazon-sorftime-research-MCP-skill 下的 sif-amazon-research 子技能"
+  ],
+  "skill_description": {
+    "source": "README.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "基于 Sif MCP (Model Context Protocol) 的 Amazon 卖家智能调研平台，提供流量分析、关键词反查、竞品研究、广告分析和 AI 智能诊断等能力，支持 Web UI 可视化仪表盘和 RESTful API 两种使用方式。"
+  },
+  "use_cases": [
+    "通过浏览器 Web UI 查看 ASIN 流量趋势、渠道构成、变体分布与销量分析图表",
+    "批量反查竞品关键词健康度、排名演化与搜索词需求，筛选高机会市场关键词",
+    "拆解竞品广告活动结构与关键词表现，辅助调整广告预算与投放词策略",
+    "在流量异常下滑时运行流量诊断，多维度定位关键词、广告或竞品波动原因",
+    "通过 RESTful API、JS SDK 或命令行脚本接入自有选品监控与报告导出流程"
+  ],
+  "summary": "面向亚马逊卖家的 Sif MCP 可视化分析与 API 服务平台（README 与 package.json 均声明 MIT License，仓库根无独立 LICENSE 文件）。项目基于 Node.js 与 Express 封装了 Operations、Keywords、Ads、Scenarios 四大模块共 30+ 底层 Sif MCP 工具，提供 Chart.js 交互式 Web UI 仪表盘、10+ 组 RESTful API、JavaScript SDK 与 8 个命令行示例，并把历史分析报告自动存入 reports/ 目录供回溯导出。",
+  "workflow": [
+    "安装 Node.js >= 16 并执行 npm install，在 config.json 中配置个人有效的 Sif MCP secretKey 与默认站点参数",
+    "运行 node examples/test-mcp.js 确认与 https://mcp.sif.com/mcp 的连接及密钥有效",
+    "执行 npm start 或 start.bat 启动本地 Web 服务（默认 http://localhost:3000），也可按需直接调用 /api/* 接口或 JS SDK",
+    "输入目标 ASIN、关键词列表与国家站点，运行流量、关键词、广告、竞品、流量诊断或全维度综合调研",
+    "在「报告中心」查看并导出保存在 reports/ 下的历史分析结果；若需要在对话式 Agent 中按标准技能流触发，则配套安装 amazon-sorftime-research-MCP-skill 中的 sif-amazon-research 子技能"
+  ],
+  "limitations": [
+    "本仓库为 Node.js Web UI 与 RESTful API 工程，不含独立 SKILL.md 文件；标准 Agent Skill 本体位于同作者 amazon-sorftime-research-MCP-skill 仓库的 SKILLS/skills/sif-amazon-research/SKILL.md",
+    "高度依赖 Sif 商业 MCP 服务与有效 secretKey 额度；仓库 README 提到 config.json 默认内置配置，本地部署时应检查并替换为个人密钥",
+    "作者在帖中提供的测试站点（sif.348349.xyz）受限于有限测试积分，用完即停，长期使用须自行本地部署并自备密钥",
+    "README 与 package.json 声明 MIT License，但仓库根目录未提供独立 LICENSE 文件，二次分发前需核实授权范围"
+  ],
+  "notes": [
+    "作者 liangdabiao，在 Linux.do 话题 2386412 中同步发布了对 amazon-sorftime-research-MCP-skill（第 30 条）的 Sif MCP 域更新，并单开本仓库提供 Web UI 仪表盘与 RESTful API。",
+    "与 amazon-sorftime-research-MCP-skill（第 30 条）的配合关系：第 30 条聚焦 Agent Skills 工具集与 1688 选品寻源编排（含 sif-amazon-research 子技能本体），本条则提供给习惯看板与接口集成的独立可视化及 API 工程。",
+    "安全约定：仓库不读取、不转存上游 config.json 中的任何密钥或配置凭证；帖子原文仅用于提炼要点，不保存原文。"
+  ]
+}
