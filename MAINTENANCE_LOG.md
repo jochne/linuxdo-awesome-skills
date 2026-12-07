@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–43 条）
+## 条目维护记录（第 1–44 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -205,3 +205,9 @@
 - 定位要点：`pstack` 插件内通用的任务深化元技能（`disable-model-invocation: true`，通过 `/sharpen` 显式调用），贯彻“Make a task deeper, not bigger”原则，先逼出专家隐含动作、一手原始材料、具体工具方法和外部客观验收标准，再将粗糙任务重写为“能实验验证的选择先做原型推荐、只留产品偏好给人拍板”的高质量执行提示词，零外部依赖。区别于治理规则文件结构的 `agents-progressive-disclosure` 与润色中文成稿的 `qu-ai-wei`。
 - 许可与边界：`pstack` 目录采用 `MIT License`（附 `pstack/LICENSE`，Copyright 2026 Lauren Tan）；仅负责深化提示词而不含领域实现代码，且因鼓励读取一手源码并运行原型实验，不适合极简单琐事。
 - 本机安装：`sharpen` 已于 2026-12-08 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 44. `task-archive`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 33 楼（作者 `ichenpipi` 自荐），GitHub 仓库为 `ichenpipi/task-archive`，内容基于推荐回复与原项目 `docs/README.zh-CN.md`、`skills/task-archive/SKILL.md`、`skills/task-archive/scripts/task_archive.py`、`hooks/session_start.py` 及 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：面向 AI 编程会话的检查点式任务归档技能与可选插件（纯 Python 3.8+ 标准库零依赖，内置 10 种语言包），在出方案、改方案、跑完验证等关键节点将 6 段式交接文档 `TASK.md`、修订台账 `CHANGELOG.md`、会话接管索引 `SESSIONS.md` 与 `evidence/` 测试证据落盘到 `.agent-archive/`，提供 `checkpoint` 一键写盘、`doctor` 全库体检、`setup-rules` 写入 2 行提醒规则，插件模式额外提供空项目零开销静默退场的 `SessionStart` 开场提醒。区别于将长期工程决策随代码入库的 `write-notes-like-deepseek` 与专门治理常驻规则文件结构的 `agents-progressive-disclosure`。
+- 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；仅建议用于跨会话/分阶段复杂任务，纯 Skill 模式不包含开场自动提醒 Hook，写盘与收集证据前需剥离 API Key/Token/密码等敏感信息且 `.agent-archive/` 默认不提交进版本库。
+- 本机安装：`task-archive` 已于 2026-12-08 通过 `skills-manager-cli` 导入（`ichenpipi/task-archive/task-archive`）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

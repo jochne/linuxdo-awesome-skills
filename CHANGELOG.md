@@ -54,3 +54,4 @@
 - 新增第四十一条 `write-notes-like-deepseek`，补充源自 DeepSeek Harness 的仓库级工程决策笔记（`.agents/notes/` 脚本门禁、封存归档与脱机 HTML 看板）技能收录
 - 新增第四十二条 `mobbin-skills`，补充 Mobbin 官方云端 MCP（60 万+ 真实产品界面/流程/区块检索）与 4 项有据界面改版官方技能套件收录
 - 新增第四十三条 `sharpen`，补充 `@poteto`（Lauren Tan）`pstack` 中的通用 `/sharpen` 提示词深化与外部客观验收重塑元技能收录
+- 新增第四十四条 `task-archive`，补充检查点式 AI 编程会话任务归档、跨会话交接、证据收集、全库体检与可选开场自动提醒插件技能收录

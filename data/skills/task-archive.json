@@ -1,0 +1,70 @@
+{
+  "id": "task-archive",
+  "name": "task-archive",
+  "author": "ichenpipi",
+  "language": "zh-CN",
+  "repository": "https://github.com/ichenpipi/task-archive",
+  "detail_page": "docs/skills/task-archive.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/ichenpipi/task-archive",
+    "https://raw.githubusercontent.com/ichenpipi/task-archive/main/docs/README.zh-CN.md",
+    "https://raw.githubusercontent.com/ichenpipi/task-archive/main/skills/task-archive/SKILL.md",
+    "https://raw.githubusercontent.com/ichenpipi/task-archive/main/LICENSE",
+    "https://linux.do/t/topic/3311434/33"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "topic_url": "https://linux.do/t/topic/3311434/33",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub ichenpipi/task-archive README/SKILL.md",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "任务归档",
+    "跨会话交接",
+    "检查点",
+    "Python",
+    "元技能",
+    "上下文治理",
+    "MIT"
+  ],
+  "one_liner": "面向 AI 编程会话的检查点式任务归档技能与插件（MIT，纯 Python 3.8+ 零依赖）：在出方案、改方案、跑完验证等关键节点将任务方案（TASK.md）、修订记录、会话索引与测试证据写盘到 .agent-archive/，随时中断重开新会话也能直接接手。",
+  "prerequisites": [
+    "Python 3.8+（仅用标准库，零第三方依赖）",
+    "支持 SKILL.md 的编码 Agent 环境；如需新会话开场自动提醒活跃任务，需按插件形态安装并启用 SessionStart Hook",
+    "跨会话或分阶段推进的代码开发、排错、重构或评审任务（单轮小修改不建议建档）"
+  ],
+  "skill_description": {
+    "source": "skills/task-archive/SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "当工作区存在 .agent-archive/ 或开展跨会话、分阶段、排错、重构、方案评审任务前优先触发：先查 .agent-archive/INDEX.md 核对历史任务与决策，在关键节点同步更新 TASK.md、变更记录、会话接管与测试报告/截图证据，并支持归档健康体检；简单单轮问答或一行微调不触发。"
+  },
+  "use_cases": [
+    "AI 编程会话聊偏、上下文打满或意外中断后，新开会话直接读取 TASK.md 与 CHANGELOG.md 核对现场代码并接续推进",
+    "多轮设计评审与方案修订过程中集中留存每次改动原因与否决理由，避免后续会话重复踩坑或回退",
+    "将测试日志、校验报告和对比截图收进任务目录下的 evidence/ 并生成相对路径链接，消除临时目录失效链接",
+    "借助多客户端通用的纯 Skill 或 SessionStart 插件在开工前自动召回项目未结束任务，并在空项目零开销静默退场"
+  ],
+  "summary": "由 ichenpipi 开源的检查点式任务归档工具与技能套件（MIT 许可），主打在出方案、改方案和跑完验证等关键节点顺手写盘，而非依赖会话结束时再临时总结。项目同时提供独立的纯 Skill（skills/task-archive/，含 task_archive.py 与 10 种内置语言包）和完整 Plugin（含 hooks/session_start.py、rules/AGENTS.md 及 Claude Code/Codex/Cursor/Antigravity 清单）两种形态，仅使用 Python 3.8+ 标准库。日常可通过 checkpoint 一键完成状态同步、变更追加、会话接管、证据归集与 INDEX.md 重建，并支持 doctor 全库体检与 setup-rules 写入 2 行项目提醒规则。",
+  "workflow": [
+    "动手前先核对历史归档：用 search 或查看 .agent-archive/INDEX.md，若命中相关任务则通读 TASK.md 与 CHANGELOG.md 并对照实时代码与 Git 状态核验",
+    "形成方案后初始化任务：首次运行 init --lang <code> 创建 tasks/YYYYMMDD_<slug>/ 目录并写入 6 段式交接文档 TASK.md，同时记下或复用会话 ID",
+    "跨会话接手推进：新会话核对工作区真实改动后，通过 log-session --supersede-active 将未正常收尾的旧活跃会话标为已接替（superseded）",
+    "关键节点一键写盘：方案定稿、评审修正或测试通过时执行 checkpoint，在同一步完成状态更新、CHANGELOG.md 记账、会话摘要刷新、evidence/ 收集与 INDEX.md 重建",
+    "收尾与全库体检：任务完成或放弃后用 set-status --close-sessions 关闭活跃会话，并运行 doctor 扫描断链、本机绝对路径、停滞任务与异常元数据"
+  ],
+  "limitations": [
+    "只面向跨会话、分阶段、需要评审或验证留证的复杂任务；单轮简单问答、纯只读查询或一行微调不宜建档，以免产生冗余文件",
+    "仅安装纯 Skill 时不包含 SessionStart 开场自动注入能力，需依赖技能触发词或运行 setup-rules 经用户确认后写入 2 行项目提醒",
+    "写盘前需先检查并剥离日志与截图中的 API Key、Token、密码和个人敏感信息；默认不应将 .agent-archive/ 提交进 Git 版本库"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 33 楼（作者 ichenpipi 自荐）；仓库采用 MIT License（附根目录 LICENSE）。",
+    "与 write-notes-like-deepseek 的区别：前者把非平凡架构与契约决策作为随代码提交的 .agents/notes/ 长期工程记忆；task-archive 面向单个跨会话任务的方案演进、会话接管与测试证据包，默认不入版本控制。",
+    "与 agents-progressive-disclosure 的区别：前者治理长期维护的 AGENTS.md/CLAUDE.md 规则文件结构；task-archive 管理多会话执行过程中的动态任务档案与交接现场。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}
