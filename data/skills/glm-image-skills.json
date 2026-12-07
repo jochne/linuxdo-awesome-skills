@@ -1,0 +1,75 @@
+{
+  "id": "glm-image-skills",
+  "name": "glm-image-skills",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/glm-image-skills",
+  "detail_page": "docs/skills/glm-image-skills.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/glm-image-skills",
+    "https://raw.githubusercontent.com/liangdabiao/glm-image-skills/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/glm-image-skills/main/photo-visual-id/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/glm-image-skills/main/image-style-distill/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/glm-image-skills/main/style-video-episode/SKILL.md",
+    "https://linux.do/t/topic/3308185"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3308185",
+    "topic_url": "https://linux.do/t/topic/3308185",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/sub-skill SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "视觉分析",
+    "风格蒸馏",
+    "生图",
+    "参考图分析",
+    "反推提示词",
+    "视觉身份证",
+    "风格视频"
+  ],
+  "one_liner": "模型看图、脚本画板的三件套 Skill：给照片办 4K 视觉身份证、从参考图蒸馏可复用中文风格提示词与档案，并可接力出风格锁定快切短视频。",
+  "prerequisites": [
+    "具备较强视觉理解能力的大模型（作者实测推荐 GLM-5.4 同级别）",
+    "Python 3.9+、Pillow、numpy（照片视觉身份证装 opencv-python 线稿更干净，及中文字体）",
+    "本地图片文件（单张待分析图，或 1–3 张同风格参考图）",
+    "仅使用 style-video-episode 出片时需付费生图与 MiniMax-H3 额度（仅看图分析/蒸馏无需生图额度）"
+  ],
+  "skill_description": {
+    "source": "GitHub README & sub-skill SKILL.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "面向视觉大模型的三件套 Skill：① photo-visual-id 给任意照片/插画生成 3840×2160（16:9）可视化视觉身份证（原图标注、构图线稿、局部放大、真实采样六色 HEX、中英文反推提示词）；② image-style-distill 从 1–3 张同风格参考图蒸馏 4800×3200 风格蒸馏板、中文锚定段/负面约束与百图斩格式风格档案；③ style-video-episode 基于已蒸馏画风完成时间轴分镜、关键帧锁定与 MiniMax-H3 全参考（@ImageN）快切短视频成片。"
+  },
+  "use_cases": [
+    "拆解单张照片或插画的构图、光影、真实采样六色 HEX 与中英文反推提示词（4K 视觉分析板）",
+    "从 1–3 张同画风参考图蒸馏出严格可复用的中文锚定段、负面约束、场景配方与风格档案",
+    "用脚本确定性渲染中文信息图与分析板，避免生图模型篡改原图、编造色值或把汉字写花",
+    "将已蒸馏的专属画风接力成一集风格锁定的 3:4 竖版快切短视频（MiniMax-H3 全参考）",
+    "服务电商视觉设计、小红书/社媒统一风格系列图与动漫风短剧前期画风研发"
+  ],
+  "summary": "围绕“模型看图判断 + 确定性 Python 脚本量数画板”思路打造的三件套视觉 Skill（代码部分 README 声明 MIT）。包含 photo-visual-id（单图 → 3840×2160 视觉身份证）、image-style-distill（1–3 张参考图 → 4800×3200 风格蒸馏板 + 百图斩格式风格档案）和 style-video-episode（已蒸馏风格 + 故事 → 关键帧 + MiniMax-H3 @ImageN 全参考快切短视频）。原图像素原样上板、局部裁切与色值均真实采样，并内置渲染脚本 QC 质检闭环。",
+  "workflow": [
+    "准备本地图片并安装 Python 依赖（pillow、numpy，照片身份证可选 opencv-python）",
+    "准备脚本（prep.py / fingerprint.py）输出坐标网格图、配色候选或量化视觉指纹",
+    "视觉大模型看图下判断，产出结构化 JSON（analysis.json / distill.json）",
+    "渲染脚本（render.py）确定性绘出高清大板并输出 QC 质检报告，模型按警告修正重渲染（通常 2 轮收敛）",
+    "可选接力 style-video-episode：先写时间轴分镜、报预算批准、逐拍出关键帧经用户审图，再用 MiniMax-H3 @ImageN 全参考出片"
+  ],
+  "limitations": [
+    "深度风格复刻与准确视觉拆解依赖较强的视觉理解模型（弱视觉模型易遗漏细节）",
+    "需要本地文件路径和 Python（Pillow/numpy）环境，且依赖本机中文字体（优先 Noto Sans/Serif SC、微软雅黑或苹方）",
+    "style-video-episode 涉及真实付费生图与 MiniMax-H3 视频生成（默认 480p，12 积分/秒），且不带成品脚本需运行时按 recipes 现写",
+    "README 声明代码部分为 MIT，但仓库根无独立 LICENSE 文件，示例素材含第三方演示图（如百图斩素材与 CC0 照片），商用或再分发前注意区分代码与示例素材",
+    "image-style-distill 仅产出风格层中文提示词与档案，不直接代为出图"
+  ],
+  "notes": [
+    "作者 liangdabiao，代码部分 README 声明 MIT（仓库根未放独立 LICENSE 文件）；风格蒸馏方法学源自「百图斩」。",
+    "单仓库包含三个可独立安装的标准子 skill：photo-visual-id、image-style-distill、style-video-episode，三者可单独使用也可串联接力。",
+    "与 gc-minimal-zine-poster-v0-3 等纸刊海报技能相比，本仓库主打确定性 Python 脚本画 4K 分析板/蒸馏板（不让生图模型画板）与通用风格蒸馏+视频接力。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 3308185 当前可公开访问。"
+  ]
+}

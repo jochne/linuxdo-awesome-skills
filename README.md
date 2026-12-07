@@ -39,6 +39,7 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 | [ref-to-pptx](docs/skills/ref-to-pptx.md) | 根据上传的 PPT 模板、PDF、截图或照片拆解视觉风格，经逐页大纲、单页试排与 HTML 预览核验后，借助 PPT Master 导出原生可编辑 PPTX | Python 3.12+、Node.js 20+、运行 setup.py（自动配齐 PPT Master 6.9+ 与浏览器）、视觉参考稿 | PPTX、参考转 PPT、原生可编辑、科研汇报 | [![GitHub](https://img.shields.io/badge/GitHub-ref--to--pptx--skill-24292f?logo=github)](https://github.com/forguse/ref-to-pptx-skill) | [![Stars](https://img.shields.io/github/stars/forguse/ref-to-pptx-skill?style=social)](https://github.com/forguse/ref-to-pptx-skill/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3261236) |
 | [qu-ai-wei](docs/skills/qu-ai-wei.md) | 面向简体中文的去 AI 味改写技能，按信息账本、八大模式族与结构重组消除套话和翻译腔，同时严格保留事实、数字、正式程度与作者声口 | 简体中文文本、支持 SKILL.md 的 Agent 环境（不含未脱敏凭证） | 去 AI 味、中文改写、文本润色、内容创作 | [![GitHub](https://img.shields.io/badge/GitHub-qu--ai--wei-24292f?logo=github)](https://github.com/LifelongLazyLearner/qu-ai-wei) | [![Stars](https://img.shields.io/github/stars/LifelongLazyLearner/qu-ai-wei?style=social)](https://github.com/LifelongLazyLearner/qu-ai-wei/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/2) |
 | [wps-mcp](docs/skills/wps-mcp.md) | 跨平台 WPS Office MCP 服务（45 个工具组、252 项操作），让 AI 直接接管本机 WPS 编辑 Word 文档、处理表格、制作 PPT 并导出 PDF | 本机 WPS Office、Python 3.11+、uvx、支持 MCP 的客户端 | MCP、WPS Office、办公文档、Word | [![GitHub](https://img.shields.io/badge/GitHub-wps--mcp-24292f?logo=github)](https://github.com/ELDment/wps-mcp) | [![Stars](https://img.shields.io/github/stars/ELDment/wps-mcp?style=social)](https://github.com/ELDment/wps-mcp/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/3) |
+| [glm-image-skills](docs/skills/glm-image-skills.md) | 模型看图、脚本画板的三件套 Skill：给照片办 4K 视觉身份证、从参考图蒸馏可复用中文风格提示词与档案，并可接力出风格锁定快切短视频 | 强视觉大模型、Python 3.9+（Pillow/numpy/中文字体）、本地图片 | 视觉分析、风格蒸馏、生图、参考图分析 | [![GitHub](https://img.shields.io/badge/GitHub-glm--image--skills-24292f?logo=github)](https://github.com/liangdabiao/glm-image-skills) | [![Stars](https://img.shields.io/github/stars/liangdabiao/glm-image-skills?style=social)](https://github.com/liangdabiao/glm-image-skills/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3308185) |
 
 ## 技能简介
 
@@ -58,6 +59,9 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 
 - [gathered-scenes-zine-skill](docs/skills/gathered-scenes-zine-skill.md)：照片纸刊技能套件，可选保留真实摄影的撕纸拼贴，或舍弃照片、只保留场景语义的影像蒸馏插画。
   > description：包含两条照片创作路径：实景拼贴将真实摄影置于源图导出的宽阔抽象插画场中，保留可见的手撕纤维边界和一处高纯度色彩；影像蒸馏则只把照片当作语义与情绪来源，重新创作一张独立的纸上编辑插画，不在成品中保留原照片。
+
+- [glm-image-skills](docs/skills/glm-image-skills.md)：面向视觉大模型的三件套 Skill，核心思路是“模型看图判断、Python 脚本画 4K 板”；含照片视觉身份证、百图斩风格蒸馏板与档案导出，以及 MiniMax-H3 全参考风格短视频接力。
+  > description：面向视觉大模型的三件套 Skill：① photo-visual-id 给任意照片/插画生成 3840×2160（16:9）可视化视觉身份证（原图标注、构图线稿、局部放大、真实采样六色 HEX、中英文反推提示词）；② image-style-distill 从 1–3 张同风格参考图蒸馏 4800×3200 风格蒸馏板、中文锚定段/负面约束与百图斩格式风格档案；③ style-video-episode 基于已蒸馏画风完成时间轴分镜、关键帧锁定与 MiniMax-H3 全参考（@ImageN）快切短视频成片。
 
 ### 演示与内容创作
 

@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">28</strong>
+          <strong id="skill-count">29</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">28</strong>
+          <strong id="source-count">29</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -746,6 +746,8 @@
           <button class="chip" type="button" data-filter="去 AI 味" aria-pressed="false">去 AI 味</button>
           <button class="chip" type="button" data-filter="中文改写" aria-pressed="false">中文改写</button>
           <button class="chip" type="button" data-filter="WPS Office" aria-pressed="false">WPS Office</button>
+          <button class="chip" type="button" data-filter="视觉分析" aria-pressed="false">视觉分析</button>
+          <button class="chip" type="button" data-filter="风格蒸馏" aria-pressed="false">风格蒸馏</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1153,6 +1155,20 @@
         stars: "https://github.com/ELDment/wps-mcp/stargazers",
         source: "https://linux.do/t/topic/3311434/3",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "glm-image-skills",
+        author: "liangdabiao",
+        oneLiner: "模型看图、脚本画板的三件套 Skill：给照片办 4K 视觉身份证、从参考图蒸馏可复用中文风格提示词与档案，并可接力出风格锁定快切短视频。",
+        tags: ["视觉分析", "风格蒸馏", "生图", "参考图分析", "反推提示词", "视觉身份证", "风格视频"],
+        prerequisites: ["强视觉理解大模型（推荐 GLM-5.4 同级别）", "Python 3.9+、Pillow、numpy 与中文字体", "本地图片文件路径", "出片子技能需付费生图与 MiniMax-H3 额度"],
+        useCases: ["单图生成 4K 视觉身份证与真实采样六色 HEX", "1–3 张参考图蒸馏中文锚定段与百图斩风格档案", "确定性脚本画板避免生图模型把汉字写花", "风格锁定快切短视频（MiniMax-H3 全参考）", "电商视觉与统一画风系列图开发"],
+        limitations: ["深度复刻与视觉拆解依赖较强的视觉理解模型", "需要本地文件路径、Python 环境与中文字体，出片子技能需付费生图与视频额度", "代码声明 MIT 但无独立 LICENSE 文件，示例含第三方素材"],
+        detail: "docs/skills/glm-image-skills.md",
+        repository: "https://github.com/liangdabiao/glm-image-skills",
+        stars: "https://github.com/liangdabiao/glm-image-skills/stargazers",
+        source: "https://linux.do/t/topic/3308185",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1167,6 +1183,7 @@
       "gathered-scenes-zine-skill": "2026-08-17",
       "gc-minimal-zine-poster-v0-3": "2026-08-17",
       "GenericAgent": "2026-06-09",
+      "glm-image-skills": "2026-12-07",
       "GordenPPTSkill": "2026-06-09",
       "gpt-image2-ppt-skills": "2026-06-08",
       "graphify": "2026-06-09",
@@ -1198,6 +1215,7 @@
       "Zeejay0/gathered-scenes-zine-skill": 5738,
       "LiamGvchi/gc-minimal-zine-poster": 7591,
       "lsdefine/GenericAgent": 14526,
+      "liangdabiao/glm-image-skills": 123,
       "GordenSun/GordenPPTSkill": 4342,
       "JuneYaooo/gpt-image2-ppt-skills": 1521,
       "safishamsi/graphify": 158032,

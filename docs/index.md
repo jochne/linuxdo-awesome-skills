@@ -43,3 +43,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [ref-to-pptx](skills/ref-to-pptx.md)
 - [qu-ai-wei](skills/qu-ai-wei.md)
 - [wps-mcp](skills/wps-mcp.md)
+- [glm-image-skills](skills/glm-image-skills.md)

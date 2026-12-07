@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–28 条）
+## 条目维护记录（第 1–29 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -115,3 +115,9 @@
 - 形态与本机安装：项目为 Python MCP Server（通过 `uvx wps-mcp@latest` 运行，Linux 须指定 CPython 3.11），仓库不含标准 `SKILL.md`，按约定跳过 `skills-manager-cli` 本机安装。
 - 本机接入：已于 2026-12-07 通过 `magpie library mcp add` 纳入 Magpie 统一管理（`command=/Users/xlzhao/.local/bin/uvx`、`args=["wps-mcp@latest"]`、`startupTimeout=60`；启用 agent：`agy`、`antigravity`、`claude`、`codex`、`workbuddy`、`zcode`，经 Magpie MCP Hub 单实例共享）。
 - 许可与平台限制：采用 `AGPL-3.0-only` 强传染性许可；Windows COM 接口最完整，Linux 不支持接管已有桌面窗口，macOS 与 Linux 部分高阶演示与图表修改能力受限，且同一 WPS 实例应避免同时连接多个 MCP 服务。
+
+### 29. `glm-image-skills`
+- 来源：Linux.do 话题 `3308185` 和 GitHub 项目 `liangdabiao/glm-image-skills`，内容基于 Linux.do 话题、原项目 README 与三个子 skill（`photo-visual-id`、`image-style-distill`、`style-video-episode`）的 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：模型看图判断、确定性 Python 脚本画 4K 分析板/风格蒸馏板与 QC 质检闭环；`photo-visual-id` 产出 3840×2160 视觉身份证（含真实采样六色 HEX 与反推提示词），`image-style-distill` 基于「百图斩」方法学产出 4800×3200 风格蒸馏板与风格档案，`style-video-episode` 基于已蒸馏画风完成关键帧锁定与 MiniMax-H3 `@ImageN` 全参考快切短视频。区别于 `gc-minimal-zine-poster-v0-3` 等纸刊海报生成和 `seedance-*` 固定风格短剧生成。
+- 许可与边界：README 声明代码部分为 MIT，但仓库根无独立 `LICENSE` 文件，示例素材含第三方演示图（百图斩素材与 CC0 照片）。
+- 本机安装：仓内 3 个标准子 skill（`photo-visual-id`、`image-style-distill`、`style-video-episode`）于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
