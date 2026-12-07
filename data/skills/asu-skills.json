@@ -1,0 +1,73 @@
+{
+  "id": "asu-skills",
+  "name": "ASu-skills",
+  "author": "Hisn00w",
+  "language": "zh-CN",
+  "repository": "https://github.com/Hisn00w/ASu-skills",
+  "detail_page": "docs/skills/asu-skills.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/Hisn00w/ASu-skills",
+    "https://raw.githubusercontent.com/Hisn00w/ASu-skills/main/README.md",
+    "https://raw.githubusercontent.com/Hisn00w/ASu-skills/main/skills.registry.json",
+    "https://raw.githubusercontent.com/Hisn00w/ASu-skills/main/LICENSE",
+    "https://linux.do/t/topic/3311434/108"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 108,
+    "topic_url": "https://linux.do/t/topic/3311434/108",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic recommendation and GitHub Hisn00w/ASu-skills README/skills.registry.json",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "求职",
+    "简历制作",
+    "面试准备",
+    "校招管理",
+    "开源贡献",
+    "HTML 简历",
+    "MIT"
+  ],
+  "one_liner": "面向中文求职与开发成长的 9 合 1 工作流技能插件（MIT）：串联开源贡献、AI 对话证据复盘、项目导学面经、简历提升、18 套可编辑 HTML/LaTeX 简历制作、JD 岗位匹配、停在提交前的浏览器填表、契约化追问面试与校招 Offer 决策。",
+  "prerequisites": [
+    "支持插件或 Skills 机制的 Agent 客户端（推荐经 npx github:Hisn00w/ASu-skills install 或 Claude Code/Codex 插件市场整包安装，以保留共享 assets/ 与 scripts/）",
+    "真实个人经历、项目仓库或目标 JD（缺信息时标【待补】，不编造经历）",
+    "按需依赖：/job-apply 需安装并连接 Kimi WebBridge 或浏览器控制扩展；/make-resume 导出 PDF 需浏览器打印，LaTeX 排版可用 Overleaf XeLaTeX"
+  ],
+  "skill_description": {
+    "source": "README.md & skills.registry.json",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "中文求职工作流插件包，提供 9 个独立入口并共用同一套模板与参考资源：/contributor（真实开源贡献）、/evidence-recap（AI 对话九段证据链复盘）、/project-guide（源码导学与面经）、/great-resume（经历定位与简历改写）、/make-resume（18 套可编辑 HTML 模板 + PDF/LaTeX 简历制作）、/job-match（JD 证据矩阵匹配）、/job-apply（浏览器自动填表并停在提交前核对）、/interview（契约化单题追问与复练）、/offer（校招进度看板与多 Offer 决策）。"
+  },
+  "use_cases": [
+    "用 18 套大厂极简风可编辑 HTML 简历模板（或 Overleaf LaTeX 版式）制作、微调并打印导出 PDF 简历",
+    "通过 /evidence-recap 与 /project-guide 将零散 AI 编程对话或项目源码整理为九段可核验事实、导学课和 STAR 面经",
+    "在 /great-resume 与 /job-match 中对照真实 JD 输出要求—证据矩阵、表达缺口和投递建议，并生成发给 HR 的个性化开场白",
+    "使用 /interview 基于简历 Claim 进行一次一问的契约化深度追问，并通过变体题和故障题复练薄弱项",
+    "依托 /offer 整理招聘邮件与截图生成校招进度表（application-tracker.html），并在多个 Offer 之间按权重做结构化对比与谈判准备"
+  ],
+  "summary": "由 Hisn00w 开源的中文求职全周期 9 合 1 工作流插件（MIT 许可），以仓库根目录 skills.registry.json 为单一事实源并在 Codex、Claude Code、DeepSeek Harness Desktop、TraeWork、Qoder、Cursor、OpenCode 与 WorkBuddy 上提供安装或桥接入口。9 个入口覆盖从用 /contributor 积累可核验开源贡献、/evidence-recap 还原 AI 编程证据链、/project-guide 生成项目导学与面经，到 /great-resume 定位改写、/make-resume 制作可编辑 HTML/PDF 与 LaTeX 简历、/job-match 评估 JD 缺口、/job-apply 浏览器填表与 /interview 追问，直至 /offer 跟踪进度与比选 Offer；全套严格遵守事实边界，不编造经历、不伪造匹配分数并禁止批量海投。",
+  "workflow": [
+    "整包安装插件或运行 npx github:Hisn00w/ASu-skills install（--codex / --claude-code 等），确保共享 assets/ 模板与 scripts/ 脚本完整可用",
+    "按当前缺口挑选起点：缺项目经历用 /contributor 提真实 PR，已有 AI 对话或仓库则先跑 /evidence-recap 与 /project-guide 沉淀证据与面经",
+    "用 /great-resume 对齐目标岗位改写项目要点并标记【待补】，随后交给 /make-resume 生成可编辑 HTML（支持本地打印导出 PDF 或可选 3 套 LaTeX 版式）",
+    "投递前运行 /job-match 比对 JD 与真实证据，确定投递后使用 /job-apply 经已连接浏览器填写单个职位申请表，并在最终提交前人工核对确认",
+    "约面后用 /interview 逐题追问检验简历主张并针对弱项复练，同时通过 /offer 维护投递进度表与多 Offer 决策矩阵"
+  ],
+  "limitations": [
+    "9 个技能共用根目录 assets/（18 套 HTML 简历与 LaTeX 模板）、references/ 与 scripts/，单独抽取某个 skills/<name>/ 子目录会导致简历渲染与浏览器桥接缺失",
+    "/job-apply 强依赖本机已连接的 Kimi WebBridge 或浏览器控制扩展（WorkBuddy 纯目录桥接模式不支持），且登录、验证码与最终提交均需用户本人完成",
+    "严格设定防编造与反滥用边界：缺项只标【待补】不代填经历，拒绝批量自动海投或群发夸大模板开场白",
+    "浏览器内读取「本地字体」与导出 PDF 排版依赖现代桌面 Chromium 系浏览器（如 Chrome 103+）"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 108 楼（thisis8868 推荐用来写简历），仓库为 Hisn00w/ASu-skills，采用 MIT License（附官方在线文档 https://hisn00w.github.io/ASu-skills/）。",
+    "9 个子技能因共享仓库根目录 assets/ 与 scripts/ 且命名较泛化（如 interview、offer、contributor），本轮仅完成索引收录而不经 skills-manager-cli 拆分安装；若需使用，建议按仓库说明执行 npx github:Hisn00w/ASu-skills install 或经原生插件市场整包接入。",
+    "与 qu-ai-wei、github-repo-intro 的区别：qu-ai-wei 专注简体中文成稿去 AI 味润色，github-repo-intro 专注开源项目与技能评估；ASu-skills 面向中文研发求职全链路并自带简历母版、模拟面试契约与进度看板。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

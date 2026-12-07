@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">46</strong>
+          <strong id="skill-count">47</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">46</strong>
+          <strong id="source-count">47</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -763,6 +763,7 @@
           <button class="chip" type="button" data-filter="任务归档" aria-pressed="false">任务归档</button>
           <button class="chip" type="button" data-filter="网易云音乐" aria-pressed="false">网易云音乐</button>
           <button class="chip" type="button" data-filter="GitHub 解读" aria-pressed="false">GitHub 解读</button>
+          <button class="chip" type="button" data-filter="求职" aria-pressed="false">求职</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1422,6 +1423,20 @@
         stars: "https://github.com/yycy134679/github-repo-intro/stargazers",
         source: "https://linux.do/t/topic/3311434/73",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "ASu-skills",
+        author: "Hisn00w",
+        oneLiner: "面向中文求职与开发成长的 9 合 1 工作流技能插件（MIT）：串联开源贡献、AI 对话证据复盘、项目导学面经、简历提升、18 套可编辑 HTML/LaTeX 简历制作、JD 岗位匹配、停在提交前的浏览器填表、契约化追问面试与校招 Offer 决策。",
+        tags: ["求职", "简历制作", "面试准备", "校招管理", "开源贡献", "HTML 简历", "MIT"],
+        prerequisites: ["支持插件或 Skills 机制的 Agent 客户端（推荐整包安装以保留共享模板与脚本）", "真实个人经历、项目仓库或目标 JD（缺项标【待补】）", "/job-apply 需连接 Kimi WebBridge 或浏览器控制扩展"],
+        useCases: ["用 18 套可编辑 HTML 或 Overleaf LaTeX 模板制作并导出 PDF 简历", "把 AI 对话与项目源码整理为九段证据链、导学与 STAR 面经", "对照具体 JD 排查硬性门槛、表达缺口与能力缺口", "按契约化追问与变体题复练模拟面试并管理校招 Offer 对比"],
+        limitations: ["9 入口共用根目录 assets/ 与 scripts/，单独拆装子技能会缺失共享模板", "/job-apply 强依赖浏览器控制扩展且登录、验证码与提交必须人工确认", "严禁批量自动化海投、夸大包装或编造履历指标"],
+        detail: "docs/skills/asu-skills.md",
+        repository: "https://github.com/Hisn00w/ASu-skills",
+        stars: "https://github.com/Hisn00w/ASu-skills/stargazers",
+        source: "https://linux.do/t/topic/3311434/108",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1430,6 +1445,7 @@
       "agents-progressive-disclosure": "2026-06-12",
       "amazon-skills": "2026-12-07",
       "amazon-sorftime-research-MCP-skill": "2026-12-07",
+      "ASu-skills": "2026-12-08",
       "awesome-ppt-skills": "2026-06-08",
       "banana-slides": "2026-06-08",
       "bb-browser": "2026-06-16",
@@ -1479,6 +1495,7 @@
       "Caph-dev/agents-progressive-disclosure": 79,
       "zach22-1999/amazon-skills": 278,
       "liangdabiao/amazon-sorftime-research-MCP-skill": 1436,
+      "Hisn00w/ASu-skills": 6842,
       "stevenjinlong/awesome-ppt-skills": 75,
       "Anionex/banana-slides": 16150,
       "epiral/bb-browser": 6263,

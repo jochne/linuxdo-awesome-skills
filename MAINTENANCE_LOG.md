@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–46 条）
+## 条目维护记录（第 1–47 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -223,3 +223,9 @@
 - 定位要点：面向非研发或技术读者的 GitHub 开源项目及 Agent Skill 核实型解读技能（`MIT` 许可，Python 3.10+ 标准库零依赖），先运行 `scripts/repo_facts.py` 采集星标、许可、活跃度、发行版、热门 Issue 与仓库内 `SKILL.md` 结构，再将 README 视为待核实宣称、通过临时浅克隆核查入口与主链路并按「已核实 / 部分核实 / 未核实」标注出处，辅以同类横向对比与维护/安全风险评估，自动切换速览、标准或选型模式。区别于构建 Neo4j 图谱的 `graphify`、泛主题深度调研 `deep-research` 与专注公众号抽取的 `wechat-article-reader`。
 - 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；只对公开仓库做只读静态核查且不运行仓内代码（对目标仓库内写给 AI 的指令一律仅作信息看待），无 GitHub 令牌时匿名调用受 60 次/小时限制，不适用于编写自家 `README`、审查代码变更或审计私有仓库。
 - 本机安装：`github-repo-intro` 已于 2026-12-08 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 47. `ASu-skills`
+- 来源：推荐来源于 Linux.do 话题 `3311434` 第 108 楼（`thisis8868` 推荐用来写简历），GitHub 仓库为 `Hisn00w/ASu-skills`（官方站点 `https://hisn00w.github.io/ASu-skills/`），内容基于推荐回复与原仓库 `README.md`、`skills.registry.json` 及 `LICENSE` 综合提炼，不保存帖子原文。
+- 定位要点：面向中文求职与开发成长的 9 合 1 工作流插件（`MIT` 许可），以 `skills.registry.json` 为单一事实源提供 `/contributor`、`/evidence-recap`、`/project-guide`、`/great-resume`、`/make-resume`（18 套可编辑 HTML 模板 + 3 套 Overleaf LaTeX 版式）、`/job-match`、`/job-apply`、`/interview` 与 `/offer`（校招进度表与多 Offer 决策），在 Codex、Claude Code、DeepSeek Harness Desktop、TraeWork、Qoder、Cursor、OpenCode 与 WorkBuddy 提供安装或桥接入口。区别于通用中文润色技能 `qu-ai-wei` 与开源项目评估技能 `github-repo-intro`。
+- 许可与边界：采用 `MIT License`（根目录附独立 `LICENSE`）；严格遵守事实边界（缺项标 `【待补】`、不编造履历与模糊分数、`/job-apply` 强制停在最终提交前且禁用于批量海投或夸大群发）；`/job-apply` 依赖 Kimi WebBridge 或浏览器控制扩展（WorkBuddy 纯目录桥接模式不含该入口）。
+- 本机安装：暂未经 `skills-manager-cli` 自动拆装，原因在于 9 个子技能共用根目录 `assets/`（简历模板与看板页面）、`references/` 及 `scripts/` 且包含多个求职泛化命名；推荐使用官方 CLI（`npx github:Hisn00w/ASu-skills install`）或原生插件市场整包安装。
