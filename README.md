@@ -55,6 +55,7 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 | [mobbin-skills](docs/skills/mobbin-skills.md) | Mobbin 官方 MCP 与 UI/UX 设计技能套件（MIT）：经云端 Streamable HTTP MCP 检索 60 万+ 真实 App 与网页界面/流程/区块，并结合 `redesign-screen` 等 4 项技能在自有设计体系内做有据可依的界面改版 | 付费 Mobbin Pro/Team/Enterprise 账号（OAuth 登录）、支持远端 Streamable HTTP MCP 或原生插件的客户端 | MCP、UI 设计、UX 交互、MIT | [![GitHub](https://img.shields.io/badge/GitHub-mobbin--skills-24292f?logo=github)](https://github.com/mobbin/skills) | [![Stars](https://img.shields.io/github/stars/mobbin/skills?style=social)](https://github.com/mobbin/skills/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/18) |
 | [sharpen](docs/skills/sharpen.md) | 土豆姐（`@poteto` / Lauren Tan）`pstack` 插件中的通用提示词深化技能（MIT）：把任务变“更深”而非“更大”——先追问顶尖专家视角、一手原始材料、具体工具与外部客观验收标准，再重写为可直接交给 Agent 实测与执行的提示词 | 待深化的初始提示词、支持 `SKILL.md` 与 `/sharpen` 的 Agent 环境（零外部 API 依赖） | 提示词优化、任务深化、第一性原理、MIT | [![GitHub](https://img.shields.io/badge/GitHub-pstack%2Fsharpen-24292f?logo=github)](https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen) | [![Stars](https://img.shields.io/github/stars/cursor/plugins?style=social)](https://github.com/cursor/plugins/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/32) |
 | [task-archive](docs/skills/task-archive.md) | 面向 AI 编程会话的检查点式任务归档技能与插件（MIT，纯 Python 3.8+ 零依赖）：在出方案、改方案、跑完验证等关键节点把方案、修订记录、会话索引和测试证据写进 `.agent-archive/`，随时中断重开新会话也能接手 | Python 3.8+（零第三方依赖）、支持 `SKILL.md` 的 Agent；开场自动提醒需装插件版 | 任务归档、跨会话交接、检查点、MIT | [![GitHub](https://img.shields.io/badge/GitHub-task--archive-24292f?logo=github)](https://github.com/ichenpipi/task-archive) | [![Stars](https://img.shields.io/github/stars/ichenpipi/task-archive?style=social)](https://github.com/ichenpipi/task-archive/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/33) |
+| [netease-music-studio](docs/skills/netease-music-studio.md) | 面向 AI 客户端的非官方网易云音乐 MCP 服务端（MIT，83 个核心工具）：通过统一 `/mcp` 端点管理歌单、运行结构化证据音乐推荐、查歌词、生成听歌报告与周期任务，并支持 Mac 官方客户端 / `mpv` / iPhone 卡片播放 | Python 3.10+、网易云账号 Cookie、支持 MCP 的客户端（非 `SKILL.md` 包）；按需配 `mpv` / OAuth 公网 HTTPS | MCP、网易云音乐、歌单管理、音乐推荐 | [![GitHub](https://img.shields.io/badge/GitHub-netease--music--studio-24292f?logo=github)](https://github.com/hiSlowMo/netease-music-studio) | [![Stars](https://img.shields.io/github/stars/hiSlowMo/netease-music-studio?style=social)](https://github.com/hiSlowMo/netease-music-studio/stargazers) | [![Linux.do](https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png)](https://linux.do/t/topic/3311434/47) |
 
 ## 技能简介
 
@@ -172,6 +173,11 @@ Linux.do 社区用户发布的 skills 导航。这里按“能做什么、前置
 
 - [dbx](docs/skills/dbx.md)：基于 Rust 与 Tauri 的约 25 MB 跨平台轻量数据库管理工具（`Apache-2.0` 许可），支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库及 Kafka/RocketMQ 等中间件，提供内置 MCP Server（`@dbx-app/mcp-server`）、CLI、官方 Agent Skill（`dbx`）与签名沙箱插件生态。
   > description：使用 DBX CLI 检查 DBX 托管的数据库连接、浏览库表 Schema、执行有边界限制的只读查询、生成 DBML 或 Schema 文档，并在 DBX Desktop 中打开指定数据表。适用于具备 Shell 能力的 AI Agent 操作 DBX 内已配置数据库的场景；除非用户明确批准具体写入语句，否则默认禁止一切写操作。
+
+### 影音与生活
+
+- [netease-music-studio](docs/skills/netease-music-studio.md)：基于 `Vael-KY/netease-music-mcp` 二次开发（OAuth 2.1/PKCE 参考 `Rainlxyl/netease-music-mcp-safe`）的非官方网易云音乐 MCP 服务端（`MIT` 许可），通过统一 `/mcp` 端点提供 83 个核心工具与两大可选扩展，覆盖歌单增删重排与合并、`adaptive-mmr-bandit-v4.0` 结构化证据推荐引擎、歌词检索、听歌报告、SQLite 周期任务及 Mac 官方 App / `mpv` / iPhone 卡片播放。
+  > description：把网易云账号接入支持 MCP 的 AI 客户端（83 个核心工具 + 可选「一起听」与「歌曲速写」扩展），经统一 /mcp 端点完成点歌播放、歌单治理、基于结构化证据与反馈台账的每日/个性化音乐推荐、歌词查询、月度/年度听歌报告和定时音乐任务。
 
 ### 元技能与方法论
 

@@ -1,0 +1,74 @@
+{
+  "id": "netease-music-studio",
+  "name": "netease-music-studio",
+  "author": "hiSlowMo",
+  "language": "zh-CN",
+  "repository": "https://github.com/hiSlowMo/netease-music-studio",
+  "detail_page": "docs/skills/netease-music-studio.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/hiSlowMo/netease-music-studio",
+    "https://raw.githubusercontent.com/hiSlowMo/netease-music-studio/main/README.md",
+    "https://raw.githubusercontent.com/hiSlowMo/netease-music-studio/main/NOTICE.md",
+    "https://raw.githubusercontent.com/hiSlowMo/netease-music-studio/main/LICENSE",
+    "https://linux.do/t/topic/3311434/47"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3311434",
+    "post_number": 47,
+    "topic_url": "https://linux.do/t/topic/3311434/47",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic reply and GitHub hiSlowMo/netease-music-studio README/NOTICE",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "MCP",
+    "网易云音乐",
+    "歌单管理",
+    "音乐推荐",
+    "歌词",
+    "OAuth 2.1",
+    "MIT"
+  ],
+  "one_liner": "面向 AI 客户端的非官方网易云音乐 MCP 服务端（MIT，83 个核心工具）：通过统一 /mcp 端点提供歌单增删重排与合并、面向大模型的结构化证据推荐引擎、歌词检索、听歌报告、周期自动化任务，以及本机 Mac 官方客户端 / mpv / iPhone 卡片播放。",
+  "prerequisites": [
+    "Python 3.10+ 与一个已登录的网易云音乐账号（支持终端扫码或网页 /login 获取含 MUSIC_U 与 __csrf 的完整 Cookie）",
+    "支持 Streamable HTTP 或 SSE 的 MCP 客户端（非标准 SKILL.md 包，需自托管运行 server.py 并配置 MCP 端点与静态 Bearer Token 或 OAuth 2.1）",
+    "按需播放依赖：Mac 官方客户端控制需 macOS 桌面会话；主机直出音频需安装 mpv；ChatGPT 网页版 Connector 需公网 HTTPS 域名"
+  ],
+  "skill_description": {
+    "source": "GitHub README",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "把网易云账号接入支持 MCP 的 AI 客户端（83 个核心工具 + 可选「一起听」与「歌曲速写」扩展），经统一 /mcp 端点完成点歌播放、歌单治理、基于结构化证据与反馈台账的每日/个性化音乐推荐、歌词查询、月度/年度听歌报告和定时音乐任务。"
+  },
+  "use_cases": [
+    "在对话中全权管理网易云歌单，执行创建、重排曲序、去重、跨歌单移动与合并，并预览删除或更新封面",
+    "依托结构化候选证据与曝光反馈台账运行每日推荐和个性化推歌，让模型按风格、节奏区间与历史回避约束选曲",
+    "在 Mac 官方网易云 App、主机 mpv 播放器或 iPhone 跳转卡片间按需播放点歌，并支持云服务器通过 SSH 回环桥接配对 Mac",
+    "检索同步/逐字歌词、按主题找歌词，并结合网易云近期快照与本地播放记录生成月度/年度听歌时段报告",
+    "启用本地 SQLite 定时工作流按日/周/月自动发现新歌、把红心按歌手分组并追加到指定歌单"
+  ],
+  "summary": "基于 Vael-KY/netease-music-mcp 二次开发、OAuth 2.1/PKCE 层借鉴 Rainlxyl/netease-music-mcp-safe 的开源网易云音乐 MCP 服务端（MIT 许可），通过统一 /mcp 端点（兼容 /sse）提供涵盖播放、歌单、推荐与决策证据、歌手专辑、歌词、听歌数据、社交与自动化的 83 个核心工具，并可选挂载「一起听」与「歌曲速写」扩展。推荐链路升级至 adaptive-mmr-bandit-v4.0 结构化证据引擎与 6 阶段曝光反馈台账；认证支持终端扫码（--qr-login）、网页热更新与内置 OAuth 2.1/PKCE，并支持 Mac 官方客户端默认播放 + mpv 自动兜底及 SQLite 周期任务。",
+  "workflow": [
+    "克隆 hiSlowMo/netease-music-studio 仓库并复制 .env.example 为 .env（至少设置强随机 MCP_AUTH_TOKEN）",
+    "运行 python3 server/mcp-server/server.py --qr-login 用手机网易云 App 扫码自动写入含 MUSIC_U 与 __csrf 的完整 Cookie（或手动填写 Cookie）",
+    "按需开启主机 mpv 播放（MCP_PLAYER_ENABLED）、Mac 客户端控制（MCP_PLAYER_MAC_ENABLED）、周期任务（MCP_AUTOMATION_ENABLED）或公网 OAuth 参数后启动服务并访问 /health 验活",
+    "在 Cherry Studio、Claude 等客户端配置 Streamable HTTP 端点 http://127.0.0.1:3456/mcp 与 Bearer Token，或经公网 HTTPS + OAuth 2.1 接入 ChatGPT Connector",
+    "在对话中调用点歌、歌单去重合并、基于候选证据的个性化推荐、歌词检索、听歌报告或周期任务工具"
+  ],
+  "limitations": [
+    "非官方实现且依赖网易云网页端接口，接口可能随官网调整而变化；曲目能否完整播放取决于账号登录状态、VIP 与版权限制（试听片段会标出 free_trial）",
+    "仓库仅包含 MCP Server 与测试，不提供标准 SKILL.md 技能包，因此不经 skills-manager 安装",
+    ".env 中保存网易云账号 Cookie 与签名密钥，严禁提交进版本库；非回环地址监听时必须开启 Bearer Token 或 OAuth 2.1（推荐配合 HTTPS 反向代理）",
+    "Mac 官方 App 播放链路不支持从客户端回读当前音量、随机/循环模式或修改 App 队列；iPhone 端仅生成播放卡片或链接，不会远程强制开播",
+    "开启「一起听」需要额外 Node.js 运行环境，「歌曲速写」需要额外安装 numpy 与 miniaudio 依赖"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3311434 第 47 楼（L0ne1y4Ever 分享二开网易云 MCP），仓库为 hiSlowMo/netease-music-studio，采用 MIT License。",
+    "第三方归属已在 NOTICE.md 明确记录：基础项目为 Vael-KY/netease-music-mcp，OAuth 2.1/PKCE 设计源自 Rainlxyl/netease-music-mcp-safe，更早源头为 Cheiineeey/netease-music-mcp。",
+    "与 wps-mcp、dbx 的定位差异：三者都是 MCP 能力服务端，wps-mcp 接管本地 WPS 办公套件、dbx 聚焦多数据库与中间件，本条目专攻个人网易云音乐生态管理、结构化推荐与多端播放。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

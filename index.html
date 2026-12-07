@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">44</strong>
+          <strong id="skill-count">45</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">44</strong>
+          <strong id="source-count">45</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -761,6 +761,7 @@
           <button class="chip" type="button" data-filter="UI 设计" aria-pressed="false">UI 设计</button>
           <button class="chip" type="button" data-filter="提示词优化" aria-pressed="false">提示词优化</button>
           <button class="chip" type="button" data-filter="任务归档" aria-pressed="false">任务归档</button>
+          <button class="chip" type="button" data-filter="网易云音乐" aria-pressed="false">网易云音乐</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1392,6 +1393,20 @@
         stars: "https://github.com/ichenpipi/task-archive/stargazers",
         source: "https://linux.do/t/topic/3311434/33",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "netease-music-studio",
+        author: "hiSlowMo",
+        oneLiner: "面向 AI 客户端的非官方网易云音乐 MCP 服务端（MIT，83 个核心工具）：通过统一 /mcp 端点提供歌单增删重排与合并、面向大模型的结构化证据推荐引擎、歌词检索、听歌报告、周期自动化任务，以及本机 Mac 官方客户端 / mpv / iPhone 卡片播放。",
+        tags: ["MCP", "网易云音乐", "歌单管理", "音乐推荐", "歌词", "OAuth 2.1", "MIT"],
+        prerequisites: ["Python 3.10+ 与已登录网易云账号（扫码或手动获取完整 Cookie）", "支持 Streamable HTTP/SSE 的 MCP 客户端（非 SKILL.md 包，需自托管 server.py）", "按需配置 mpv、Mac 客户端桌面环境或公网 HTTPS + OAuth"],
+        useCases: ["对话内管理网易云歌单，执行创建、重排、去重、移动与合并", "基于结构化候选证据与曝光反馈台账做可控的个性推歌", "在 Mac 官方 App、主机 mpv 或 iPhone 卡片间点歌与跨端控制", "检索逐字/主题歌词，结合听歌日志生成月报与年报"],
+        limitations: ["非官方网页端接口封装，受账号权限、VIP 与版权限制", "不含标准 SKILL.md，不经 skills-manager 安装，须妥善保护 .env Cookie", "Mac 客户端链路不支持回读音量/循环模式或改队列，iPhone 仅生成卡片或链接"],
+        detail: "docs/skills/netease-music-studio.md",
+        repository: "https://github.com/hiSlowMo/netease-music-studio",
+        stars: "https://github.com/hiSlowMo/netease-music-studio/stargazers",
+        source: "https://linux.do/t/topic/3311434/47",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1420,6 +1435,7 @@
       "karpathy-llm-wiki": "2026-06-09",
       "market-insight-claude-skill": "2026-12-07",
       "mobbin-skills": "2026-12-08",
+      "netease-music-studio": "2026-12-08",
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
@@ -1466,6 +1482,7 @@
       "yuzhworkhard-wq/image-to-code": 353,
       "Astro-Han/karpathy-llm-wiki": 2883,
       "liangdabiao/market-insight-claude-skill": 172,
+      "hiSlowMo/netease-music-studio": 2,
       "jackwener/OpenCLI": 31980,
       "ZzzLc0405/photo-abstract-editorial": 6198,
       "cursor/plugins": 22247,
