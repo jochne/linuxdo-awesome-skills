@@ -1,0 +1,69 @@
+{
+  "id": "market-insight-claude-skill",
+  "name": "market-insight-claude-skill",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/market-insight-claude-skill",
+  "detail_page": "docs/skills/market-insight-claude-skill.md",
+  "verified_at": "2026-12-07",
+  "verification_sources": [
+    "https://github.com/liangdabiao/market-insight-claude-skill",
+    "https://raw.githubusercontent.com/liangdabiao/market-insight-claude-skill/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/market-insight-claude-skill/main/.claude/skills/insight/SKILL.md",
+    "https://linux.do/t/topic/1535852"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "1535852",
+    "topic_url": "https://linux.do/t/topic/1535852",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/.claude/skills/insight/SKILL.md",
+    "captured_at": "2026-12-07"
+  },
+  "tags": [
+    "用户洞察",
+    "产品机会",
+    "创业落地",
+    "市场分析",
+    "营销策划",
+    "一人公司",
+    "提示词框架"
+  ],
+  "one_liner": "基于四段式框架（用户画像→痛痒爽情绪动因→P0/P1/P2 产品机会→《小而美》6 步 90 天创业落地）的用户需求洞察与产品机会分析技能，无需外部 API，适配新产品立项、营销文案与一人公司冷启动。",
+  "prerequisites": [
+    "待分析的产品想法、服务定位或切入品类简述",
+    "支持 SKILL.md 的编码 Agent 环境（纯提示词与参考模板技能，无需额外脚本依赖或外部 API 密钥）",
+    "阶段四创业路线图主要面向一人公司、自由职业者与 ≤5 人微型团队"
+  ],
+  "skill_description": {
+    "source": ".claude/skills/insight/SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "用户需求洞察与产品机会分析技能。适用于新产品开发、营销策划、品类切入前的市场分析。当你需要快速理解目标用户、挖掘情绪动机、将洞察转化为可落地的产品机会时使用此技能。"
+  },
+  "use_cases": [
+    "新产品立项或切入新品类前快速识别 4 类潜在用户并锁定高复购/强粘性核心人群",
+    "从痛点、痒点与爽点三个维度提炼有画面感的用户洞察，直接转化为营销文案表达",
+    "将情绪洞察按 P0/P1/P2 优先级拆解为产品机会清单与立刻可执行的 MVP 动作",
+    "一人公司或微型团队借助阶段四《小而美》6 步法输出 90 天冷启动、定价与原生营销手册"
+  ],
+  "summary": "面向创业者、产品经理与一人公司的需求洞察和产品机会分析技能（v1.1，README 声明可自由使用和修改，无独立 LICENSE 文件）。仓库内标准技能位于 .claude/skills/insight/SKILL.md（命令 /insight），通过「用户画像识别 → 痛痒爽情绪动因 → P0/P1/P2 产品机会 → 可选《小而美》6 步创业落地」四段式提示词框架与示例模板，在无需外部商业 API 的前提下输出执行摘要、完整报告、演示文稿大纲或创业落地手册。",
+  "workflow": [
+    "安装并在对话中调用 /insight 或自然语言说明待分析的产品、服务定位与切入场景",
+    "阶段一拆解 4 类潜在用户画像，按复购频次、抗周期性与成瘾性判断核心目标群体并由人选定深入对象",
+    "阶段二围绕痛点、痒点、爽点挖掘情绪动因与生理/心理细节，产出可直接复用的文案表达",
+    "阶段三将情绪动因映射为按 P0/P1/P2 排序的产品机会与 3 个近期可落地 MVP 动作",
+    "如属一人公司或微型团队，可启用阶段四生成包含社区定位、极简 MVP、前 100 客户冷启动与盈利护城河的 90 天行动手册"
+  ],
+  "limitations": [
+    "属于纯提示词与方法论模板技能，不联网抓数也不调用真实市场或交易 API，产出属于可验证假设而非市场定论",
+    "阶段四基于《小而美》精益创业思路设计，不适用于追求重资产投入或依靠外部融资快速扩张的项目",
+    "README 声明为可自由使用和修改的用户技能，但仓库根目录未提供独立 LICENSE 文件，商用或二次分发前请自行确认边界"
+  ],
+  "notes": [
+    "作者 liangdabiao（理论来源引用微信文章与 Sahil Lavingia 著作《小而美》），仓库内技能目录名称为 insight（触发命令 /insight）。",
+    "与 deep-research 的区别：deep-research 侧重联网检索与本地资料汇总生成多语言研究报告；本技能无需外部搜索或接口，专注结构化拆解用户画像、情绪动机与产品机会。",
+    "与 amazon-sorftime-research-MCP-skill、amazon-skills 的区别：前两者专攻亚马逊跨境选品与广告商业数据；本技能面向通用产品开发、独立开发与创业冷启动定位。",
+    "帖子原文只用于提炼，不收录、不本地存档；来源 Linux.do 话题 1535852 当前可公开访问。"
+  ]
+}

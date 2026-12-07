@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–32 条）
+## 条目维护记录（第 1–33 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -139,3 +139,9 @@
 - 定位要点：亚马逊卖家 `zach22-1999` 开源的 7 件套公开自包含 Agent Skills（`zach-product-research`、`zach-feature-demand-validator`、`zach-listing-health-checker`、`zach-search-term-analyzer`、`zach-search-term-report-analyzer`、`zach-sif-cvr-threshold-analyzer`、`zach-seller-skill-creator`），采用“确定性脚本计算 + AI 语义判断”分层设计，覆盖选品交叉分析、微创新三维验证、Listing 消费者视角巡检、ABA/广告搜索词分析、CVR 阈值回测与“6 问硬门禁”Skill 创建器。
 - 许可与边界：根目录配有独立 MIT `LICENSE` 文件；公开版已剥离领星 MCP、固定出口网关和私有品牌数据，不同子技能各自依赖 Sorftime MCP、导出的 ABA/Ads 报表、领星 ASIN 360 + 自有 Sif 数据或亚马逊访问网络。
 - 本机安装：按用户明确要求（“不安装本机”），未通过 `skills-manager-cli` 导入或投放本机。
+
+### 33. `market-insight-claude-skill`
+- 来源：Linux.do 话题 `1535852` 和 GitHub 项目 `liangdabiao/market-insight-claude-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `.claude/skills/insight/SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：基于四段式框架（4 类用户画像 + 复购/粘性筛选 → 痛点/痒点/爽点具象文案洞察 → P0/P1/P2 产品机会 → 可选《小而美》6 步 90 天创业行动手册）的用户需求洞察与创业定位技能（命令 `/insight`），零外部 API 依赖。区别于联网抓取报告技能 `deep-research` 与亚马逊数据技能 `amazon-sorftime-research-MCP-skill` / `amazon-skills`。
+- 许可与边界：README 声明为可自由使用和修改的用户技能，但根目录无独立 `LICENSE` 文件；输出属于可验证假设而非市场定论，阶段四不适合融资扩张型或重资产行业。
+- 本机安装：仓内标准技能 `insight` 已于 2026-12-07 通过 `skills-manager-cli` 导入并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

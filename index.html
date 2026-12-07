@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">32</strong>
+          <strong id="skill-count">33</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">32</strong>
+          <strong id="source-count">33</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -751,6 +751,7 @@
           <button class="chip" type="button" data-filter="跨境电商" aria-pressed="false">跨境电商</button>
           <button class="chip" type="button" data-filter="亚马逊选品" aria-pressed="false">亚马逊选品</button>
           <button class="chip" type="button" data-filter="Sif MCP" aria-pressed="false">Sif MCP</button>
+          <button class="chip" type="button" data-filter="用户洞察" aria-pressed="false">用户洞察</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1214,6 +1215,20 @@
         stars: "https://github.com/zach22-1999/amazon-skills/stargazers",
         source: "https://linux.do/t/topic/1784531",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "market-insight-claude-skill",
+        author: "liangdabiao",
+        oneLiner: "基于四段式框架（用户画像→痛痒爽情绪动因→P0/P1/P2 产品机会→《小而美》6 步 90 天创业落地）的用户需求洞察与产品机会分析技能，无需外部 API，适配新产品立项、营销文案与一人公司冷启动。",
+        tags: ["用户洞察", "产品机会", "创业落地", "市场分析", "营销策划", "一人公司", "提示词框架"],
+        prerequisites: ["产品想法、服务定位或切入品类简述", "支持 SKILL.md 的编码 Agent 环境（纯提示词框架，无需外部 API）", "阶段四路线图主要面向一人公司与微型团队"],
+        useCases: ["识别 4 类潜在用户并锁定高复购核心群体", "从痛点/痒点/爽点提炼有画面感的营销文案洞察", "拆解 P0/P1/P2 产品机会与立刻可落地的 MVP 清单", "一人公司输出 90 天冷启动与《小而美》行动手册"],
+        limitations: ["纯提示词与方法论模板技能，不联网抓数也不调用真实市场 API", "阶段四不适用于重资产或依赖融资快速扩张的项目", "README 声明可自由使用修改，但根目录无独立 LICENSE 文件"],
+        detail: "docs/skills/market-insight-claude-skill.md",
+        repository: "https://github.com/liangdabiao/market-insight-claude-skill",
+        stars: "https://github.com/liangdabiao/market-insight-claude-skill/stargazers",
+        source: "https://linux.do/t/topic/1535852",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1237,6 +1252,7 @@
       "guizang-ppt-skill": "2026-06-08",
       "image-to-code-skill": "2026-06-08",
       "karpathy-llm-wiki": "2026-06-09",
+      "market-insight-claude-skill": "2026-12-07",
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
       "ppt-master": "2026-06-08",
@@ -1272,6 +1288,7 @@
       "op7418/guizang-ppt-skill": 31008,
       "yuzhworkhard-wq/image-to-code": 353,
       "Astro-Han/karpathy-llm-wiki": 2883,
+      "liangdabiao/market-insight-claude-skill": 172,
       "jackwener/OpenCLI": 31980,
       "ZzzLc0405/photo-abstract-editorial": 6198,
       "hugohe3/ppt-master": 82992,
