@@ -1,0 +1,68 @@
+{
+  "id": "tool-sidehustle",
+  "name": "tool-sidehustle",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/tool-sidehustle",
+  "detail_page": "docs/skills/tool-sidehustle.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/liangdabiao/tool-sidehustle",
+    "https://raw.githubusercontent.com/liangdabiao/tool-sidehustle/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/tool-sidehustle/main/SKILL.md",
+    "https://linux.do/t/topic/3279503"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3279503",
+    "topic_url": "https://linux.do/t/topic/3279503",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub liangdabiao/tool-sidehustle README/SKILL.md",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "副业选品",
+    "长尾词挖掘",
+    "SEO",
+    "百度搜索",
+    "工具站",
+    "Python"
+  ],
+  "one_liner": "程序员副业 SOP（百度工具站版）：围绕「挖掘→清洗→筛选→验证→开发→引流→变现」8 个阶段，通过百度下拉免登录 BFS 挖词、词表聚类与 SERP 竞争四条硬规则从搜索长尾词发现工具类小站机会。",
+  "prerequisites": [
+    "Python 3 环境（mine_sugrec.py 与 serp_domains.py 仅用标准库；clean_words.py 依赖 pip install jieba 分词）",
+    "支持 SKILL.md 的编程 Agent 环境",
+    "按阶段需要：浏览器自动化工具 bsk（5118 网页/爱站权重/SERP 目检/知乎发文）、可选 5118 API Key 或百度竞价/资源平台账号"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "程序员副业 SOP：从搜索长尾词挖掘需求，做一款能变现的在线小工具网站（工具站选品→开发→SEO 引流→变现）。当用户提到「程序员副业」「做个小工具赚钱」「工具站」「长尾词挖掘 / 关键词挖掘 / 挖词」「SEO 选品」「小工具变现」，或想按「挖掘→清洗→筛选→验证→开发→引流」流程寻找副业项目、执行其中任一阶段时使用。含已验证的浏览器自动化操作指令与所需账号清单。"
+  },
+  "use_cases": [
+    "借助免登录百度下拉词 BFS（mine_sugrec.py）和“在线+/器/操作词”三类词根滚雪球挖掘海量工具类长尾需求",
+    "使用 clean_words.py 自动剔除疑问延伸词、保留核心对象词白名单并将同义词表聚类为最短代表词，降低后续查词成本",
+    "套用竞价广告数、收录量、首页最小权重与热词上限四条硬规则，配合全下载站错位识别筛选普通人可进场的小站机会",
+    "经 12 个商业评估问题与闲鱼/竞品底价摸底拍板方向，再指导上线极简工具页、标题轮换与长尾单页 SEO 引流"
+  ],
+  "summary": "由 liangdabiao 将实战副业方法论（整理自公众号「君言戏语」《程序员稳定的副业：如何做个小工具》）沉淀为可执行 Agent Skill 的百度工具站版本。按阶段 0 赛道发现到阶段 7 变现拆成 8 份按需读取参考手册，明确“先从数据找需求、不靠经验拍脑袋”原则；免登录脚本覆盖百度下拉递归扩展、百度 SERP 真实域名提取与中文分词聚类清洗，其余 5118 挖词、爱站查权重与知乎矩阵发帖通过 bsk 浏览器自动化手册推进，并结合 2026 年“百度快照已下线”等实测修正更新了操作路径。",
+  "workflow": [
+    "阶段 0–1 赛道发现与挖掘：运行 mine_sugrec.py 从“在线+对象”“器+下载”“操作动词”及生态种子词出发执行至少两轮关联查询滚雪球",
+    "阶段 2 需求清洗：运行 clean_words.py（依赖 jieba）过滤疑问词并按对象词白名单聚类，每类保留最短代表词输出到 sidehustle-work/",
+    "阶段 3 竞争筛选：运行 serp_domains.py 与浏览器目检，按“竞价广告≥5、收录≥1000 万、首页最小权重>3、搜索量过热”四条硬规则剔除红海，标记纯下载站错位机会",
+    "阶段 4–5 验证与上线：与用户逐项核对 12 个商业评估维度并摸底闲鱼/小程序竞品定价后，按“只做最核心极简功能”军规迅速开发上线",
+    "阶段 6–7 引流与变现：执行首页标题轮换、一功能一长尾单页与无知乎结果的关键词矩阵文章引流，再接入会员付费与广告位"
+  ],
+  "limitations": [
+    "方法论整理自付费文章《程序员稳定的副业：如何做个小工具》，原仓库声明“仅供购买者本人学习使用，请勿用于商业分发”，且根目录未附独立 LICENSE 文件",
+    "clean_words.py 强依赖第三方分词库 jieba（未安装会直接退出）；5118 翻页导出、爱站深度数据、百度竞价关键词规划师与知乎发文等阶段需用户按需提供账号并接入 bsk 浏览器工具",
+    "原文档中的“投诉百度快照更新标题”流程已因百度快照下线而作废；各搜索引擎与第三方平台页面改动会影响采集脚本稳定性，需遵守频控与条款且不构成收益保证"
+  ],
+  "notes": [
+    "与姊妹技能 xhs-tool-sidehustle（第 55 条）同源出于 Linux.do 话题 3279503（2026-12-01）：本条面向百度搜索工具站与 SEO 流量，小红书版面向种草型/工具类内容与笔记矩阵。",
+    "所有阶段表格与产物默认沉淀于工作区 sidehustle-work/ 下；执行到需要账号的步骤才停下向用户索要，免登录部分默认直接跑通。",
+    "与 market-insight-claude-skill、douyin-business-validator 的区别：后两者聚焦泛产品洞察与抖音创意评分验证；tool-sidehustle 围绕百度中文搜索长尾词建站、SEO 标题轮换与外链变现构建全流程。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

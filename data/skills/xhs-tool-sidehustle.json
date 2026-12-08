@@ -1,0 +1,68 @@
+{
+  "id": "xhs-tool-sidehustle",
+  "name": "xhs-tool-sidehustle",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/xhs-tool-sidehustle",
+  "detail_page": "docs/skills/xhs-tool-sidehustle.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/liangdabiao/xhs-tool-sidehustle",
+    "https://raw.githubusercontent.com/liangdabiao/xhs-tool-sidehustle/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/xhs-tool-sidehustle/main/SKILL.md",
+    "https://linux.do/t/topic/3279503"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3279503",
+    "topic_url": "https://linux.do/t/topic/3279503",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub liangdabiao/xhs-tool-sidehustle README/SKILL.md",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "副业选品",
+    "小红书",
+    "长尾词挖掘",
+    "笔记矩阵",
+    "内容变现",
+    "Python"
+  ],
+  "one_liner": "程序员副业 SOP（小红书种草与工具引流版）：从 5118 小红书词库、搜索联想词与筛选词标签挖掘「怎么解决/求推荐」类需求，经清洗筛选后规划内容矩阵或工具站引流并合规变现。",
+  "prerequisites": [
+    "Python 3 环境（clean_words.py 依赖 pip install jieba；采集脚本通过 subprocess 调用 bsk CLI）",
+    "已启动并配置好的 bsk 浏览器自动化工具（用于 5118 /ci/xhs 查词、小红书搜索联想采集与笔记目检）",
+    "已登录状态的 5118 账号与小红书网页账号（均支持按需到相应步骤后再由用户登录提供）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "程序员副业小红书版 SOP：从平台生态数据发现暗藏的工具类需求（AI 工具为主力），选品并做笔记矩阵或工具站引流变现。当用户提到「小红书副业」「小红书选品」「小红书挖词」「笔记矩阵」「账号矩阵」「种草号」「小红书机会词」「AI 工具赛道」「效率工具」，或想按「发现→挖掘→清洗→筛选→验证→做内容→转化→变现」流程在小红书找副业项目、执行其中任一阶段时使用。含已实测的浏览器自动化操作指令与所需账号清单。"
+  },
+  "use_cases": [
+    "利用 5118 小红书隐藏路径 /ci/xhs 与小红书搜索框下拉联想双路挖掘「求推荐」「怎么搞」的种草与工具机会词",
+    "结合笔记供给量、头部点赞强度与评论区「求工具/求教程」呼声，筛选低供给高痛点的 AI 工具或效率工具赛道",
+    "依据 12 维度赛道验证表选择做“小红书账号矩阵”还是“内容引流至在线小工具”，并套用标题埋词与封面模板批量生产",
+    "遵循平台防封与防限流红线设计评论区引导搜索、私信与群聊转化链路，对接店铺、付费工具或蒲公英变现"
+  ],
+  "summary": "liangdabiao 针对小红书搜索生态打造的程序员副业选品与内容变现 SOP（与百度版 tool-sidehustle 为同贴发布的姊妹技能，方法论同样改编自《程序员稳定的副业：如何做个小工具》）。区别于百度搜索“直给工具词”与允许外链的思路，本技能瞄准小红书用户的「怎么做/求推荐/求教程」口语化种草意图，以 mine_5118_xhs.py 与 xhs_suggest.py 通过真实登录浏览器采集 5118 词库与小红书联想词（保留了 2026-11-24 真机验证路径，如同一关键词 token 在全网/抖音/小红书三端通用的发现），再经 clean_words.py 清洗筛选出机会词，把合规红线直接写进流程（禁外链硬广、禁留微信号、禁自动刷互动、抓取间隔不少于 3 秒）。",
+  "workflow": [
+    "阶段 0–1 生态发现与三路采集：从平台热门 AI/效率需求出发，启动 bsk 并运行 mine_5118_xhs.py（/ci/xhs）与 xhs_suggest.py 采集长尾词与下拉联想",
+    "阶段 2 需求清洗：运行 clean_words.py（与百度版共用，需 jieba）过滤无效词并对同义工具/教程意图合并为代表词",
+    "阶段 3 筛选机会词：在小红书搜索页目检笔记供给总量、头部爆文点赞强度与评论区「求工具」密集度，生成透视表输出至 sidehustle-work-xhs/",
+    "阶段 4–5 验证与做内容：从 12 维度评估赛道并决定单走账号矩阵或往工具站引流，随后基于真实实测套用标题埋词、封面与互动引导模板写稿",
+    "阶段 6–7 合规转化与变现：只走评论区引导搜索词、私信回复与群聊承接（严禁外链与微信号），接入小红书店铺、私信售工具或蒲公英接广"
+  ],
+  "limitations": [
+    "方法论整理自付费文章《程序员稳定的副业：如何做个小工具》，原仓库声明“仅供购买者学习使用，勿商业分发”，根目录无独立 LICENSE 文件",
+    "两款数据采集脚本直接调用 bsk CLI 驱动浏览器且要求 5118 与小红书网页版已登录（clean_words.py 另需 jieba），本机未配 bsk daemon 时需改用等价浏览器控制手动/半自动过渡",
+    "硬性遵守平台防封约束：禁止自动点赞/关注/评论、抓取频率间隔至少 3 秒且不碰 API 签名与绕墙操作，平台页面改版时需同步调整采集选择器；工具仅提供方法论与辅助，不构成收益保证"
+  ],
+  "notes": [
+    "与姊妹技能 tool-sidehustle（第 54 条）同源出于 Linux.do 话题 3279503（2026-12-01）：百度版专注搜索直给型在线工具站与 SEO，小红书版专注种草意图、笔记矩阵与合规私信/店铺转化。",
+    "所有产物默认写入工作区 sidehustle-work-xhs/，保留实测笔记与机会词 CSV。",
+    "与 douyin-business-validator（第 53 条）的区别：抖音版通过 douyin-open-cli 做商业点子可行性打分（0–100）与内容钩子拆解，本条目围绕小红书 5118 挖词与联想词选定长期可做矩阵的效率工具赛道。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">53</strong>
+          <strong id="skill-count">55</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">53</strong>
+          <strong id="source-count">55</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -768,6 +768,8 @@
           <button class="chip" type="button" data-filter="前端审美" aria-pressed="false">前端审美</button>
           <button class="chip" type="button" data-filter="Chrome DevTools" aria-pressed="false">Chrome DevTools</button>
           <button class="chip" type="button" data-filter="抖音调研" aria-pressed="false">抖音调研</button>
+          <button class="chip" type="button" data-filter="副业选品" aria-pressed="false">副业选品</button>
+          <button class="chip" type="button" data-filter="小红书" aria-pressed="false">小红书</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1525,6 +1527,34 @@
         stars: "https://github.com/liangdabiao/douyin-business-validator/stargazers",
         source: "https://linux.do/t/topic/3301288",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "tool-sidehustle",
+        author: "liangdabiao",
+        oneLiner: "程序员副业 SOP（百度工具站版）：围绕「挖掘→清洗→筛选→验证→开发→引流→变现」8 个阶段，通过百度下拉免登录 BFS 挖词、词表聚类与 SERP 竞争四条硬规则从搜索长尾词发现工具类小站机会。",
+        tags: ["副业选品", "长尾词挖掘", "SEO", "百度搜索", "工具站", "Python"],
+        prerequisites: ["Python 3（clean_words.py 需 jieba 分词；下拉挖词与域名脚本仅标准库）", "支持 SKILL.md 的编程 Agent 环境", "网页目检/5118/爱站/知乎步骤按需使用 bsk 浏览器与对应账号"],
+        useCases: ["借助免登录百度下拉词 BFS 滚雪球挖掘海量工具类长尾需求", "清洗疑问词、按对象词白名单聚类合并为最短代表词降低查词成本", "按竞价广告/收录/权重 4 条规则与全下载站错位发现可进场小站", "跑通 12 问验证后极简开发上线，并执行标题轮换、长尾单页与知乎引流"],
+        limitations: ["方法论整理自付费文章，原仓库声明仅供学习勿商业分发且无独立 LICENSE", "clean_words.py 依赖 jieba；深度网页检查与发帖依赖 bsk 与按需账号", "原方案中百度快照已下线作废，效果受搜索改版与执行合规影响"],
+        detail: "docs/skills/tool-sidehustle.md",
+        repository: "https://github.com/liangdabiao/tool-sidehustle",
+        stars: "https://github.com/liangdabiao/tool-sidehustle/stargazers",
+        source: "https://linux.do/t/topic/3279503",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "xhs-tool-sidehustle",
+        author: "liangdabiao",
+        oneLiner: "程序员副业 SOP（小红书种草与工具引流版）：从 5118 小红书词库、搜索联想词与筛选词标签挖掘「怎么解决/求推荐」类需求，经清洗筛选后规划内容矩阵或工具站引流并合规变现。",
+        tags: ["副业选品", "小红书", "长尾词挖掘", "笔记矩阵", "内容变现", "Python"],
+        prerequisites: ["Python 3（clean_words.py 需 jieba）", "已配置运行中的 bsk 浏览器自动化工具", "按需已登录的 5118 账号与小红书网页账号"],
+        useCases: ["经 5118 小红书专库与搜索联想双路挖掘求推荐/怎么搞工具需求", "按笔记供给量、头部点赞与评论区求工具呼声筛选空白赛道", "12 维赛道评估后按标题埋词与封面模板产出内容矩阵或引流", "遵守禁外链/限频红线，经评论引导、私信与店铺合规变现"],
+        limitations: ["整理自付费文章，声明仅供学习勿商业分发且无独立 LICENSE", "采集脚本依赖 bsk CLI 与 5118/小红书页面结构稳定", "严禁刷互动、留微信与外链硬广；不构成流量或收益保证"],
+        detail: "docs/skills/xhs-tool-sidehustle.md",
+        repository: "https://github.com/liangdabiao/xhs-tool-sidehustle",
+        stars: "https://github.com/liangdabiao/xhs-tool-sidehustle/stargazers",
+        source: "https://linux.do/t/topic/3279503",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1576,12 +1606,14 @@
       "task-archive": "2026-12-08",
       "thesis-defense-pptx-skill": "2026-06-08",
       "tikhub_api_skill": "2026-12-07",
+      "tool-sidehustle": "2026-12-08",
       "tvc-ad": "2026-12-07",
       "variant-clone-factory": "2026-07-24",
       "video-skills-toolkit": "2026-08-19",
       "wechat-article-reader": "2026-06-09",
       "wps-mcp": "2026-12-07",
-      "write-notes-like-deepseek": "2026-12-07"
+      "write-notes-like-deepseek": "2026-12-07",
+      "xhs-tool-sidehustle": "2026-12-08"
     };
 
     const starSnapshots = {
@@ -1631,12 +1663,14 @@
       "ichenpipi/task-archive": 3,
       "zouchenzhen/thesis-defense-pptx-skill": 287,
       "liangdabiao/tikhub_api_skill": 149,
+      "liangdabiao/tool-sidehustle": 24,
       "liangdabiao/tvc-ad": 8,
       "lulistart/variant-clone-factory": 39,
       "liangdabiao/video-skills-toolkit": 216,
       "jeffchan813/wechat-article-reader": 4,
       "ELDment/wps-mcp": 215,
-      "czm15053/write-notes-like-deepseek": 883
+      "czm15053/write-notes-like-deepseek": 883,
+      "liangdabiao/xhs-tool-sidehustle": 39
     };
 
     const grid = document.querySelector("#skills");
