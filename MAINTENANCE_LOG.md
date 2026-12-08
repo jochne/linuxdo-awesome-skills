@@ -270,10 +270,10 @@
 - 来源：Linux.do 话题 `3279503` 和 GitHub 仓库 `liangdabiao/tool-sidehustle`（同贴包含姊妹版 `xhs-tool-sidehustle`），内容基于原帖与仓库 `README.md`、`SKILL.md` 及 `scripts/*.py` 综合提炼，不保存帖子原文。
 - 定位要点：面向程序员副业在线工具站的百度长尾词选品与 SEO 引流 SOP（0–7 共八阶段），内置免登录百度下拉 BFS 脚本（`mine_sugrec.py`）、SERP 域名提取（`serp_domains.py`）和对象词白名单聚类清洗（`clean_words.py`），并以 4 条硬规则与下载站错位发现筛选小站机会。区别于小红书种草版 `xhs-tool-sidehustle` 与抖音创意评分器 `douyin-business-validator`。
 - 许可与边界：整理自付费文章《程序员稳定的副业：如何做个小工具》，原仓库声明仅供购买者本人学习使用、勿商业分发，根目录无独立 `LICENSE`；`clean_words.py` 依赖 `jieba`，5118/爱站/知乎环节依赖 `bsk` 浏览器工具与按需账号；原流程中的百度快照流程已因下线作废。
-- 本机安装：`tool-sidehustle` 已于 2026-12-08 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+- 本机安装：暂挂（`skills-manager-cli` 内置代理经 ClashFX `127.0.0.1:7890` 连接 `github.com:443` 持续报 `SSL_ERROR_SYSCALL`，待代理切节点或改为 Surge `6152` 后补装并五端投放）。
 
 ### 55. `xhs-tool-sidehustle`
 - 来源：Linux.do 话题 `3279503` 和 GitHub 仓库 `liangdabiao/xhs-tool-sidehustle`（`tool-sidehustle` 小红书姊妹版），内容基于原帖与仓库 `README.md`、`SKILL.md` 及 `scripts/*.py` 综合提炼，不保存帖子原文。
 - 定位要点：面向小红书「怎么解决/求推荐/求教程」种草型意图的副业选品与矩阵引流 SOP，融合 5118 小红书专库（`/ci/xhs`）、小红书搜索联想双路采集、供给量×头部点赞×「求工具」呼声筛选、标题埋词/封面模板及严禁外链的评论区/私信/群聊转化链路。区别于百度 SEO 版 `tool-sidehustle` 与抖音商业验证器 `douyin-business-validator`。
 - 许可与边界：同源整理自上述付费文章，声明仅供购买者学习使用、勿商业分发，根目录无独立 `LICENSE`；采集脚本绑定 `bsk` CLI 且需 5118/小红书已登录态，清洗脚本依赖 `jieba`，并硬性要求禁止自动互动刷量、禁留微信号与抓取间隔 ≥3s。
-- 本机安装：`xhs-tool-sidehustle` 已于 2026-12-08 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+- 本机安装：暂挂（同第 54 条，待本机 `skills-manager` 代理恢复后通过 `skills-manager-cli` 补装并五端投放）。
