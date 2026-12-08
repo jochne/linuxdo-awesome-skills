@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">52</strong>
+          <strong id="skill-count">53</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">52</strong>
+          <strong id="source-count">53</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -767,6 +767,7 @@
           <button class="chip" type="button" data-filter="代码图谱" aria-pressed="false">代码图谱</button>
           <button class="chip" type="button" data-filter="前端审美" aria-pressed="false">前端审美</button>
           <button class="chip" type="button" data-filter="Chrome DevTools" aria-pressed="false">Chrome DevTools</button>
+          <button class="chip" type="button" data-filter="抖音调研" aria-pressed="false">抖音调研</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1510,6 +1511,20 @@
         stars: "https://github.com/ChromeDevTools/chrome-devtools-mcp/stargazers",
         source: "https://linux.do/t/topic/3311434/139",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "douyin-business-validator",
+        author: "liangdabiao",
+        oneLiner: "基于抖音开放 CLI（douyin-open-cli，扫码登录、无需 API Key）的商业创意验证技能：搜相关视频、补全四项互动与口播文稿、拉取高赞评论并抽查供给侧同行，输出 0–100 五维评分、内容打法与自包含 HTML 报告。",
+        tags: ["抖音调研", "商业验证", "市场分析", "竞品分析", "douyin-open-cli", "HTML 报告"],
+        prerequisites: ["安装并扫码登录抖音开放 CLI（douyin-open-cli，无需 API Key）", "Python 3（随附采集脚本仅依赖标准库）", "支持 SKILL.md 与本地命令执行的 Agent 及待验证商业创意"],
+        useCases: ["2–3 分钟快速摸底某个创意在抖音的需求热度与真实痛点", "8–15 分钟完整调研 20 条头部视频、50 条评论/视频与同行账号", "拆解头部视频钩子原话与藏/赞/转结构制定抖音内容打法", "与小红书等平台同题调研结果对照做跨平台互相印证"],
+        limitations: ["强依赖 douyin-open-cli 扫码授权（默认全权限且内置设备 SDK 上报）", "抖音接口无播放量、完播率与评论 IP 属地，评分为方向判断非容量测算", "口播文稿命中率约四成；仓库根目录暂无独立 LICENSE 文件"],
+        detail: "docs/skills/douyin-business-validator.md",
+        repository: "https://github.com/liangdabiao/douyin-business-validator",
+        stars: "https://github.com/liangdabiao/douyin-business-validator/stargazers",
+        source: "https://linux.do/t/topic/3301288",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1528,6 +1543,7 @@
       "codebase-memory-mcp": "2026-12-08",
       "dbx": "2026-12-07",
       "deep-research": "2026-06-12",
+      "douyin-business-validator": "2026-12-08",
       "exa-research-mcp-skill": "2026-12-07",
       "gathered-scenes-zine-skill": "2026-08-17",
       "gc-minimal-zine-poster-v0-3": "2026-08-17",
@@ -1583,6 +1599,7 @@
       "DeusData/codebase-memory-mcp": 49748,
       "t8y2/dbx": 32616,
       "hoolulu/deep-research": 623,
+      "liangdabiao/douyin-business-validator": 40,
       "liangdabiao/exa-research-mcp-skill": 121,
       "Zeejay0/gathered-scenes-zine-skill": 5738,
       "LiamGvchi/gc-minimal-zine-poster": 7591,

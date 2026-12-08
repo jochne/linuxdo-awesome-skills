@@ -1,0 +1,70 @@
+{
+  "id": "douyin-business-validator",
+  "name": "douyin-business-validator",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/douyin-business-validator",
+  "detail_page": "docs/skills/douyin-business-validator.md",
+  "verified_at": "2026-12-08",
+  "verification_sources": [
+    "https://github.com/liangdabiao/douyin-business-validator",
+    "https://raw.githubusercontent.com/liangdabiao/douyin-business-validator/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/douyin-business-validator/main/SKILL.md",
+    "https://raw.githubusercontent.com/liangdabiao/douyin-business-validator/main/references/data-access.md",
+    "https://linux.do/t/topic/3301288"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3301288",
+    "topic_url": "https://linux.do/t/topic/3301288",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub liangdabiao/douyin-business-validator README/SKILL.md",
+    "captured_at": "2026-12-08"
+  },
+  "tags": [
+    "抖音调研",
+    "商业验证",
+    "市场分析",
+    "竞品分析",
+    "douyin-open-cli",
+    "HTML 报告"
+  ],
+  "one_liner": "基于抖音开放 CLI（douyin-open-cli，扫码登录、无需 API Key）的商业创意验证技能：搜相关视频、补全四项互动与口播文稿、拉取高赞评论并抽查供给侧同行，输出 0–100 五维评分、内容打法与自包含 HTML 报告。",
+  "prerequisites": [
+    "安装并扫码登录抖音开放 CLI（douyin-open-cli，无需 API Key，授权可在抖音「设置—授权管理」随时撤销）",
+    "Python 3（随附 search_videos.py 与 get_comments.py 仅用标准库，零第三方依赖）",
+    "支持 SKILL.md 与本地命令执行的 Agent 环境及待验证的商业创意或赛道关键词"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "抖音业务创意验证器。当用户想验证一个商业想法、分析抖音市场需求、生成市场验证报告时激活。数据来自抖音开放 CLI（douyin-open-cli，扫码登录，无需 API Key）：搜索相关视频、读全文稿和高赞评论、摸清供给侧竞争格局，输出 0-100 评分和 HTML 验证报告。"
+  },
+  "use_cases": [
+    "用 2–3 分钟快速模式摸底线下门店或电商选品在抖音的真实需求声量与消费者痛点",
+    "用 8–15 分钟完整模式围绕 3–6 个细化词深挖 20 条高互动视频、每条 50 条高赞评论并抽查同行账号规模",
+    "提取头部视频开头钩子原话与高转发/高收藏结构，判断适合在抖音切入的内容打法与选题方向",
+    "与小红书同题调研结果对照做跨平台互相印证，避免单一平台头部爆款造成判断偏差"
+  ],
+  "summary": "由 liangdabiao 基于官方抖音开放 CLI（douyin-open-cli）打造的只读商业调研技能，将原有小红书业务创意验证方法论迁移到抖音，并补齐抖音特有的内容打法分析与供给侧竞争抽查。随附纯 Python 标准库脚本按「宽词+具体词两轮防漂移搜索 → video get 补四项互动与 video text 抓口播文稿 → 互动评分排序 → comment list 拉高赞评论」获取公开样本，再由当前 Agent 从需求热度、需求明确度、竞争格局、内容可行性、商业信号五个维度给出 0–100 方向性评分、评论四维标签、用户画像与自包含 HTML 验证报告，同时通过 experience/lessons.md 持续沉淀接口实测经验。",
+  "workflow": [
+    "检查环境与授权：确认 douyin-open-cli 版本与扫码登录状态（未登录时展示二维码扫码），并向用户确认走快速模式或完整模式",
+    "防漂移两轮搜索与补全：拆出 3–6 个种子词并用具体词第二轮纠偏，调用 search_videos.py 补齐赞/评/转/藏四项互动与口播文稿并计算互动评分",
+    "拉评论与供给侧抽查：调用 get_comments.py 抓取互动最高的 5–10 条视频高赞评论；完整模式额外运行 douyin-open-cli search users 抽查赛道同行粉丝分布",
+    "五维 AI 语义分析：梳理单视频痛点与钩子打法、计算 0–100 五维评分、提炼四维评论标签（引用原话）与从评论文本推断的用户画像",
+    "交付 HTML 报告与经验回流：输出带口径声明的自包含报告到 reports/ 并先给一句话结论；如有接口新发现同步写回 experience/lessons.md"
+  ],
+  "limitations": [
+    "强依赖本机安装并已扫码登录的 douyin-open-cli，一次扫码授权涵盖默认权限（内置设备 SDK 会上报指标，可在抖音设置中随时撤销）",
+    "抖音接口不返回播放量、完播率、涨粉数及评论 IP 属地，无法测算曝光转化率，0–100 评分是基于头部高赞样本的方向判断而非市场容量测算",
+    "video text 口播文稿命中率约四成（无口播的纯画面或音乐视频无文稿），且文稿内含画面截图链接需在统计前剥离",
+    "仓库根目录当前未附独立 LICENSE 文件，二次分发或商业复用前需向作者确认授权条款"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3301288（作者 liangdabiao 开源分享），仓库为 liangdabiao/douyin-business-validator；根目录未附独立 LICENSE 文件。",
+    "严格只读约定：不点赞、不评论、不关注、不投稿；原始采集 JSON 仅留本机 data/，对外报告仅写脱敏分析与样本口径声明。",
+    "与 tikhub_api_skill、market-insight-claude-skill 的区别：tikhub_api_skill 按次付费调用 1067 个跨平台接口偏数据抓取底座，market-insight-claude-skill 零数据依赖纯靠框架推演，douyin-business-validator 则专攻借助官方免费扫码 CLI 完成抖音真实样本的商业可行性验证。",
+    "帖子原文只用于核对推荐背景，不收录、不本地存档。"
+  ]
+}

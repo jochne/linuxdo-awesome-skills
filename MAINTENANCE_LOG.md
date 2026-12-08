@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–52 条）
+## 条目维护记录（第 1–53 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -259,3 +259,9 @@
 - 定位要点：Google ChromeDevTools 官方 MCP 服务端、独立 `chrome-devtools` CLI 与 8 项专业调试技能（`chrome-devtools`、`chrome-devtools-cli`、`a11y-debugging`、`cookie-debugging`、`debug-optimize-lcp`、`inspect-in-devtools`、`memory-leak-debugging`、`troubleshooting`），依托 Chrome DevTools 与 Puppeteer 提供性能 Trace（可选结合 CrUX）、Source Map 控制台栈、网络/Cookie、堆快照内存泄漏及无障碍审计。区别于专注登录态读写包装的 `bb-browser`/`OpenCLI`。
 - 许可与边界：采用 `Apache-2.0` 开源许可；正式兼容仅保证 Google Chrome 与 Chrome for Testing，默认启用使用统计上报且性能工具可请求 Google CrUX API（可配 `--no-usage-statistics` 与 `--no-performance-crux` 退订）。
 - 本机安装：当前环境已安装官方插件目录（`~/.gemini/config/plugins/chrome-devtools-plugin`）及对应调试技能，本轮无需重复安装。
+
+### 53. `douyin-business-validator`
+- 来源：Linux.do 话题 `3301288` 和 GitHub 仓库 `liangdabiao/douyin-business-validator`，内容基于推荐原帖与仓库 `README.md`、`SKILL.md`、`references/data-access.md`、`scripts/search_videos.py`、`scripts/get_comments.py` 综合提炼，不保存帖子原文。
+- 定位要点：基于抖音开放 CLI（`douyin-open-cli`，扫码登录、无需 API Key）的只读抖音商业创意验证技能，包含两轮防宽词漂移检索、四项互动与口播文稿补全、高赞评论抓取、同行账号供给侧抽查及 0–100 五维评分与自包含 HTML 报告，并附 `experience/lessons.md` 经验回流机制。区别于多平台付费 API 底座 `tikhub_api_skill`（第 35 条）与纯推演无数据源的 `market-insight-claude-skill`（第 33 条）。
+- 许可与边界：仓库根目录暂未包含独立 `LICENSE` 文件；强依赖已扫码登录的 `douyin-open-cli`（一次授权默认权限且内置设备 SDK 上报），且接口不提供播放量、完播率与评论 IP 属地，`video text` 文稿命中率约四成。
+- 本机安装：`douyin-business-validator` 已于 2026-12-08 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）；本机当前尚未安装 `douyin-open-cli`。
