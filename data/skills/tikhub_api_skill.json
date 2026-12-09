@@ -10,7 +10,8 @@
     "https://github.com/liangdabiao/tikhub_api_skill",
     "https://raw.githubusercontent.com/liangdabiao/tikhub_api_skill/main/README.md",
     "https://raw.githubusercontent.com/liangdabiao/tikhub_api_skill/main/SKILL.md",
-    "https://linux.do/t/topic/1440729"
+    "https://linux.do/t/topic/1440729",
+    "https://linux.do/t/topic/3180628"
   ],
   "source": {
     "type": "linux_do_topic",
@@ -61,6 +62,7 @@
   ],
   "notes": [
     "作者 liangdabiao，在话题 1440729 中将本仓库与第 37 条 simple_claude_deep_research_agent 组合，构建“社媒 + 深度调研”双技能协同智能体。",
+    "在话题 3180628 中与第 57 条 redfox_api_skill 一起作为全渠道社媒取数双技能组合推荐：tikhub_api_skill 覆盖 1067 个 OpenAPI 端点，redfox_api_skill 补齐微信公众号、微信视频号、全网热点榜与 AI 搜索等 201 个端点。",
     "与 wechat-article-reader 的区别：wechat-article-reader 专门抓取微信公众号单篇文章 HTML 正文，零商业费用；tikhub_api_skill 依托 OpenAPI 覆盖抖音/TikTok/小红书等十余个主流社媒平台的搜索、评论与热榜接口。",
     "安全提醒：源码不含任何 Token，使用前务必通过环境变量注入凭证。"
   ]

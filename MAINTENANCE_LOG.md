@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–56 条）
+## 条目维护记录（第 1–57 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -153,10 +153,10 @@
 - 本机安装：暂未安装本机，待用户确认该批子技能的选择及投放范围。
 
 ### 35. `tikhub_api_skill`
-- 来源：Linux.do 话题 `1440729`（帖内将该技能与第 37 条 `simple_claude_deep_research_agent` 组合为“社媒调研智能体”）和 GitHub 项目 `liangdabiao/tikhub_api_skill`，内容基于 Linux.do 话题、原项目 `README.md` 与根目录 `SKILL.md` 综合提炼，不保存帖子原文。
-- 定位要点：根目录即技能本体的多平台社媒取数 Skill（技能名 `tikhub-api-helper`），内置 OpenAPI V5.3.1 规范（1067 端点、51 分类）并支持离线检索与按需读取参数，覆盖抖音、TikTok、小红书、B 站、微博、知乎、YouTube、X、Reddit 等平台；默认关闭自动重试以防按次计费接口重复扣费。区别于零账号费用抓公众号单篇正文的 `wechat-article-reader`。
+- 来源：Linux.do 话题 `1440729`（帖内将该技能与第 37 条 `simple_claude_deep_research_agent` 组合为“社媒调研智能体”）、话题 `3180628`（与第 57 条 `redfox_api_skill` 组合为全渠道社媒取数方案）和 GitHub 项目 `liangdabiao/tikhub_api_skill`，内容基于 Linux.do 话题、原项目 `README.md` 与根目录 `SKILL.md` 综合提炼，不保存帖子原文。
+- 定位要点：根目录即技能本体的多平台社媒取数 Skill（技能名 `tikhub-api-helper`），内置 OpenAPI V5.3.1 规范（1067 端点、51 分类）并支持离线检索与按需读取参数，覆盖抖音、TikTok、小红书、B 站、微博、知乎、YouTube、X、Reddit 等平台；默认关闭自动重试以防按次计费接口重复扣费。区别于零账号费用抓公众号单篇正文的 `wechat-article-reader`，并与补齐公众号、微信视频号与全网热点榜的 `redfox_api_skill`（第 57 条）互补。
 - 许可与边界：无独立 `LICENSE` 文件与 `.gitignore`，README 声明“仅供学习和参考使用”，须通过环境变量 `TIKHUB_API_TOKEN` 注入凭证。
-- 本机安装：暂未安装本机，待用户确认该批子技能的选择及投放范围。
+- 本机安装：`tikhub-api-helper` 已于 2026-12-09 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
 
 ### 36. `exa-research-mcp-skill`
 - 来源：Linux.do 话题 `1557798` 和 GitHub 项目 `liangdabiao/exa-research-mcp-skill`，内容基于 Linux.do 话题、原项目 `README.md` 与 `skills/` 下 4 个可移植 `SKILL.md` 综合提炼，不保存帖子原文。
@@ -283,3 +283,9 @@
 - 定位要点：面向 AI 试错迭代的 Python 高性能向量化量化投研与回测框架，内置 `.agents/skills/msd-strategy-guide/` 技能及 9 份专项参考手册；集成 `py-alpha-lib`、`pymsd`（MSD 数据服务）与 Polars/NumPy，覆盖因子评估（`Factor` / `alpha.lang`）、横截面选股（`Selector`）、单标的交易（`Strategy`）与多资产组合调仓（`PortfolioStrategy`），严格单向时间步杜绝未来函数并强隔离后复权（`close`）与原始估值价（`raw_close`），配套本地 `mbt-server` Web 界面。区别于通用数据库工具 `dbx` 与代码图谱工具 `codebase-memory-mcp`。
 - 许可与边界：采用 `BSD-2-Clause` 开源许可（根目录附独立 `LICENSE`）；运行依赖 Python 3.12+ 与外部 MSD 行情数据服务（`MSD_HOST`），定位为中长线研究回测而不支持 L2 高频实盘下单。
 - 本机安装：暂未执行本机安装（一因本轮未要求安装且运行依赖独立 Python 3.12+ 及 `MSD_HOST` 行情环境，二因当前 `skills-manager` 代理端口 `7890` 连接 GitHub 仍超时）。
+
+### 57. `redfox_api_skill`
+- 来源：Linux.do 话题 `3180628`（作者 `liangdabiao` 联合分享 `redfox_api_skill` 与 `tikhub_api_skill`）和 GitHub 仓库 `liangdabiao/redfox_api_skill`，内容基于原帖与仓库 `README.md`、`SKILL.md`、`api_searcher.py`、`api_client.py` 综合提炼，不保存帖子原文。
+- 定位要点：将 RedFoxHub（红狐数据）28 类 201 个接口整理为本地 `apis.json` 与纯标准库 Python 脚本的根目录自包含社媒取数 Skill（仓内技能名 `redfox-api-helper`），离线检索真实 `camelCase` 字段与服务端必填默认值后按需调用，默认关闭自动重试并用返回文案区分 `3203/3801` 空结果（退出码 `0`）与真实参数错误（退出码 `1`）。区别于偏海外与 1067 端点的 `tikhub_api_skill`（第 35 条，两者在话题 `3180628` 联合推荐）及零商业费用抓单篇公众号正文的 `wechat-article-reader`（第 11 条）。
+- 许可与边界：仓库根目录无独立 `LICENSE` 与 `.gitignore` 文件；调用按次计费（最低约 ¥0.02/次）且**退出码 `0` 不等于免费**（`3801` 空结果实测扣除 `0.600` 积分），另需留意抖音/小红书优质库收录覆盖限制、账号搜索模糊匹配串行、AI 搜索模型幻觉、TikTok 评论参数 `aweme_id` 命名例外与 YouTube 相对时间格式。
+- 本机安装：`redfox-api-helper` 已于 2026-12-09 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。

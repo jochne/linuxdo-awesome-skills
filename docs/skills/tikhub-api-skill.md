@@ -36,6 +36,7 @@
 
 ## 和相近技能的差异
 
+- 与 [redfox_api_skill](redfox-api-skill.md)（第 57 条）相比：同为 `liangdabiao` 在话题 `3180628` 联合推荐的根目录自包含取数技能，本条面向 TikHub V5.3.1 的 `1067` 个 OpenAPI 端点，适合海外平台与常规短视频深度调用；`redfox_api_skill` 对接 RedFoxHub 的 `28` 类 `201` 个端点，补齐了微信公众号、微信视频号、全网热点榜、汽车/电商与 AI 搜索能力。
 - 与 [wechat-article-reader](wechat-article-reader.md) 相比：`wechat-article-reader` 零账号成本直接抓取微信公众号单篇链接正文；`tikhub_api_skill` 依托付费 OpenAPI 覆盖国内外十余个主流短视频与社交平台，侧重检索、评论与趋势接口调用。
 - 与 [simple_claude_deep_research_agent](simple-claude-deep-research-agent.md)（第 37 条）的协同：第 37 条提供通用网页检索与多线程报告编排，本条提供社媒垂域取数接口，两者组合即为话题 `1440729` 的“社媒 + 深度调研”方案。
 
@@ -57,8 +58,9 @@
 - 项目仓库：<https://github.com/liangdabiao/tikhub_api_skill>
 - 技能定义：<https://github.com/liangdabiao/tikhub_api_skill/blob/main/SKILL.md>
 - 收录来源：<https://linux.do/t/topic/1440729>
+- 关联收录来源：<https://linux.do/t/topic/3180628>
 - 来源可见性：Linux.do 话题，当前可公开访问
 
 ## 备注
 
-本页基于 Linux.do 话题 `1440729` 与 GitHub 原仓库 `README.md`、`SKILL.md` 提炼而成，不保存帖子原文存档。
+本页基于 Linux.do 话题 `1440729`、`3180628` 与 GitHub 原仓库 `README.md`、`SKILL.md` 提炼而成，不保存帖子原文存档。

@@ -1,0 +1,67 @@
+{
+  "id": "redfox_api_skill",
+  "name": "redfox_api_skill",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/redfox_api_skill",
+  "detail_page": "docs/skills/redfox-api-skill.md",
+  "verified_at": "2026-12-09",
+  "verification_sources": [
+    "https://github.com/liangdabiao/redfox_api_skill",
+    "https://raw.githubusercontent.com/liangdabiao/redfox_api_skill/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/redfox_api_skill/main/SKILL.md",
+    "https://linux.do/t/topic/3180628"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3180628",
+    "topic_url": "https://linux.do/t/topic/3180628",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/SKILL.md",
+    "captured_at": "2026-12-09"
+  },
+  "tags": [
+    "社媒数据",
+    "小红书",
+    "公众号",
+    "RedFoxHub",
+    "全网热点",
+    "Python"
+  ],
+  "one_liner": "将 RedFoxHub（红狐数据）28 类共 201 个接口整理为本地 apis.json 与纯 Python 标准库脚本的根目录自包含技能（redfox-api-helper），离线检索参数后按需调用抖音、小红书、公众号、视频号、B 站、全网热点榜、AI 搜索及图文视频生成接口。",
+  "prerequisites": [
+    "Python 3 运行环境（纯标准库，无需额外安装第三方依赖）",
+    "RedFoxHub API Key（从 redfox.hk 获取，通过 --token、环境变量 REDFOX_API_KEY 或上级目录 .env 提供）",
+    "按次计费积分余额（最低约 ¥0.02/次，部分接口按调用量阶梯计价；检索本地 apis.json 免费）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "检索并调用 RedFoxHub（红狐数据）API，覆盖抖音、小红书、公众号、B站、快手、视频号、TikTok、YouTube、X、Instagram、微博、知乎、汽车与电商平台、全网热点榜、AI 搜索、图片/视频生成、素材上传、账户余额等 28 类共 201 个端点。当用户需要查社媒账号/作品/评论/榜单数据、热点、达人、商品数据，或要调用红狐接口时使用。Use when the user asks for RedFox / 红狐 data, or social media data that can be fetched through these endpoints."
+  },
+  "use_cases": [
+    "用关键词或 platform:<平台> 在本机 apis.json 中离线查询小红书、微信公众号、视频号、抖音、全网热点榜等 28 类 201 个接口的真实字段与示例命令",
+    "按 detail: 给出的 camelCase 参数名与必填默认值直接发起 GET/POST 调用，减少缺参报错",
+    "对返回体较大的笔记、评论或榜单接口启用 --summary 查看结构或 --output 落盘 JSON，避免撑爆对话上下文",
+    "配合 --file 与 --field 调用素材上传接口，或在调研流程中按需提交 AI 搜索、图文与视频生成异步任务"
+  ],
+  "summary": "面向对象和脚本通用的根目录自包含社媒取数 Agent Skill（仓内技能名 redfox-api-helper，仓库无独立 LICENSE 文件）。仓库仅由 SKILL.md、README.md、apis.json、api_searcher.py 与 api_client.py 五个文件组成，不依赖第三方 Python 包。本地先用 api_searcher.py 零消耗检索 28 类 201 个端点及必填默认值，再由 api_client.py 通过 REDFOX_API_KEY 请求头向 https://redfox.hk 发起调用；默认关闭自动重试以避免按次计费接口重复扣费，并按提示文案区分查无数据的 3203/3801 空结果与真实参数错误。",
+  "workflow": [
+    "从 redfox.hk 获取个人密钥，通过环境变量 REDFOX_API_KEY、上级目录 .env 或 --token 传入（勿写入仓库目录）",
+    "执行 python api_searcher.py platforms 或关键词检索候选接口，并用 detail:<id/path> 核对 camelCase 字段名、默认值及 example_call",
+    "使用 python api_client.py 发起 GET query 或 POST JSON（--body / k=v / --file --field）调用，大结果搭配 --summary 或 --output 落盘",
+    "依据 code 2000 判断成功，对 3203/3801 空结果核对是否已扣积分，再对跨平台时间或点赞口径做归一化后交给上层分析"
+  ],
+  "limitations": [
+    "接口按次计费（最低约 ¥0.02/次，部分接口阶梯计价），且退出码 0 不等于免费：实测 3203 查无数据通常未扣分，但 3801 空结果提示仍可能扣除 0.600 积分",
+    "抖音、小红书作品列表在优质库覆盖范围内有限，多个真实账号会返回 3203 暂未收录；AI 搜索返回的是模型生成文本，事实与数字须用具体端点或官方来源交叉核实",
+    "部分标识为可选的参数在服务端实际必填（需照抄 detail: 里的 example_call），TikTok 评论参数使用 snake_case（aweme_id），YouTube 返回相对时间字符串，账号模糊搜索中文复合词易匹配无关行业",
+    "仓库根目录无独立 LICENSE 与 .gitignore 文件，切勿将个人 API Key 写进技能目录，商用前须核实接口授权与目标平台合规边界"
+  ],
+  "notes": [
+    "作者 liangdabiao 在话题 3180628 将本技能与第 35 条 tikhub_api_skill 一并推荐作为全渠道社媒取数双技能组合。",
+    "与 tikhub_api_skill（第 35 条）的区别：tikhub_api_skill 收录 OpenAPI V5.3.1 共 1067 个端点，覆盖海内外主流社媒与 Reddit/Lemon8 等；redfox_api_skill 精简为 28 类 201 个端点，重点补足微信公众号、微信视频号、今日头条、全网热点榜、懂车帝/汽车之家、AI 搜索与图生/视频生成。",
+    "与 wechat-article-reader（第 11 条）的区别：wechat-article-reader 零账号费用直接抓单篇公众号文章 HTML 正文；redfox_api_skill 提供按次计费的多维公众号及全渠道商业接口。"
+  ]
+}

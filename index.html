@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">56</strong>
+          <strong id="skill-count">57</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">56</strong>
+          <strong id="source-count">57</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -1570,6 +1570,20 @@
         stars: "https://github.com/msd-rs/msd-backtest/stargazers",
         source: "https://linux.do/t/topic/3143383",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "redfox_api_skill",
+        author: "liangdabiao",
+        oneLiner: "将 RedFoxHub（红狐数据）28 类共 201 个接口整理为本地 apis.json 与纯 Python 标准库脚本的根目录自包含技能（redfox-api-helper），离线检索参数后按需调用抖音、小红书、公众号、视频号、B 站、全网热点榜、AI 搜索及图文视频生成接口。",
+        tags: ["社媒数据", "小红书", "公众号", "RedFoxHub", "全网热点", "Python"],
+        prerequisites: ["Python 3 运行环境（纯标准库，无需额外安装第三方依赖）", "RedFoxHub API Key（REDFOX_API_KEY / .env / --token）", "按次计费积分余额（离线查 apis.json 免费）"],
+        useCases: ["离线检索小红书、公众号、视频号、抖音与全网热点榜等 201 个接口真实参数与示例命令", "按 detail: 返回的 camelCase 字段及服务端默认值发起 GET/POST 调用或素材上传", "搭配 --summary 或 --output 落盘大响应 JSON，默认关闭自动重试防止重复扣费", "与 tikhub_api_skill 协同补充微信公众号、视频号与汽车/电商等国内渠道数据"],
+        limitations: ["按次计费且退出码 0 不等于免费（3801 空结果仍可能扣 0.600 积分），需防重复调用", "抖音/小红书优质库覆盖有限、账号搜中文复合词易模糊匹配、AI 搜索结果需交叉核实", "无独立 LICENSE 与 .gitignore 文件，勿将个人 Key 写入仓库且须核实商用许可边界"],
+        detail: "docs/skills/redfox-api-skill.md",
+        repository: "https://github.com/liangdabiao/redfox_api_skill",
+        stars: "https://github.com/liangdabiao/redfox_api_skill/stargazers",
+        source: "https://linux.do/t/topic/3180628",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1613,6 +1627,7 @@
       "pstack": "2026-12-08",
       "qu-ai-wei": "2026-12-07",
       "realistic-portrait-video": "2026-12-07",
+      "redfox_api_skill": "2026-12-09",
       "ref-to-pptx": "2026-12-01",
       "seedance-storyboard-generator-realman": "2026-11-26",
       "sharpen": "2026-12-08",
@@ -1670,6 +1685,7 @@
       "hugohe3/ppt-master": 82992,
       "LifelongLazyLearner/qu-ai-wei": 934,
       "liangdabiao/realistic-portrait-video": 24,
+      "liangdabiao/redfox_api_skill": 39,
       "forguse/ref-to-pptx-skill": 687,
       "liangdabiao/seedance-storyboard-generator-realman": 303,
       "liangdabiao/sif-amazon-research": 36,
@@ -1679,7 +1695,7 @@
       "liangdabiao/smy-seedance-storyboard": 303,
       "ichenpipi/task-archive": 3,
       "zouchenzhen/thesis-defense-pptx-skill": 287,
-      "liangdabiao/tikhub_api_skill": 149,
+      "liangdabiao/tikhub_api_skill": 151,
       "liangdabiao/tool-sidehustle": 24,
       "liangdabiao/tvc-ad": 8,
       "lulistart/variant-clone-factory": 39,
