@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–57 条）
+## 条目维护记录（第 1–58 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -289,3 +289,9 @@
 - 定位要点：将 RedFoxHub（红狐数据）28 类 201 个接口整理为本地 `apis.json` 与纯标准库 Python 脚本的根目录自包含社媒取数 Skill（仓内技能名 `redfox-api-helper`），离线检索真实 `camelCase` 字段与服务端必填默认值后按需调用，默认关闭自动重试并用返回文案区分 `3203/3801` 空结果（退出码 `0`）与真实参数错误（退出码 `1`）。区别于偏海外与 1067 端点的 `tikhub_api_skill`（第 35 条，两者在话题 `3180628` 联合推荐）及零商业费用抓单篇公众号正文的 `wechat-article-reader`（第 11 条）。
 - 许可与边界：仓库根目录无独立 `LICENSE` 与 `.gitignore` 文件；调用按次计费（最低约 ¥0.02/次）且**退出码 `0` 不等于免费**（`3801` 空结果实测扣除 `0.600` 积分），另需留意抖音/小红书优质库收录覆盖限制、账号搜索模糊匹配串行、AI 搜索模型幻觉、TikTok 评论参数 `aweme_id` 命名例外与 YouTube 相对时间格式。
 - 本机安装：`redfox-api-helper` 已于 2026-12-09 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 58. `dsh-plugin-developer-skill`
+- 来源：Linux.do 话题 `3117676` 第 8 楼（作者 `liangdabiao` 发布升级版）和 GitHub 仓库 `liangdabiao/dsh-plugin-developer-skill`，内容基于第 8 楼链接、原仓库 `README.md`、`SKILL.md`、`scripts/scaffold_plugin.py` 及仓库文件树综合提炼，不保存帖子原文。
+- 定位要点：面向 DeepSeek Harness（`dsh 0.2.x`）Cordis 容器架构的插件开发全流程技能（仓内技能名 `dsh-plugin-developer`），沉淀选型、一键脚手架（`scripts/scaffold_plugin.py`）、Host/Client 双半边实现（`ctx.tools.register`、`SkillProvider`、`systemPrompt`、`webServer`、`$DSH_HOME` 数据与浏览器槽位）、构建自检（JS 零构建 Host + esbuild 单文件 CJS，或 TS 双端）、免额度 `mock-llm`/`dev-sandbox` 测试与发布排坑七步工作流，内附可运行 `0.2.x` 骨架（9 个 `node --test` 单测）、13 篇按需 `references/` 手册、`0.2.x` 实战案例 `dsh-seedance-studio` 与 `0.1.x` 历史案例 `weather-plugin`。区别于聚焦仓库变更笔记的 `write-notes-like-deepseek`（第 41 条）与网站浏览器 CLI 生成器 `agent-cli-creator`（第 15 条）。
+- 许可与边界：仓库 `README.md` 声明 `MIT` 协议（子案例 `dsh-seedance-studio/LICENSE` 含 `MIT` 文本），但根目录无独立 `LICENSE` 文件；强依赖 `Node.js 22.19+` 或 `24+`，`weather-plugin` 案例基于 `0.1.x` 构建链仅作 API 思路参考；若在 `dsh` 对话内开发则应以宿主内置 `cordis_inspect_query` 为准。
+- 本机安装：`dsh-plugin-developer` 已于 2026-12-09 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端，且已核验仓内示例快照未覆盖本机原有独立技能 `smy-seedance-storyboard`（登记记录见 `~/.skills-manager/技能维护日志.md`）。

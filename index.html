@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">57</strong>
+          <strong id="skill-count">58</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">57</strong>
+          <strong id="source-count">58</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -771,6 +771,7 @@
           <button class="chip" type="button" data-filter="副业选品" aria-pressed="false">副业选品</button>
           <button class="chip" type="button" data-filter="小红书" aria-pressed="false">小红书</button>
           <button class="chip" type="button" data-filter="量化回测" aria-pressed="false">量化回测</button>
+          <button class="chip" type="button" data-filter="DSH 插件" aria-pressed="false">DSH 插件</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1584,6 +1585,20 @@
         stars: "https://github.com/liangdabiao/redfox_api_skill/stargazers",
         source: "https://linux.do/t/topic/3180628",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "dsh-plugin-developer-skill",
+        author: "liangdabiao",
+        oneLiner: "面向 DeepSeek Harness（dsh 0.2.x）的插件开发全流程技能（仓内技能名 dsh-plugin-developer）：按选型、脚手架、Host/Client 双半边实现、零构建或 TS 双端打包、免额度测试与发布七步走，内置可运行 0.2.x 插件骨架、13 篇按需参考手册与两个实战案例。",
+        tags: ["DSH 插件", "DeepSeek Harness", "插件开发", "Cordis", "脚手架", "MIT"],
+        prerequisites: ["Node.js 22.19+ 或 24+（Node 20 无法运行 dsh 0.2.x）", "本地 DeepSeek Harness（dsh）环境（用于沙盒与 Web 验收）", "Python 3（运行 scripts/scaffold_plugin.py 生成骨架）"],
+        useCases: ["执行 scaffold_plugin.py 一键生成含工具/技能/页面与 $DSH_HOME 持久化的 0.2.x 插件骨架", "按 Host 与 Client 双半边规范实现工具卡片、SkillProvider、斜杠命令与侧栏页面", "依托 node --test 单测、dev-sandbox 隔离脚本与 mock-llm 免额度完成全链路测试", "对照 13 篇按需参考手册与 dsh-seedance-studio 案例解决构建自检、鉴权与兼容问题"],
+        limitations: ["强依赖 Node.js 22.19+/24+，完整 Web 界面验收需本地运行 dsh 宿主", "weather-plugin 为 0.1.x 历史案例且构建链已过时；file:/link: 安装改码后需重装", "仓库根目录无独立 LICENSE 文件（仅 README 声明 MIT）；dsh 对话内开发须以 cordis_inspect_query 为准"],
+        detail: "docs/skills/dsh-plugin-developer-skill.md",
+        repository: "https://github.com/liangdabiao/dsh-plugin-developer-skill",
+        stars: "https://github.com/liangdabiao/dsh-plugin-developer-skill/stargazers",
+        source: "https://linux.do/t/topic/3117676/8",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1603,6 +1618,7 @@
       "dbx": "2026-12-07",
       "deep-research": "2026-06-12",
       "douyin-business-validator": "2026-12-08",
+      "dsh-plugin-developer-skill": "2026-12-09",
       "exa-research-mcp-skill": "2026-12-07",
       "gathered-scenes-zine-skill": "2026-08-17",
       "gc-minimal-zine-poster-v0-3": "2026-08-17",
@@ -1663,6 +1679,7 @@
       "t8y2/dbx": 32616,
       "hoolulu/deep-research": 623,
       "liangdabiao/douyin-business-validator": 40,
+      "liangdabiao/dsh-plugin-developer-skill": 52,
       "liangdabiao/exa-research-mcp-skill": 121,
       "Zeejay0/gathered-scenes-zine-skill": 5738,
       "LiamGvchi/gc-minimal-zine-poster": 7591,
