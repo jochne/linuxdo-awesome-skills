@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–55 条）
+## 条目维护记录（第 1–56 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -277,3 +277,9 @@
 - 定位要点：面向小红书「怎么解决/求推荐/求教程」种草型意图的副业选品与矩阵引流 SOP，融合 5118 小红书专库（`/ci/xhs`）、小红书搜索联想双路采集、供给量×头部点赞×「求工具」呼声筛选、标题埋词/封面模板及严禁外链的评论区/私信/群聊转化链路。区别于百度 SEO 版 `tool-sidehustle` 与抖音商业验证器 `douyin-business-validator`。
 - 许可与边界：同源整理自上述付费文章，声明仅供购买者学习使用、勿商业分发，根目录无独立 `LICENSE`；采集脚本绑定 `bsk` CLI 且需 5118/小红书已登录态，清洗脚本依赖 `jieba`，并硬性要求禁止自动互动刷量、禁留微信号与抓取间隔 ≥3s。
 - 本机安装：暂挂（同第 54 条，待本机 `skills-manager` 代理恢复后通过 `skills-manager-cli` 补装并五端投放）。
+
+### 56. `msd-backtest`
+- 来源：Linux.do 话题 `3143383`（作者 `LiGood` 发布）和 GitHub 仓库 `msd-rs/msd-backtest`，内容基于原帖与仓库 `README.md`、`.agents/skills/msd-strategy-guide/SKILL.md` 及 `pyproject.toml` 综合提炼，不保存帖子原文与仓库 `.env` 示例细节。
+- 定位要点：面向 AI 试错迭代的 Python 高性能向量化量化投研与回测框架，内置 `.agents/skills/msd-strategy-guide/` 技能及 9 份专项参考手册；集成 `py-alpha-lib`、`pymsd`（MSD 数据服务）与 Polars/NumPy，覆盖因子评估（`Factor` / `alpha.lang`）、横截面选股（`Selector`）、单标的交易（`Strategy`）与多资产组合调仓（`PortfolioStrategy`），严格单向时间步杜绝未来函数并强隔离后复权（`close`）与原始估值价（`raw_close`），配套本地 `mbt-server` Web 界面。区别于通用数据库工具 `dbx` 与代码图谱工具 `codebase-memory-mcp`。
+- 许可与边界：采用 `BSD-2-Clause` 开源许可（根目录附独立 `LICENSE`）；运行依赖 Python 3.12+ 与外部 MSD 行情数据服务（`MSD_HOST`），定位为中长线研究回测而不支持 L2 高频实盘下单。
+- 本机安装：暂未执行本机安装（一因本轮未要求安装且运行依赖独立 Python 3.12+ 及 `MSD_HOST` 行情环境，二因当前 `skills-manager` 代理端口 `7890` 连接 GitHub 仍超时）。

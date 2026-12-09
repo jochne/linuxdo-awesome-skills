@@ -62,3 +62,4 @@
 - 新增第四十九至五十二条 `mattpocock-skills`、`pstack`、`impeccable`、`chrome-devtools-mcp`，补齐可组合工程技能库（`/grill-me`）、土豆姐 60 技能/22 剧本工程套件（与第 43 条 `sharpen` 关联）、前端设计词汇与 62 条反 AI 廉价感确定性检测及 Google 官方 Chrome DevTools MCP 调试体系收录
 - 新增第五十三条 `douyin-business-validator`，补充基于抖音开放 CLI（`douyin-open-cli`）的视频/文稿/评论采集、供给侧竞争分析与 0–100 商业创意 HTML 验证报告技能收录
 - 新增第五十四至五十五条 `tool-sidehustle` 与 `xhs-tool-sidehustle`，补充基于百度搜索与小红书生态长尾词挖掘需求、清洗筛选、验证开发及引流变现的程序员副业 SOP 姊妹技能收录
+- 新增第五十六条 `msd-backtest`，补充面向 AI 迭代试错的 Python 高性能向量化 A 股量化投研与回测框架（内置 `msd-strategy-guide` 技能、因子/选股/交易/组合四位一体与本地 `mbt-server` Web 界面）收录

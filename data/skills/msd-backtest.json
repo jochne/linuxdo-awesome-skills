@@ -1,0 +1,70 @@
+{
+  "id": "msd-backtest",
+  "name": "msd-backtest",
+  "author": "msd-rs (LiGood)",
+  "language": "zh-CN",
+  "repository": "https://github.com/msd-rs/msd-backtest",
+  "detail_page": "docs/skills/msd-backtest.md",
+  "verified_at": "2026-12-09",
+  "verification_sources": [
+    "https://github.com/msd-rs/msd-backtest",
+    "https://raw.githubusercontent.com/msd-rs/msd-backtest/main/README.md",
+    "https://raw.githubusercontent.com/msd-rs/msd-backtest/main/.agents/skills/msd-strategy-guide/SKILL.md",
+    "https://raw.githubusercontent.com/msd-rs/msd-backtest/main/pyproject.toml",
+    "https://linux.do/t/topic/3143383"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3143383",
+    "topic_url": "https://linux.do/t/topic/3143383",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub msd-rs/msd-backtest README/SKILL.md",
+    "captured_at": "2026-12-09"
+  },
+  "tags": [
+    "量化回测",
+    "A 股",
+    "因子研究",
+    "选股策略",
+    "Python",
+    "BSD-2-Clause"
+  ],
+  "one_liner": "面向 AI 迭代试错的 Python 高性能向量化量化投研与回测框架（BSD-2-Clause，内置 msd-strategy-guide 技能）：依托 MSD 行情数据服务与 py-alpha-lib 并行算子，覆盖因子评估、横截面选股、单标的择时与多标的组合调仓，并附本地 mbt-server Web 界面。",
+  "prerequisites": [
+    "Python 3.12+ 与 uv/pip（安装 msd-backtest[cli] 或含 Web 界面的 msd-backtest[server]）",
+    "配置 MSD_HOST 行情数据服务地址（无现成服务时可由技能引导按 references/msd.md 与 msd_setup.py 搭建）",
+    "支持 SKILL.md 的编码 Agent 环境（内置技能名 msd-strategy-guide，支持通过 npx skills add msd-rs/msd-backtest 安装）"
+  ],
+  "skill_description": {
+    "source": ".agents/skills/msd-strategy-guide/SKILL.md & README.md",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "指导 AI Agent 基于 msd 技术栈（Python 3.12+、MSD 数据服务、py-alpha-lib、polars、numpy）完成 A 股量化数据环境准备、因子研究（Factor）、横截面选股（Selector）、单标的交易（Trading）与组合调仓（Portfolio）策略编写、参数调优及报告注册展示。"
+  },
+  "use_cases": [
+    "让编码 Agent 在秒级回测反馈中多轮试错并迭代优化 A 股中长线量化策略与超参",
+    "使用 Python Factor 类或 alpha.lang 公式完成防未来函数因果探针、行业市值中性化与 IC/RankIC/分层收益评估",
+    "在单一策略文件内组合 Selector 漏斗选股与 PortfolioStrategy 先卖后买动态调仓规则，防止估值与复权混用陷阱",
+    "通过本地 mbt-server（默认 127.0.0.1:8765）注册策略文件，在浏览器可视化检查回测参数、快捷方案与诊断报告"
+  ],
+  "summary": "针对 AI Agent 反复试错优化量化策略而打造的 Python 高性能向量化投研回测框架（BSD-2-Clause 开源，作者 LiGood / msd-rs），内置 .agents/skills/msd-strategy-guide 技能。项目融合 Rust 驱动的 py-alpha-lib、pymsd 行情数据服务（MSD）与 Polars/NumPy，覆盖因子研究（mbt.factor）、横截面选股（mbt.Selector）、单标的交易（mbt.Strategy）和多标的组合调仓（mbt.PortfolioStrategy）；通过单向时间步与三阶段生命周期（prepare/execute/finalize）杜绝未来函数，并强制隔离后复权价格（close）与原始不复权估值价（raw_close）。官方基准在 5000+ 股票全市场选股低至 0.04–0.07 秒、5 年日频半年度调仓约 5 秒，还提供三个经过验证的官方策略模板、完整 pydoc 契约文档和本地 Web 管理后台 mbt-server。",
+  "workflow": [
+    "安装运行环境：确认 Python 3.12+，安装 msd-backtest[server]（或纯命令行版 msd-backtest[cli]）",
+    "准备数据源：设置 MSD_HOST 环境变量（可配合项目 .env 或由技能参考 references/msd.md 与 msd_setup.py 部署）",
+    "选择策略形态并编写代码：按 Factor、Selector、Trading 或 Portfolio 读取对应参考手册与 mbt.strategy_templates 官方模板，并用 python -m pydoc mbt 查阅精确契约",
+    "执行快速验证与评估：运行 mbt.factor、mbt.select.cli 或 mbt.run.cli 输出样本外验证、诊断指标与全景图；按用户明确要求再做参数调优",
+    "注册进本地 Web 面板：启动 mbt-server serve --daemon 并执行 register 挂载策略，向用户返回可点击的交互查看链接"
+  ],
+  "limitations": [
+    "强依赖 Python 3.12+ 与外部运行的 MSD 行情数据服务（MSD_HOST），没有可用 MSD 服务时无法执行真实数据回测",
+    "主要面向日频、周频、月频等中长线研究与组合回测，不含 A 股 Level-2 逐笔高频撮合或券商实盘自动下单接口",
+    "技能明确禁止在用户未主动要求时擅自调优交易参数；策略参数过度调优仍存在样本内过拟合风险",
+    "历史回测与因子指标仅作量化研究辅助，不构成任何投资收益承诺或买卖建议"
+  ],
+  "notes": [
+    "推荐来源于 Linux.do 话题 3143383（作者 LiGood 发布“一个Skill, 股票量化策略编写调优全搞定”），仓库为 msd-rs/msd-backtest，采用 BSD-2-Clause License。",
+    "项目内置技能位于 .agents/skills/msd-strategy-guide/SKILL.md，配套 9 份专项参考手册与 scripts/msd_setup.py，可通过 npx skills add msd-rs/msd-backtest 安装。",
+    "与 dbx、codebase-memory-mcp 的差异：dbx 面向百余种数据库与中间件管理，codebase-memory-mcp 面向代码仓库知识图谱；msd-backtest 则是专为 AI 量化投研迭代设计的 A 股选股/因子/回测框架。",
+    "本轮暂未安装到本机（当前未连接 MSD_HOST 行情环境，且本机 skills-manager 代理端口 7890 连接 GitHub 超时）；帖子原文及仓库 .env 示例细节不进入索引存档。"
+  ]
+}

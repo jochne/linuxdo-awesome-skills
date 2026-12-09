@@ -70,3 +70,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [douyin-business-validator](skills/douyin-business-validator.md)
 - [tool-sidehustle](skills/tool-sidehustle.md)
 - [xhs-tool-sidehustle](skills/xhs-tool-sidehustle.md)
+- [msd-backtest](skills/msd-backtest.md)

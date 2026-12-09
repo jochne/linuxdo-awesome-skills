@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">55</strong>
+          <strong id="skill-count">56</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">55</strong>
+          <strong id="source-count">56</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -770,6 +770,7 @@
           <button class="chip" type="button" data-filter="抖音调研" aria-pressed="false">抖音调研</button>
           <button class="chip" type="button" data-filter="副业选品" aria-pressed="false">副业选品</button>
           <button class="chip" type="button" data-filter="小红书" aria-pressed="false">小红书</button>
+          <button class="chip" type="button" data-filter="量化回测" aria-pressed="false">量化回测</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1555,6 +1556,20 @@
         stars: "https://github.com/liangdabiao/xhs-tool-sidehustle/stargazers",
         source: "https://linux.do/t/topic/3279503",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "msd-backtest",
+        author: "msd-rs (LiGood)",
+        oneLiner: "面向 AI 迭代试错的 Python 高性能向量化量化投研与回测框架（BSD-2-Clause，内置 msd-strategy-guide 技能）：依托 MSD 行情数据服务与 py-alpha-lib 并行算子，覆盖因子评估、横截面选股、单标的择时与多标的组合调仓，并附本地 mbt-server Web 界面。",
+        tags: ["量化回测", "A 股", "因子研究", "选股策略", "Python", "BSD-2-Clause"],
+        prerequisites: ["Python 3.12+ 与 uv/pip（安装 msd-backtest[cli] 或 msd-backtest[server]）", "配置 MSD_HOST 行情数据服务（可由技能协助搭建）", "支持 SKILL.md 的编程 Agent（含内置技能 msd-strategy-guide）"],
+        useCases: ["让 Agent 在秒级回测反馈中多轮试错并迭代优化 A 股中长线策略", "用 Python Factor 或 alpha.lang 公式做防未来函数因果探针与 IC/分层评估", "单文件串联 Selector 漏斗选股与 PortfolioStrategy 动态调仓并隔离复权/估值口径", "通过本地 mbt-server Web 面板交互审阅回测参数、快捷方案与诊断报告"],
+        limitations: ["强依赖 Python 3.12+ 与外部 MSD_HOST 行情服务，无数据源无法实跑", "面向中长线日频/周频/月频回测，不支持高频 L2 撮合与实盘自动下单", "历史回测与因子结果仅作投研辅助，禁止未经请求擅自调优参数"],
+        detail: "docs/skills/msd-backtest.md",
+        repository: "https://github.com/msd-rs/msd-backtest",
+        stars: "https://github.com/msd-rs/msd-backtest/stargazers",
+        source: "https://linux.do/t/topic/3143383",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1590,6 +1605,7 @@
       "market-insight-claude-skill": "2026-12-07",
       "mattpocock-skills": "2026-12-08",
       "mobbin-skills": "2026-12-08",
+      "msd-backtest": "2026-12-09",
       "netease-music-studio": "2026-12-08",
       "OpenCLI": "2026-06-16",
       "photo-abstract-editorial": "2026-08-17",
@@ -1646,6 +1662,7 @@
       "pbakaus/impeccable": 123398,
       "Astro-Han/karpathy-llm-wiki": 2883,
       "liangdabiao/market-insight-claude-skill": 172,
+      "msd-rs/msd-backtest": 4,
       "hiSlowMo/netease-music-studio": 2,
       "jackwener/OpenCLI": 31980,
       "ZzzLc0405/photo-abstract-editorial": 6198,
