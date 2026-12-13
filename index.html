@@ -660,11 +660,11 @@
       </div>
       <div class="stats" aria-label="索引统计">
         <div class="stat">
-          <strong id="skill-count">58</strong>
+          <strong id="skill-count">59</strong>
           <span>已收录技能</span>
         </div>
         <div class="stat">
-          <strong id="source-count">58</strong>
+          <strong id="source-count">59</strong>
           <span>已关联论坛来源</span>
         </div>
       </div>
@@ -772,6 +772,7 @@
           <button class="chip" type="button" data-filter="小红书" aria-pressed="false">小红书</button>
           <button class="chip" type="button" data-filter="量化回测" aria-pressed="false">量化回测</button>
           <button class="chip" type="button" data-filter="DSH 插件" aria-pressed="false">DSH 插件</button>
+          <button class="chip" type="button" data-filter="潜客开发" aria-pressed="false">潜客开发</button>
         </div>
         <div class="filter-footer">
           <button id="filterToggle" class="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">展开标签</button>
@@ -1599,6 +1600,20 @@
         stars: "https://github.com/liangdabiao/dsh-plugin-developer-skill/stargazers",
         source: "https://linux.do/t/topic/3117676/8",
         forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
+      },
+      {
+        name: "hiring-signal-leadgen",
+        author: "liangdabiao",
+        oneLiner: "面向国内 B2B 与线下渠道开拓的双路径潜客名单生成技能：用 BOSS 直聘在招 JD 反推企业采购信号，并用腾讯/高德地图 POI 采集带电话的线下经销商门店，经粗筛、深读、五维打分与双源去重，输出交互式 HTML 看板与可导入 CRM 的 CSV 名单。",
+        tags: ["潜客开发", "B2B 获客", "BOSS 直聘", "地图 POI", "BD 名单", "Python"],
+        prerequisites: ["Python 3 与 Bash 环境（采集与筛选打分脚本）", "browser-skill（bsk CLI）+ 已连接 Chrome 扩展", "腾讯地图 WebService Key（TMAP_KEY，须启用 WebServiceAPI）"],
+        useCases: ["按 BOSS 直聘在招岗位反推企业采购需求并提取 JD 原文证据句", "经腾讯与高德地图 POI 双源采集带电话的线下经销商门店并去重", "人工补验单岗高管/0-1 线索并按五维 100 分输出分层 BD 清单", "生成可离线浏览的漏斗/名单 HTML 看板及可导入 CRM 的 CSV 表格"],
+        limitations: ["仅产出候选池而非可签单名单（代理品牌须在首通电话核实）", "不含注册资本/参保/司法等工商信息且单次采集不代表需求增长趋势", "根目录无独立 LICENSE 文件，商业复用须先核实；依赖 bsk CLI 稳定运行"],
+        detail: "docs/skills/hiring-signal-leadgen.md",
+        repository: "https://github.com/liangdabiao/hiring-signal-leadgen",
+        stars: "https://github.com/liangdabiao/hiring-signal-leadgen/stargazers",
+        source: "https://linux.do/t/topic/3347948",
+        forumIcon: "https://cdn3.ldstatic.com/optimized/4X/c/c/d/ccd8c210609d498cbeb3d5201d4c259348447562_2_32x32.png"
       }
     ];
 
@@ -1629,6 +1644,7 @@
       "gpt-image2-ppt-skills": "2026-06-08",
       "graphify": "2026-06-09",
       "guizang-ppt-skill": "2026-06-08",
+      "hiring-signal-leadgen": "2026-12-13",
       "image-to-code-skill": "2026-06-08",
       "impeccable": "2026-12-08",
       "karpathy-llm-wiki": "2026-06-09",
@@ -1690,6 +1706,7 @@
       "JuneYaooo/gpt-image2-ppt-skills": 1521,
       "safishamsi/graphify": 158032,
       "op7418/guizang-ppt-skill": 31008,
+      "liangdabiao/hiring-signal-leadgen": 17,
       "yuzhworkhard-wq/image-to-code": 353,
       "pbakaus/impeccable": 123398,
       "Astro-Han/karpathy-llm-wiki": 2883,

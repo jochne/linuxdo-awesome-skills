@@ -65,3 +65,4 @@
 - 新增第五十六条 `msd-backtest`，补充面向 AI 迭代试错的 Python 高性能向量化 A 股量化投研与回测框架（内置 `msd-strategy-guide` 技能、因子/选股/交易/组合四位一体与本地 `mbt-server` Web 界面）收录
 - 新增第五十七条 `redfox_api_skill`，补充面向 RedFoxHub（红狐数据）28 类 201 个接口的离线检索与标准库 Python 调用技能收录，并交叉关联第三十五条 `tikhub_api_skill` 与话题 `3180628`
 - 新增第五十八条 `dsh-plugin-developer-skill`，补充面向 DeepSeek Harness（`dsh 0.2.x`）Cordis 双半边插件开发的脚手架、0.2.x 可运行骨架、13 篇按需指南与免额度测试工作流技能收录
+- 新增第五十九条 `hiring-signal-leadgen`，补充基于 BOSS 直聘在招 JD 招聘信号与腾讯/高德地图 POI 双路径采集、粗筛深读打分及 HTML/CSV 潜客名单生成的销售拓客技能收录

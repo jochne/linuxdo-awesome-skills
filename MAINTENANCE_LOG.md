@@ -2,7 +2,7 @@
 
 本文件记录 `linuxdo-awesome-skills` 逐条技能的收录工作日志（来源与核验依据、核心定位与相近技能差异、授权/商业限制、来源访问限制及本机安装记录）。项目级核心契约与标准操作流程见 [CLAUDE.md](CLAUDE.md)；新增或修订条目记录统一追加在本文件，不再写入 `CLAUDE.md`。
 
-## 条目维护记录（第 1–58 条）
+## 条目维护记录（第 1–59 条）
 
 ### 1. `image-to-code-skill`
 - 来源：Linux.do 话题 `2314994` 和 GitHub 项目 `yuzhworkhard-wq/image-to-code`，内容基于原项目 README、`SKILL.md` 和用户提供的帖子原文综合提炼，但不保留原文存档。
@@ -295,3 +295,9 @@
 - 定位要点：面向 DeepSeek Harness（`dsh 0.2.x`）Cordis 容器架构的插件开发全流程技能（仓内技能名 `dsh-plugin-developer`），沉淀选型、一键脚手架（`scripts/scaffold_plugin.py`）、Host/Client 双半边实现（`ctx.tools.register`、`SkillProvider`、`systemPrompt`、`webServer`、`$DSH_HOME` 数据与浏览器槽位）、构建自检（JS 零构建 Host + esbuild 单文件 CJS，或 TS 双端）、免额度 `mock-llm`/`dev-sandbox` 测试与发布排坑七步工作流，内附可运行 `0.2.x` 骨架（9 个 `node --test` 单测）、13 篇按需 `references/` 手册、`0.2.x` 实战案例 `dsh-seedance-studio` 与 `0.1.x` 历史案例 `weather-plugin`。区别于聚焦仓库变更笔记的 `write-notes-like-deepseek`（第 41 条）与网站浏览器 CLI 生成器 `agent-cli-creator`（第 15 条）。
 - 许可与边界：仓库 `README.md` 声明 `MIT` 协议（子案例 `dsh-seedance-studio/LICENSE` 含 `MIT` 文本），但根目录无独立 `LICENSE` 文件；强依赖 `Node.js 22.19+` 或 `24+`，`weather-plugin` 案例基于 `0.1.x` 构建链仅作 API 思路参考；若在 `dsh` 对话内开发则应以宿主内置 `cordis_inspect_query` 为准。
 - 本机安装：`dsh-plugin-developer` 已于 2026-12-09 通过 `skills-manager-cli` 导入（`git` 源）并投放到五端，且已核验仓内示例快照未覆盖本机原有独立技能 `smy-seedance-storyboard`（登记记录见 `~/.skills-manager/技能维护日志.md`）。
+
+### 59. `hiring-signal-leadgen`
+- 来源：Linux.do 话题 `3347948`（作者 `liangdabiao`）和 GitHub 仓库 `liangdabiao/hiring-signal-leadgen`，内容基于原帖及仓库 `README.md`、`SKILL.md`、`assets/config.example.json` 综合提炼，不保存帖子原文与示例电话明细。
+- 定位要点：面向国内 B2B 客户与线下经销商铺渠道的潜客名单生成技能，分设 BOSS 直聘在招 JD 信号线（多关键词扩量 + 三刀粗筛 + `.job-sec-text` 深读 + 第 3.5 步单岗高管线索人工补验 + 五维 100 分）与腾讯地图 WebService / 高德 XHR 门店 POI 线（双源去重合并、区分核心工程商/经销商与五金分销外围层），输出交互式 HTML 看板（`dashboard*.html`）与可导入 CRM 的 CSV（`bd_list*.csv`、`total_bd_pool.csv`），并坚持每条附证据句与未核验工商项独立标注口径。区别于海外网页调研 `exa-research-mcp-skill`（第 36 条）、创意打分 `douyin-business-validator`（第 53 条）及长尾词选品引流 `tool-sidehustle` / `xhs-tool-sidehustle`（第 54–55 条）。
+- 许可与边界：仓库根目录未包含独立 `LICENSE` 文件且 `README.md`/`SKILL.md` 未声明开源协议；采集阶段强依赖连接 Chrome 扩展的 `bsk` CLI 与启用 `WebServiceAPI` 的腾讯地图 Key（配额 24 小时滚动），输出名单仅为待首次电话核实“主营品牌/独家授权/体量”的候选池。
+- 本机安装：暂未安装本机（本轮用户仅要求添加到索引）。

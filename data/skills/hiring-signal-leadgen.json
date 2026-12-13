@@ -1,0 +1,67 @@
+{
+  "id": "hiring-signal-leadgen",
+  "name": "hiring-signal-leadgen",
+  "author": "liangdabiao",
+  "language": "zh-CN",
+  "repository": "https://github.com/liangdabiao/hiring-signal-leadgen",
+  "detail_page": "docs/skills/hiring-signal-leadgen.md",
+  "verified_at": "2026-12-13",
+  "verification_sources": [
+    "https://github.com/liangdabiao/hiring-signal-leadgen",
+    "https://raw.githubusercontent.com/liangdabiao/hiring-signal-leadgen/main/README.md",
+    "https://raw.githubusercontent.com/liangdabiao/hiring-signal-leadgen/main/SKILL.md",
+    "https://linux.do/t/topic/3347948"
+  ],
+  "source": {
+    "type": "linux_do_topic",
+    "topic_id": "3347948",
+    "topic_url": "https://linux.do/t/topic/3347948",
+    "access_state": "publicly accessible",
+    "captured_from": "summary extracted from Linux.do topic and GitHub README/SKILL.md",
+    "captured_at": "2026-12-13"
+  },
+  "tags": [
+    "潜客开发",
+    "B2B 获客",
+    "BOSS 直聘",
+    "地图 POI",
+    "BD 名单",
+    "Python"
+  ],
+  "one_liner": "面向国内 B2B 与线下渠道开拓的双路径潜客名单生成技能：用 BOSS 直聘在招 JD 反推企业采购信号，并用腾讯/高德地图 POI 采集带电话的线下经销商门店，经粗筛、深读、五维打分与双源去重，输出交互式 HTML 看板与可导入 CRM 的 CSV 名单。",
+  "prerequisites": [
+    "Python 3 与 Bash 环境（用于运行 scripts/ 下 3 个采集脚本与 7 个筛选/打分/合并/看板脚本）",
+    "browser-skill（bsk CLI）及已连接 Chrome 扩展（采集 BOSS 直聘岗位与高德地图 POI 必填；不得改用 HTTP 直连硬抓）",
+    "腾讯位置服务 WebService Key（TMAP_KEY 或 config.json 的 tmap.key，须勾选启用 WebServiceAPI；地图线首选）"
+  ],
+  "skill_description": {
+    "source": "SKILL.md frontmatter",
+    "language": "zh-CN",
+    "display_label": "description",
+    "text": "做国内市场找客户/开发客户，产出可直接拨打的潜在客户名单（潜客名单）：说清卖什么、卖给谁、要几条、覆盖哪个城市即可。两条路径——入口 A 用招聘岗位 JD 反推企业采购需求（谁在招人就说明谁要买，捞出公司名+证据句）；入口 B 用腾讯/高德地图 POI 找线下经销商、门店、代理商、工程商（捞出公司名+电话+地址+渠道层级）。当用户提出「找客户」「开发客户」「潜客名单」「按招聘信号找客户」「从招聘岗位反推需求」「自动获客」「生成 BD/陌拜/电销名单」「谁在招人就说明谁要买」「招什么岗说明缺什么能力」「找经销商」「找代理商」「铺渠道」「地图上找门店」「区域代理名单」「门店名单」「leadgen / lead generation」「hiring signal」等需求时使用。依赖 browser-skill（bsk CLI）采集 BOSS 直聘岗位与高德地图，本机未安装时先按 browserskill.weixin.qq.com 的安装文档部署；地图线首选腾讯 WebService（需 TMAP_KEY，免费额度够用），高德作补充。"
+  },
+  "use_cases": [
+    "面向 B2B 软件或企业服务客户，经 BOSS 直聘多关键词扩量采集、三刀粗筛与深读正文提取真实采购或扩编证据句",
+    "面向线下经销商与工程商铺渠道，结合腾讯地图 WebService（免费额度，24 小时滚动窗口）与高德页面 XHR 双源采集带电话门店池并去重",
+    "针对只招单个高管或“0-1/首任”岗位的企业做人工补验，并按五维 100 分（需求强度/时效/客户类型/规模/变化）分级排序",
+    "导出可双击浏览的漏斗/名单 HTML 看板、可导入 CRM 的 CSV 名单与带原因的淘汰明细"
+  ],
+  "summary": "面向国内 B2B 陌拜与线下渠道铺货的双源潜客筛选技能（仓库未附独立 LICENSE 文件，README 未声明开源协议）。围绕“卖什么、卖给谁、要几条、覆盖哪个城市”分流两条取数链路：路径 A 通过 bsk CLI 在 BOSS 直聘搜在招岗位（单关键词受限于约 15 条，靠近义词扩量），经过同行/非 B2B/执行岗三刀粗筛后，逐家独立会话深读 .job-sec-text 并辅以单岗高管线索人工补验，按五维权重打分；路径 B 通过腾讯地图 WebService 与高德页面 XHR 采集门店 POI（双源合并去重，剔除维修与五金分销末梢），生成交互式 HTML 看板、BD 名单 CSV 与带原文证据句的总名单池。",
+  "workflow": [
+    "明确“卖什么、卖给谁、要几条、覆盖哪个城市”，复制 assets/config.example.json 填写城市编码、产品、关键词或 TMAP_KEY",
+    "招聘线运行 collect_boss.sh + filter_stage2.py 粗筛，再逐家打开 BOSS 详情页深读 .job-sec-text 并在第 3.5 步手工补验只招 1 个高管/0-1 岗的头部线索",
+    "地图线运行 collect_tmap.sh（首选）与 collect_amap_poi.sh（页间隔 ≥25 秒），经 filter_poi_stage2.py、score_poi_stage3.py 与 merge_pool.py 去重合并",
+    "运行 score_stage3.py 与 build_dashboard*.py 输出 dashboard*.html、bd_list*.csv 与 total_bd_pool.csv，确保每条判断附带证据句且未核验项如实标注"
+  ],
+  "limitations": [
+    "地图 POI 与招聘数据只产出“候选池”而非直接可签单名单：地图只能证明门店品类与地址，无法确认代理品牌与独家授权（需第一通电话核实三问）",
+    "两类数据源均不包含注册资本、参保人数、司法或经营异常等工商数据，规则要求必须如实标注「未核验」，禁止记 0 分冒充无风险",
+    "单次采集仅代表当前时点状态，无法证明“需求增长趋势”；BOSS 直聘与高德 XHR 强依赖已连接 Chrome 的 bsk CLI，且腾讯地图配额按 24 小时滚动窗口重置",
+    "仓库根目录未包含独立 LICENSE 文件，README 与 SKILL.md 均未声明具体开源许可证，二次分发或商业复用前需核实授权边界"
+  ],
+  "notes": [
+    "Linux.do 话题 3347948 由作者 liangdabiao 发布，说明该工作流参考宋星老师按招聘信号与地图商户找客户的方法论沉淀而成。",
+    "与 exa-research-mcp-skill（第 36 条）的区别：exa-research-mcp-skill 依托 Exa MCP 做 B2B/外贸/新能源产业公开网页调研报告；hiring-signal-leadgen 面向国内实际销售/渠道拓展，结合 BOSS 直聘在招 JD 与腾讯/高德地图 POI 电话线索生成可拨打名单。",
+    "与 douyin-business-validator（第 53 条）及 tool-sidehustle / xhs-tool-sidehustle（第 54–55 条）的区别：前三者偏向创意需求验证或长尾词选品引流，本条专注于国内企业与线下门店 BD 潜客名单筛选与证据溯源。"
+  ]
+}

@@ -73,3 +73,4 @@ Linux.do 社区用户发布的 skills 清单与导航，按用途、前置要求
 - [msd-backtest](skills/msd-backtest.md)
 - [redfox_api_skill](skills/redfox-api-skill.md)
 - [dsh-plugin-developer-skill](skills/dsh-plugin-developer-skill.md)
+- [hiring-signal-leadgen](skills/hiring-signal-leadgen.md)
